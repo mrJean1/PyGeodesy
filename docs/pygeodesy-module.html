@@ -437,7 +437,7 @@
     </ul>
   <h1 class="heading">License</h1>
     <p>**) <a href="https://OpenSource.org/licenses/MIT" 
-    target="_top">Copyright (C) 2016-2026 -- mrJean1 at Gmail -- All Rights
+    target="_top">Copyright (C) 2016-2027 -- mrJean1 at Gmail -- All Rights
     Reserved.</a></p>
     <p><code>Permission is hereby granted, free of charge, to any person 
     obtaining a copy of this software and associated documentation files 
@@ -460,7 +460,7 @@
 
 <hr />
 <div class="fields">      <p><strong>Version:</strong>
-        26.10.26
+        26.11.11
       </p>
 </div><!-- ==================== SUBMODULES ==================== -->
 <a name="section-Submodules"></a>
@@ -9711,6 +9711,24 @@
     </td><td class="summary">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
+          <td><span class="summary-sig"><a name="ftruncate"></a><span class="summary-sig-name">ftruncate</span>(<span class="summary-sig-arg">f</span>)</span><br />
+      (INTERNAL) Truncate <code>f</code> toward <code>0</code> preserving 
+      signed <code>0</code>.</td>
+          <td align="right" valign="top">
+            
+            
+          </td>
+        </tr>
+      </table>
+      
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
           <td><span class="summary-sig"><a href="pygeodesy-module.html#furlong2m" class="summary-sig-name">furlong2m</a>(<span class="summary-sig-arg">furlongs</span>)</span><br />
       Convert a length in <i>furlongs</i> to meter.</td>
           <td align="right" valign="top">
@@ -9968,7 +9986,7 @@
         <span class="summary-sig-arg">seed</span>=<span class="summary-sig-default">None</span>,
         <span class="summary-sig-arg">units</span>=<span class="summary-sig-default">''</span>,
         <span class="summary-sig-arg">distance</span>=<span class="summary-sig-default">None</span>,
-        <span class="summary-sig-arg">point</span>=<span class="summary-sig-default">&lt;function _point at 0x7f98482f45d0&gt;</span>)</span><br />
+        <span class="summary-sig-arg">point</span>=<span class="summary-sig-default">&lt;function _point at 0x7fc8804bbdd0&gt;</span>)</span><br />
       Compute the <code>directed</code> or <code>symmetric</code> <a 
       href="https://WikiPedia.org/wiki/Hausdorff_distance" 
       target="_top">Hausdorff</a> distance between 2 sets of points with or
@@ -13021,6 +13039,25 @@
     </td><td class="summary">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
+          <td><span class="summary-sig"><a href="pygeodesy-module.html#polar3" class="summary-sig-name">polar3</a>(<span class="summary-sig-arg">x</span>,
+        <span class="summary-sig-arg">y</span>,
+        <span class="summary-sig-arg">*x0_y0</span>)</span><br />
+      Return 3-tuple <code>(cosine, sine, length)</code>.</td>
+          <td align="right" valign="top">
+            
+            
+          </td>
+        </tr>
+      </table>
+      
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
           <td><span class="summary-sig"><a href="pygeodesy-module.html#polygon" class="summary-sig-name">polygon</a>(<span class="summary-sig-arg">points</span>,
         <span class="summary-sig-arg">closed</span>=<span class="summary-sig-default">True</span>,
         <span class="summary-sig-arg">base</span>=<span class="summary-sig-default">None</span>)</span><br />
@@ -15265,7 +15302,7 @@
     <td width="15%" align="right" valign="top" class="summary">
       <span class="summary-type">&nbsp;</span>
     </td><td class="summary">
-        <a name="version"></a><span class="summary-name">version</span> = <code title="'26.10.26'">'26.10.26'</code><br />
+        <a name="version"></a><span class="summary-name">version</span> = <code title="'26.11.11'">'26.11.11'</code><br />
       Normalized <code>pygeodesy</code> version (<code>str</code>).
     </td>
   </tr>
@@ -23808,7 +23845,7 @@ c=6356752, k2=0.996726547, kp2=0.003273453, volume=1083207266220584468\
         <span class="sig-arg">seed</span>=<span class="sig-default">None</span>,
         <span class="sig-arg">units</span>=<span class="sig-default">''</span>,
         <span class="sig-arg">distance</span>=<span class="sig-default">None</span>,
-        <span class="sig-arg">point</span>=<span class="sig-default">&lt;function _point at 0x7f98482f45d0&gt;</span>)</span>
+        <span class="sig-arg">point</span>=<span class="sig-default">&lt;function _point at 0x7fc8804bbdd0&gt;</span>)</span>
   </h3>
   </td><td align="right" valign="top"
     >&nbsp;
@@ -28165,7 +28202,11 @@ c=6356752, k2=0.996726547, kp2=0.003273453, volume=1083207266220584468\
         <li><code><strong class='fraise'>ValueError</strong></code> - Invalid <b><code>x</code></b> or <b><code>y</code></b>.</li>
     </ul></dd>
   </dl>
-</td></tr></table>
+<div class="fields">      <p><strong>See Also:</strong>
+        Function <a href="pygeodesy.fmath-module.html#polar3" 
+        class="link">polar3</a>.
+      </p>
+</div></td></tr></table>
 </div>
 <a name="normDMS"></a>
 <div>
@@ -29687,8 +29728,8 @@ c=6356752, k2=0.996726547, kp2=0.003273453, volume=1083207266220584468\
     </ul></dd>
   </dl>
 <div class="fields">      <p><strong>Note:</strong>
-        Use <code>polar(<b>y</b>, <b>x</b>, *<b>yx0</b>)</code> to get the 
-        angle as <code>bearing</code> from North.
+        Use <code>polar(<b>y</b>, <b>x</b>, *<b>y0_x0</b>)</code> to get 
+        the angle as <code>bearing</code> from North.
       </p>
 </div></td></tr></table>
 </div>
@@ -29729,8 +29770,49 @@ c=6356752, k2=0.996726547, kp2=0.003273453, volume=1083207266220584468\
     </ul></dd>
   </dl>
 <div class="fields">      <p><strong>Note:</strong>
-        Use <code>polar2d(<b>y</b>, <b>x</b>, *<b>yx0</b>)</code> to get 
+        Use <code>polar2d(<b>y</b>, <b>x</b>, *<b>y0_x0</b>)</code> to get 
         the angle as <code>bearing</code> from North.
+      </p>
+</div></td></tr></table>
+</div>
+<a name="polar3"></a>
+<div>
+<table class="details" border="1" cellpadding="3"
+       cellspacing="0" width="100%" bgcolor="white">
+<tr><td>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr valign="top"><td>
+  <h3 class="epydoc"><span class="sig"><span class="sig-name">polar3</span>&nbsp;(<span class="sig-arg">x</span>,
+        <span class="sig-arg">y</span>,
+        <span class="sig-arg">*x0_y0</span>)</span>
+  </h3>
+  </td><td align="right" valign="top"
+    >&nbsp;
+    </td>
+  </tr></table>
+  
+  <p>Return 3-tuple <code>(cosine, sine, length)</code>.</p>
+  <dl class="fields">
+    <dt>Arguments:</dt>
+    <dd><ul class="nomargin-top">
+        <li><strong class="pname"><code>x</code></strong> - X (<code>scalar</code>, an <a 
+          href="pygeodesy.fsums.Fsum-class.html" class="link">Fsum</a> or 
+          <a href="pygeodesy.fsums.Fsum2Tuple-class.html" 
+          class="link">Fsum2Tuple</a>).</li>
+        <li><strong class="pname"><code>y</code></strong> - Y (<code>scalar</code>, an <a 
+          href="pygeodesy.fsums.Fsum-class.html" class="link">Fsum</a> or 
+          <a href="pygeodesy.fsums.Fsum2Tuple-class.html" 
+          class="link">Fsum2Tuple</a>).</li>
+        <li><strong class="pname"><code>x0_y0</code></strong> - Optional reference <code>(x0, y0)</code> (each 
+          <code>scalar</code>, an <a href="pygeodesy.fsums.Fsum-class.html"
+          class="link">Fsum</a> or <a 
+          href="pygeodesy.fsums.Fsum2Tuple-class.html" 
+          class="link">Fsum2Tuple</a>).</li>
+    </ul></dd>
+  </dl>
+<div class="fields">      <p><strong>See Also:</strong>
+        Function <a href="pygeodesy.fmath-module.html#norm2" 
+        class="link">norm2</a>.
       </p>
 </div></td></tr></table>
 </div>
@@ -34675,7 +34757,7 @@ c=6356752, k2=0.996726547, kp2=0.003273453, volume=1083207266220584468<span clas
 <table border="0" cellpadding="0" cellspacing="0" width="100%%">
   <tr>
     <td align="left" class="footer">
-    Generated by Epydoc 3.0.1 on Mon Oct 26 09:05:05 2026
+    Generated by Epydoc 3.0.1 on Mon Nov  9 10:24:52 2026
     </td>
     <td align="right" class="footer">
       <a target="mainFrame" href="http://epydoc.sourceforge.net"

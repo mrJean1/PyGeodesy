@@ -64,7 +64,7 @@
 
 <hr />
 <div class="fields">      <p><strong>Version:</strong>
-        26.10.04
+        26.11.06
       </p>
 </div><!-- ==================== CLASSES ==================== -->
 <a name="section-Classes"></a>
@@ -681,6 +681,24 @@
     </td><td class="summary">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
+          <td><span class="summary-sig"><a name="ftruncate"></a><span class="summary-sig-name">ftruncate</span>(<span class="summary-sig-arg">f</span>)</span><br />
+      (INTERNAL) Truncate <code>f</code> toward <code>0</code> preserving 
+      signed <code>0</code>.</td>
+          <td align="right" valign="top">
+            
+            
+          </td>
+        </tr>
+      </table>
+      
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
           <td><span class="summary-sig"><a name="hypot"></a><span class="summary-sig-name">hypot</span>(<span class="summary-sig-arg">x</span>,
         <span class="summary-sig-arg">y</span>)</span><br />
       Return the Euclidean distance, sqrt(x*x + y*y).</td>
@@ -831,6 +849,25 @@
         <span class="summary-sig-arg">*x0_y0</span>)</span><br />
       Return 2-tuple <code>(length, angle)</code> with <code>angle</code> 
       in degrees <i class="math">[0..+360)</i>.</td>
+          <td align="right" valign="top">
+            
+            
+          </td>
+        </tr>
+      </table>
+      
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td><span class="summary-sig"><a href="pygeodesy.fmath-module.html#polar3" class="summary-sig-name">polar3</a>(<span class="summary-sig-arg">x</span>,
+        <span class="summary-sig-arg">y</span>,
+        <span class="summary-sig-arg">*x0_y0</span>)</span><br />
+      Return 3-tuple <code>(cosine, sine, length)</code>.</td>
           <td align="right" valign="top">
             
             
@@ -2095,7 +2132,11 @@
         <li><code><strong class='fraise'>ValueError</strong></code> - Invalid <b><code>x</code></b> or <b><code>y</code></b>.</li>
     </ul></dd>
   </dl>
-</td></tr></table>
+<div class="fields">      <p><strong>See Also:</strong>
+        Function <a href="pygeodesy.fmath-module.html#polar3" 
+        class="link">polar3</a>.
+      </p>
+</div></td></tr></table>
 </div>
 <a name="norm_"></a>
 <div>
@@ -2166,8 +2207,8 @@
     </ul></dd>
   </dl>
 <div class="fields">      <p><strong>Note:</strong>
-        Use <code>polar(<b>y</b>, <b>x</b>, *<b>yx0</b>)</code> to get the 
-        angle as <code>bearing</code> from North.
+        Use <code>polar(<b>y</b>, <b>x</b>, *<b>y0_x0</b>)</code> to get 
+        the angle as <code>bearing</code> from North.
       </p>
 </div></td></tr></table>
 </div>
@@ -2208,8 +2249,49 @@
     </ul></dd>
   </dl>
 <div class="fields">      <p><strong>Note:</strong>
-        Use <code>polar2d(<b>y</b>, <b>x</b>, *<b>yx0</b>)</code> to get 
+        Use <code>polar2d(<b>y</b>, <b>x</b>, *<b>y0_x0</b>)</code> to get 
         the angle as <code>bearing</code> from North.
+      </p>
+</div></td></tr></table>
+</div>
+<a name="polar3"></a>
+<div>
+<table class="details" border="1" cellpadding="3"
+       cellspacing="0" width="100%" bgcolor="white">
+<tr><td>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr valign="top"><td>
+  <h3 class="epydoc"><span class="sig"><span class="sig-name">polar3</span>&nbsp;(<span class="sig-arg">x</span>,
+        <span class="sig-arg">y</span>,
+        <span class="sig-arg">*x0_y0</span>)</span>
+  </h3>
+  </td><td align="right" valign="top"
+    >&nbsp;
+    </td>
+  </tr></table>
+  
+  <p>Return 3-tuple <code>(cosine, sine, length)</code>.</p>
+  <dl class="fields">
+    <dt>Arguments:</dt>
+    <dd><ul class="nomargin-top">
+        <li><strong class="pname"><code>x</code></strong> - X (<code>scalar</code>, an <a 
+          href="pygeodesy.fsums.Fsum-class.html" class="link">Fsum</a> or 
+          <a href="pygeodesy.fsums.Fsum2Tuple-class.html" 
+          class="link">Fsum2Tuple</a>).</li>
+        <li><strong class="pname"><code>y</code></strong> - Y (<code>scalar</code>, an <a 
+          href="pygeodesy.fsums.Fsum-class.html" class="link">Fsum</a> or 
+          <a href="pygeodesy.fsums.Fsum2Tuple-class.html" 
+          class="link">Fsum2Tuple</a>).</li>
+        <li><strong class="pname"><code>x0_y0</code></strong> - Optional reference <code>(x0, y0)</code> (each 
+          <code>scalar</code>, an <a href="pygeodesy.fsums.Fsum-class.html"
+          class="link">Fsum</a> or <a 
+          href="pygeodesy.fsums.Fsum2Tuple-class.html" 
+          class="link">Fsum2Tuple</a>).</li>
+    </ul></dd>
+  </dl>
+<div class="fields">      <p><strong>See Also:</strong>
+        Function <a href="pygeodesy.fmath-module.html#norm2" 
+        class="link">norm2</a>.
       </p>
 </div></td></tr></table>
 </div>
@@ -2449,7 +2531,7 @@
 <table border="0" cellpadding="0" cellspacing="0" width="100%%">
   <tr>
     <td align="left" class="footer">
-    Generated by Epydoc 3.0.1 on Mon Oct 26 09:05:06 2026
+    Generated by Epydoc 3.0.1 on Mon Nov  9 10:24:52 2026
     </td>
     <td align="right" class="footer">
       <a target="mainFrame" href="http://epydoc.sourceforge.net"

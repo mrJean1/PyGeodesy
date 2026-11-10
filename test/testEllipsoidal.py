@@ -4,7 +4,7 @@
 # Test ellipsoidals earth model functions and methods.
 
 __all__ = ('Tests',)
-__version__ = '25.07.20'
+__version__ = '26.10.28'
 
 from bases import coverage, GeodSolve, geographiclib, isPython35, isPython39, RandomLatLon
 from testLatLon import Tests as _TestsLL
@@ -50,7 +50,7 @@ class Tests(_TestsLL, _TestsV):
             self.test('__matmul__', t, t)
 
         # Customized conversions must not change later default coordinates.
-        for lat in (45, -45, 85, -85):
+        for lat in (45, -45, 85, -85):  # courtesy antonsoo #87
             for warm in (False, True):
                 q = LatLon(lat, 0)
                 expected = q.toUtmUps() if warm else LatLon(lat, 0).toUtmUps()
