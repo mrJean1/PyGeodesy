@@ -5,9 +5,10 @@
 # and Python C{geographiclib} tests.
 
 __all__ = ('Tests',)
-__version__ = '26.07.20'
+__version__ = '26.12.03'
 
-from bases import _fLate, GeodSolve, geographiclib, isPython2, TestsBase
+from bases import _fLate, GeodSolve, geographiclib, isPython2, \
+                   startswith, TestsBase
 
 from pygeodesy import classname, DIG, Ellipsoid, GDict, GeodesicLineExact, \
                       itemsorted, map2, NN
@@ -104,6 +105,44 @@ class Tests(TestsBase):
         t = GeodesicLineExact(gX, 40.6, -73.8, 51, caps=gX.ALL)  # coverage
         self.test(GeodesicLineExact.__name__, t, gX.Line(40.6, -73.8, 51), nl=1)
         self.test('iteration', t.iteration, t.iteration)
+
+    def testGeodSolve(self, GeodesicSolve):
+        gS = GeodesicSolve()
+        n = gS.__class__.__name__
+        self.test(n, gS, "ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, ", known=startswith, nl=1)
+        n = gS.Direct.__name__
+        t = gS.Direct(40.57193, -54.38111, 3.20824, 15347602)
+        self.test(n, t, '{a12: 138.051863, azi1: 3.20824, azi2: 177.559377, ', known=startswith)
+#       t = t.toGeod3Solve8Tuple()
+#       self.test(n, t, '(40.57193, ', known=startswith)
+
+        n = gS.Inverse.__name__
+        t = gS.Inverse(40.57193, -54.38111, 1.355292, 123.419711)
+        self.test(n, t, '{a12: 138.125135, azi1: 3.26467, azi2: 177.516547, ', known=startswith)
+#       t = t.toGeod3Solve8Tuple()
+#       self.test(n, t, '(40.57193, ', known=startswith)
+
+        glS = gS.Line(40.57193, -54.38111, 3.20824)
+        n = glS.__class__.__name__
+        self.test(n, glS.toStr(), "geodesic=GeodesicSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, ", known=startswith)
+        n = glS.Position.__name__
+        t = glS.Position(15347602)
+        self.test(n, t, '{a12: 138.051863, azi1: 3.20824, azi2: 177.559377, ', known=startswith)
+#       t = t.toGeod3Solve8Tuple()
+#       self.test(n, t, '(40.57193, ', known=startswith)
+
+        glS = gS.InverseLine(40.57193, -54.38111, 1.355292, 123.419711)
+        n = glS.__class__.__name__
+        self.test(n, glS.toStr(), "geodesic=GeodesicSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, ", known=startswith)
+        n = glS.Position.__name__
+        t = glS.Position(15347602)
+        self.test(n, t, '{a12: 138.051883, azi1: 3.26467, azi2: 177.51647, ', known=startswith)
+#       t = t.toGeod3Solve8Tuple()
+#       self.test(n, t, '(40.57193, ', known=startswith)
+
+        p1, p2 = glS.Positions((15347603, 15347603))
+        n = glS.Positions.__name__
+        self.test(n, p1.toStr(), p2.toStr())
 
     def testInverse(self, geodesicx, E, debug=False):
         self.subtitle(geodesicx, 'InverseX vs ...')
@@ -320,6 +359,7 @@ if __name__ == '__main__':
     t.testPolygon(geodesicx, E.geodesicx, nC4=30)
 
     if GeodSolve:
+        t.testGeodSolve(geodsolve.GeodesicSolve)
         t.testPolygon(geodsolve, E.geodsolve)
 
     if geographiclib:

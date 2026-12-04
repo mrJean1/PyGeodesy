@@ -53,9 +53,9 @@ from pygeodesy.namedTuples import LatLon3Tuple, _NamedTupleTo, Vector2Tuple, \
 # from pygeodesy.props import Property_RO  # from .triaxials.angles
 # from pygeodesy.streprs import Fmt  # from .datums
 from pygeodesy.triaxials.bases import Conformal5Tuple, _HeightINT0, _hypot2_1, \
-                                     _not_ordered_, _OrderedTriaxialBase, _over0, \
-                                     _otherV3d_, _over02, _sqrt0, TriaxialError, \
-                                     _Triaxial3Base, _TriaxialsBase, _UnOrderedTriaxialBase
+                                     _OrderedTriaxialBase, _over0, _otherV3d_, \
+                                     _over02, _sqrt0, TriaxialError, _Triaxial3Base, \
+                                     _TriaxialsBase, _UnOrderedTriaxialBase
 from pygeodesy.units import Degrees, Height_, Lat, Lon, Meter, Radians, Radius_, Scalar_
 from pygeodesy.utily import atan2, atan2d
 from pygeodesy.vector3d import _otherV3d, Vector3d
@@ -63,7 +63,7 @@ from pygeodesy.vector3d import _otherV3d, Vector3d
 # from math import fabs, sqrt  # from .fmath
 
 __all__ = _ALL_LAZY.triaxials_triaxial5
-__version__ = '26.03.09'
+__version__ = '26.11.28'
 
 _omega_ = 'omega'
 _TRIPS  =  359  # Eberly 1074?
@@ -906,13 +906,6 @@ def height4(x_xyz, y=None, z=None, tri_biax=_WGS84, normal=True, eps=EPS, **name
             h = -h  # inside
     n = _name__(name, name__=height4)  # typename
     return Vector4Tuple(x, y, z, h, iteration=i, name=n)
-
-
-def _ordered(a, b, c):
-    '''(INTERNAL) Is C{a >= b >= c > 0}?
-    '''
-    if not (_isfinite(a) and a >= b >= c > 0):
-        raise TriaxialError(a=a, b=b, c=c, txt=_not_ordered_)
 
 
 def _plumbTo3(px, py, E, eps=EPS):  # in .ellipsoids.Ellipsoid.height4

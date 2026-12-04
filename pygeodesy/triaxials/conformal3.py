@@ -41,7 +41,7 @@ from pygeodesy.utily import sincos2
 from math import atan, atanh, exp, fabs, log, sinh, sqrt
 
 __all__ = _ALL_LAZY.triaxials_conformal3
-__version__ = '26.10.30'
+__version__ = '26.12.03'
 
 _gam_    = 'gam'
 _LOG2MIN =  log(EPS) * _2_0
@@ -234,8 +234,12 @@ class Conformal3(_Triaxial3Base):
             m  =  NAN
         return ct, dir3d, m
 
-    def _invScale(self, bet, omg):
-        # scale helper
+    def _h1sg(self, atan_):  # _sphScale_m helper # PYCHOK no cover
+        e  = sqrt(self.e2)
+        sg = sinh(e * atan_(e))
+        return hypot1(sg) + sg
+
+    def _invScale(self, bet, omg):  # scale helper
         return _invScale(self, bet, omg.shift(+1))
 
     def reverseBetOmg(self, x_cf, y=None, M=False, **unit_name):
@@ -312,20 +316,14 @@ class Conformal3(_Triaxial3Base):
         return _over(mb, ma) if ma and mb else self._sphScale_m
 
     @Property_RO
-    def _sphScale_m(self):
+    def _sphScale_m(self):  # PYCHOK no cover
         '''(INTERNAL) Cache the constant C{scale}.
         '''
-        e = sqrt(self.e2)
-
-        def _h1sg(atan_):
-            sg = sinh(e * atan_(e))
-            return hypot1(sg) + sg
-
         k2, kp2 = self._k2_kp2
         if not kp2:  # oblate pole
-            m =  self._c_b * _h1sg(atanh)
+            m =  self._c_b * self._h1sg(atanh)
         elif not k2:  # prolate pole
-            m = _over(self._a_b, _h1sg(atan))
+            m = _over(self._a_b, self._h1sg(atan))
         else:  # triaxial umbilical
             S =  self._C3S
             s = _over(S.k2 * S.kp2, k2 * kp2)
@@ -444,7 +442,7 @@ def _invPi(eF, x):  # -> Ang
     '''(INTERNAL) Inverse elliptic function C{Pi(x)}.
     '''
     a2, ap2 = eF.alpha2, eF.alphap2
-    if _useTauf and not eF.kp2:  # i.e. if eF.k2 == 1
+    if _useTauf and not eF.kp2:  # i.e. if eF.k2 == 1 # PYCHOK no cover
         # see GeographicLib 2.8 Conformal3.cpp
         es = _copysign(sqrt(fabs(a2)), a2)
         r  = _tauf(sinh(ap2 * x), es)
@@ -537,7 +535,7 @@ def _root4(_fp2, z, x, xa=_0_0, xb=PI_2, xscale=1, zscale=1, s=1, tol=EPS):  # i
             x  += dx
             dxa = fabs(dx)
             if x < xa or x > xb or va  > oldv or \
-                        (k > 2 and dxa > olddx):
+                        (k > 2 and dxa > olddx):  # PYCHOK no cover
                 b += 1  # k, xa, x, xb
                 x  = (xa + xb) * _0_5
                 if x == oldx:

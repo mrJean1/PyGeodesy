@@ -46,7 +46,7 @@ from pygeodesy.constants import EPS, EPS0, EPS02, EPS4, INT0, NAN, PI_3, PI2, PI
 from pygeodesy.fmath import cbrt, fmean_, hypot, norm2, sqrt0,  fabs, sqrt
 from pygeodesy.fsums import _Fsumf_, fsumf_
 # from pygeodesy.internals import typename  # _MODS
-from pygeodesy.interns import _a_, _b_, _c_, _h_, _inside_, _not_, _NOTEQUAL_, _null_, \
+from pygeodesy.interns import _a_, _b_, _c_, _h_, _inside_, _NOTEQUAL_, _null_, \
                               _outside_, _scale_, _SPACE_, _spherical_, _x_, _y_, _z_
 from pygeodesy.lazily import _ALL_DOCS, _ALL_LAZY, _ALL_MODS as _MODS, _FOR_DOCS
 from pygeodesy.named import _NamedEnum, _NamedEnumItem, _NamedTuple, _Pass
@@ -65,12 +65,12 @@ from pygeodesy.vector3d import _otherV3d, Vector3d
 __all__ = _ALL_LAZY.triaxials_bases
 __version__ = '26.10.28'
 
-_bet_         = 'bet'  # PYCHOK shared
-_llk_         = 'llk'  # PYCHOK shared
-_KTpFlat      =  1.5849625007
-_MAXIT        =  33  # 20  # PYCHOK shared
-_not_ordered_ = _not_('ordered')
-_omg_         = 'omg'  # PYCHOK shared
+_bet_     = 'bet'  # PYCHOK shared
+_llk_     = 'llk'  # PYCHOK shared
+_KTpFlat  =  1.5849625007
+_MAXIT    =  33  # 20  # PYCHOK shared
+_omg_     = 'omg'  # PYCHOK shared
+_ordered_ = 'ordered'
 
 
 class Conformal5Tuple(_NamedTuple):  # see .Forward4Tuple
@@ -204,8 +204,8 @@ class _UnOrderedTriaxialBase(_NamedEnumItem):
             s, _, t = sorted(t)
             if not (_isfinite(t) and _isfinite(s) and s > 0):
                 raise TriaxialError(a=a, b=b, c=c)  # txt=_invalid_
-        elif not (_isfinite(a) and a >= b >= c > 0):  # see TriaxialB
-            raise TriaxialError(a=a, b=b, c=c, txt=_not_ordered_)
+        elif not (_isfinite(a) and a >= b >= c > 0):  # like _Triaxial3Base
+            raise TriaxialError(a=a, b=b, c=c, txt_not_=_ordered_)
         elif not (a > c and self._a2c2 > 0 and self.e2ac > 0):
             raise TriaxialError(a=a, c=c, e2ac=self.e2ac, txt=_spherical_)
 
@@ -891,9 +891,9 @@ class _Triaxial3Base(_OrderedTriaxialBase):
             c = Radius_(c=_sqrt0(_1_0 - e2 * k2)  * b) if k2  else b
         else:  # spherical
             a = c = b
-        if not (_isfinite(b) and a >= b >= c > 0):
-            raise TriaxialError(b=b, a=a, c=c, e2=e2,
-                                k2=k2, kp2=kp2, txt=_not_ordered_)
+        if not (_isfinite(b) and a >= b >= c > 0):  # like _UnOrderedTriaxialBase
+            raise TriaxialError(b=b, a=a, c=c, txt_not_=_ordered_,
+                                e2=e2, k2=k2, kp2=kp2)
         self._abc3 = a, b, c
         self._e2_k2_kp2 = e2, k2, kp2
 

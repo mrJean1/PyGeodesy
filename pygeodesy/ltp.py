@@ -15,9 +15,8 @@ L{LqRD} and classes L{Attitude}, L{Frustum} and L{LocalError}.
 from __future__ import division as _; del _  # noqa: E702 ;
 
 from pygeodesy.basics import map1, map2, _xinstanceof, _xsubclassof
-from pygeodesy.constants import EPS, INT0, _umod_360, _0_0, _0_01, _0_5, _1_0, \
-                               _2_0, _8_0, _60_0, _90_0, _100_0, _180_0, _3600_0, \
-                               _N_1_0  # PYCHOK used!
+from pygeodesy.constants import EPS, INT0, _umod_360, _0_0, _0_5, _2_0, _8_0, \
+                               _90_0, _180_0, _N_1_0
 from pygeodesy.datums import Datums, _WGS84
 # from pygeodesy.dms import parseDMS  # from .units
 from pygeodesy.ecef import _EcefBase, EcefKarney, Ecef9Tuple, _llhn4, _xyzn4
@@ -44,7 +43,7 @@ from pygeodesy.vector3d import _ALL_LAZY, Vector3d
 # from math import fabs, floor as _floor  # from .fmath, .fsums
 
 __all__ = _ALL_LAZY.ltp
-__version__ = '26.10.08'
+__version__ = '26.12.04'
 
 _GRS80    =  Datums.GRS80
 _height0_ = _height_ + _0_

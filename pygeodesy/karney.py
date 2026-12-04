@@ -178,7 +178,7 @@ from pygeodesy.utily import atan2d, sincos2d, tand, _unrollon,  fabs
 # from math import fabs  # from .utily
 
 __all__ = _ALL_LAZY.karney
-__version__ = '26.10.30'
+__version__ = '26.12.04'
 
 _1_16th     = _1_0 / 16
 _2_4_       = '2.4'
@@ -353,7 +353,7 @@ if _FOR_DOCS:  # PYCHOK force ...
 else:
     Caps = Caps()  # PYCHOK singleton
 
-_key2Caps = dict(a12 =Caps.DISTANCE,  # in GDict._toNAN, -._unCaps
+_key2Caps = dict(a12 =Caps.DISTANCE,  # in GDict._deCaps, -._toNAN
                  azi1=Caps.AZIMUTH,
                  azi2=Caps.AZIMUTH,
                  lat1=Caps.LATITUDE,
@@ -445,6 +445,15 @@ class GDict(ADict):  # XXX _NamedDict
        Results of all C{geodesic} and C{rhumb} methods (with capitalized named) are
        returned as L{GDict} instances, see for example L{GeodesicExact} and L{RhumbAux}.
     '''
+    def _deCaps(self, outmask, key2Caps=_key2Caps):  # in .geodsolve, .geod3solve # PYLINT W0102
+        '''(INTERNAL) Remove superfluous items.
+        '''
+        if (outmask & Caps.ALL) != Caps.STANDARD:  # Caps.ALL?
+            for k, C in key2Caps.items():
+                if k in self and (outmask & C) != C:
+                    self.pop(k)  # delattr(self, k)
+        return self
+
     def toDirect9Tuple(self, dflt=NAN):
         '''Convert this L{GDict} result to a 9-tuple, like I{Karney}'s method
            C{geographiclib.geodesic.Geodesic._GenDirect}.
@@ -547,14 +556,6 @@ class GDict(ADict):  # XXX _NamedDict
             if v is not X:  # X._2 = gl._2
                 X[n] = v
         return X
-
-    def _unCaps(self, outmask):  # in .geodsolve
-        '''(INTERNAL) Remove superfluous items.
-        '''
-        for k, C in _key2Caps.items():
-            if k in self and (outmask & C) != C:
-                self.pop(k)  # delattr(self, k)
-        return self
 
 
 class Inverse10Tuple(_GTuple):

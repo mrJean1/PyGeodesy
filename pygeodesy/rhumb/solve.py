@@ -11,8 +11,8 @@ as an (exact) rhumb or rhumb line from I{either GeographicLib 2.0 or 2.2+}.
 from pygeodesy.basics import _xinstanceof
 from pygeodesy.constants import _180_0, _N_180_0, _over,  _0_0  # PYCHOK used!
 from pygeodesy.errors import RhumbError   # PYCHOK used!
-from pygeodesy.interns import NN, _a12_, _azi12_, _DMAIN_, _lat2_, \
-                             _lon2_, _s12_, _S12_, _UNDER_
+from pygeodesy.interns import _a12_, _azi12_, _DMAIN_, _lat2_, _lon2_, \
+                               NN, _NL_, _s12_, _S12_, _UNDER_
 from pygeodesy.karney import Caps, GDict, _norm180, Rhumb8Tuple, \
                             _sincos2d, _Xables
 from pygeodesy.lazily import _ALL_DOCS, _ALL_LAZY  # _ALL_MODS as _MODS
@@ -22,7 +22,7 @@ from pygeodesy.solveBase import _SolveGDictBase, _SolveGDictLineBase
 from pygeodesy.utily import _unrollon, _Wrap, wrap360
 
 __all__ = _ALL_LAZY.rhumb_solve
-__version__ = '25.12.06'
+__version__ = '26.12.04'
 
 
 class _RhumbSolveBase(_SolveGDictBase):
@@ -306,18 +306,34 @@ class RhumbLineSolve(_RhumbSolveBase, _SolveGDictLineBase):
 #       '''
 #       return self._cmdDistance + ('-a',)
 
-    def Position(self, s12, **unused):
-        '''Find the position on the line given B{C{s12}}.
+    def Position(self, s12, **unused):  # outmask=Caps.ALL
+        '''Return the position on this line given B{C{s12}}.
 
            @arg s12: Distance from the first point to the second (C{meter}).
 
-           @return: A L{GDict} with 7 items C{lat1, lon1, lat2, lon2,
-                    azi12, s12, S12}.
+           @return: A L{GDict} with 7 items C{lat1, lon1, lat2, lon2, azi12,
+                    s12, S12}.
         '''
         d = self._GDictInvoke(self._cmdDistance, self._Names_Distance, s12)
+        return self._PositionDict(d, s12)
+
+    def _PositionDict(self, d, s12):
         r = GDict(s12=s12, **self._lla1)  # a12=_over(s12, self._mpd)
         r.update(d)
         return r
+
+    def Positions(self, s12s, **unused):  # outmask=Caps.ALL
+        '''Yield several positions on this line with a single C{RhumbSolve} invokation.
+
+           @arg s12s: Iterable, each a distance from the first point (C{meter}).
+
+           @return: Yield a L{GDict} with 7 items C{lat1, lon1, lat2, lon2, azi12,
+                    s12, S12} for each B{C{s12s}} item.
+        '''
+        ds = s12s = tuple(s12s)
+        if s12s:
+            ds = self._GDictInvoke(self._cmdDistance, self._Names_Distance, *s12s, _S=_NL_)
+        return map(self._PositionDict, ds, s12s)
 
     def toStr(self, **prec_sep_other):  # PYCHOK signature
         '''Return this C{RhumbLineSolve} as string.
@@ -403,12 +419,15 @@ if __name__ == _DMAIN_:
     printf('Inverse3: %r', rS.Inverse3(40.6, -73.8, 35.8, 140.3), nt=v)
 
     rlS = RhumbLineSolve(rS, 40.6, -73.8, 51, name='LineTest')
-    printf('Line: %r', rlS)
-    p = rlS.Position(5.5e6)
-    printf('Position:    %r %s', p, p == r)
+    rlS.verbose = v
+    printf('Line: %r', rlS, nt=v)
 #   p = rlS.ArcPosition(49.475527)
-#   printf('ArcPosition: %r %s', p, p == r)
-
+#   printf('ArcPosition: %r %s', p, p == r, nt=v)
+    p = rlS.Position(5.5e6)
+    printf('Position:    %r %s', p, p == r, nt=v)
+    ps = rlS.Positions((_ * 1.5e6 for _ in (5, 10, 15)))
+    for i, p in enumerate(ps):
+        printf('Positions[%s]: %r', i, p)
 
 # % python3 -m pygeodesy.rhumb.solve
 
@@ -421,8 +440,11 @@ if __name__ == _DMAIN_:
 # Inverse: GDict(a12=115.02062, azi12=-92.388888, lat1=40.6, lat2=35.8, lon1=-73.8, lon2=140.3, s12=12782581.067684, S12=-63760642939072.5)
 # Inverse1: 115.02061966879248
 # Inverse3: Distance3Tuple(distance=12782581.067684, initial=267.611112, final=267.611112)
-# Line: RhumbLineSolve(invokation=1, rhumb=RhumbSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, f_=298.25722356, b=6356752.31424518), invokation=9, RhumbSolve='/opt/local/bin/RhumbSolve', status=0), status=0)
+# Line: RhumbLineSolve(invokation=1, rhumb=RhumbSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, e=0.08181919, b=6356752.31424518, f_=298.25722356), invokation=9, RhumbSolve='/opt/local/bin/RhumbSolve', status=0), status=0)
 # Position:    GDict(azi12=51, lat1=40.6, lat2=71.6889, lon1=-73.8, lon2=0.25552, s12=5500000.0, S12=44095641862956.132812) True
+# Positions[0]: GDict(azi12=51, lat1=40.6, lat2=82.963369, lon1=-73.8, lon2=68.419739, s12=7500000.0, S12=91279594511302.265625)
+# Positions[1]: GDict(azi12=51, lat1=40.6, lat2=54.737175, lon1=-73.8, lon2=NAN, s12=15000000.0, S12=NAN)
+# Positions[2]: GDict(azi12=51, lat1=40.6, lat2=12.189698, lon1=-73.8, lon2=NAN, s12=22500000.0, S12=NAN)
 
 
 # % python3 -m pygeodesy.rhumb.solve --verbose
@@ -434,7 +456,7 @@ if __name__ == _DMAIN_:
 # RhumbSolve 'Test'@2: /opt/local/bin/RhumbSolve -p 10 \ 40.6 -73.8 51.0 5500000.0 (Direct)
 # RhumbSolve 'Test'@2: '71.688899882813033 0.255519824423445 44095641862956.133' (0, stdout/-err)
 # RhumbSolve 'Test'@2: lat2=71.688899882813033, lon2=0.255519824423445, S12=44095641862956.133 (0)
-# Direct: GDict(azi12=51, lat1=40.6, lat2=71.6889, lon1=-73.8, lon2=0.25552, s12=5500000.0, S12=44095641862956.132812)
+# Direct: GDict(azi12=51, lat1=40.6, lat2=71.6889, lon1=-73.8, lon2=0.25552, S12=44095641862956.132812, s12=5500000.0)
 # RhumbSolve 'Test'@3: /opt/local/bin/RhumbSolve -p 10 \ 40.6 -73.8 51.0 5500000.0 (Direct3)
 # RhumbSolve 'Test'@3: '71.688899882813033 0.255519824423445 44095641862956.133' (0, stdout/-err)
 # RhumbSolve 'Test'@3: lat2=71.688899882813033, lon2=0.255519824423445, S12=44095641862956.133 (0)
@@ -466,8 +488,21 @@ if __name__ == _DMAIN_:
 # RhumbSolve 'Test'@9: azi12=-92.388887981699654, s12=12782581.0676841699, S12=-63760642939072.5 (0)
 # Inverse3: Distance3Tuple(distance=12782581.067684, initial=267.611112, final=267.611112)
 #
-# Line: RhumbLineSolve(invokation=1, rhumb=RhumbSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, f_=298.25722356, b=6356752.31424518), invokation=9, RhumbSolve='/opt/local/bin/RhumbSolve', status=0), status=0)
-# Position:    GDict(azi12=51, lat1=40.6, lat2=71.6889, lon1=-73.8, lon2=0.25552, s12=5500000.0, S12=44095641862956.132812) True
+# Line: RhumbLineSolve(invokation=1, rhumb=RhumbSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, e=0.08181919, b=6356752.31424518, f_=298.25722356), invokation=9, RhumbSolve='/opt/local/bin/RhumbSolve', status=0), status=0)
+#
+# RhumbLineSolve 'LineTest'@2: /opt/local/bin/RhumbSolve -p 10 -L 40.6 -73.8 51 \ 5500000.0 (Position)
+# RhumbLineSolve 'LineTest'@2: '71.688899882813033 0.255519824423445 44095641862956.133' (0, stdout/-err)
+# RhumbLineSolve 'LineTest'@2: lat2=71.688899882813033, lon2=0.255519824423445, S12=44095641862956.133 (0)
+# Position:    GDict(azi12=51, lat1=40.6, lat2=71.6889, lon1=-73.8, lon2=0.25552, S12=44095641862956.132812, s12=5500000.0) True
+#
+# RhumbLineSolve 'LineTest'@3: /opt/local/bin/RhumbSolve -p 10 -L 40.6 -73.8 51 \ 7500000.0 \ 15000000.0 \ 22500000.0 (Positions)
+# RhumbLineSolve 'LineTest'@3: '82.963368758705229 68.419738727076279 91279594511302.266\n54.737174788609103 nan nan\n12.189697523174663 nan nan' (0, stdout/-err)
+# RhumbLineSolve 'LineTest'@3: lat2=82.963368758705229, lon2=68.419738727076279, S12=91279594511302.266 (0)
+# RhumbLineSolve 'LineTest'@3: lat2=54.737174788609103, lon2=nan, S12=nan (0)
+# RhumbLineSolve 'LineTest'@3: lat2=12.189697523174663, lon2=nan, S12=nan (0)
+# Positions[0]: GDict(azi12=51, lat1=40.6, lat2=82.963369, lon1=-73.8, lon2=68.419739, S12=91279594511302.265625, s12=7500000.0)
+# Positions[1]: GDict(azi12=51, lat1=40.6, lat2=54.737175, lon1=-73.8, lon2=NAN, S12=NAN, s12=15000000.0)
+# Positions[2]: GDict(azi12=51, lat1=40.6, lat2=12.189698, lon1=-73.8, lon2=NAN, S12=NAN, s12=22500000.0)
 
 
 # % python3 -m pygeodesy.rhumb.solve 60 0 30 0 45 1e6
@@ -500,9 +535,16 @@ if __name__ == _DMAIN_:
 #  3 2233216.895 44.22871762, 17.86660260, -2.91432608e-01
 #  4 3168401.173 50.17678842, 26.60741388, 3.00555188e-02
 #  5 3082690.347 49.63189746, 25.76374255, -1.49446251e-04
-#  6 3083112.629 49.63458216, 25.76787599, -2.59865140e-09
-#  7 3083112.636 49.63458221, 25.76787606, -4.96052409e-16
-#  8 3083112.636 49.63458221, 25.76787606, 0.00000000e+00
+#  6 3083112.629 49.63458216, 25.76787599, -2.59865090e-09
+#  7 3083112.636 49.63458221, 25.76787606, -1.48815723e-15
+#  8 3083112.636 49.63458221, 25.76787606, 4.96052409e-16
+#  9 3083112.636 49.63458221, 25.76787606, 4.96052409e-16
+# 10 3083112.636 49.63458221, 25.76787606, -4.96052409e-16
+# 11 3083112.636 49.63458221, 25.76787606, 4.96052409e-16
+# 12 3083112.636 49.63458221, 25.76787606, -4.96052409e-16
+# 13 3083112.636 49.63458221, 25.76787606, 4.96052409e-16
+# 14 3083112.636 49.63458221, 25.76787606, -4.96052409e-16
+# 15 3083112.636 49.63458221, 25.76787606, 4.96052409e-16
 
 # **) MIT License
 #

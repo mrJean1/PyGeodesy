@@ -16,7 +16,7 @@ from pygeodesy.constants import NAN, _0_0
 # from pygeodesy.geodesicx import GeodesicAreaExact  # _MODS
 from pygeodesy.interns import _a12_, _azi1_, _azi2_, _DMAIN_, _lat1_, \
                               _lat2_, _lon1_, _lon2_, _m12_, _M12_, \
-                              _M21_, NN, _s12_, _S12_, _UNDER_
+                              _M21_, _NL_, NN, _s12_, _S12_, _UNDER_
 from pygeodesy.karney import Caps, _GTuple, _sincos2d, _Xables,  _Azi, \
                             _Deg, GeodesicError, _Lat, _Lon, _M, _M2
 from pygeodesy.lazily import _ALL_DOCS, _ALL_LAZY, _ALL_MODS as _MODS
@@ -29,7 +29,7 @@ from pygeodesy.solveBase import _SolveGDictBase, _SolveGDictLineBase
 from pygeodesy.utily import _unrollon, _Wrap, wrap360
 
 __all__ = _ALL_LAZY.geodsolve
-__version__ = '25.12.31'
+__version__ = '26.12.04'
 
 
 class GeodSolve12Tuple(_GTuple):
@@ -287,7 +287,7 @@ class GeodesicLineSolve(_GeodesicSolveBase, _SolveGDictLineBase):
            @return: A C{GDict} with 12 items C{lat1, lon1, azi1, lat2, lon2,
                     azi2, m12, a12, s12, M12, M21, S12}.
         '''
-        return self._GDictInvoke(self._cmdArc, self._Names_Distance, a12)._unCaps(outmask)
+        return self._GDictInvoke(self._cmdArc, self._Names_Distance, a12)._deCaps(outmask)
 
     @Property_RO
     def azi1(self):
@@ -331,14 +331,31 @@ class GeodesicLineSolve(_GeodesicSolveBase, _SolveGDictLineBase):
         self._notImplemented(lat0, lon0, **kwds)
 
     def Position(self, s12, outmask=Caps.STANDARD):
-        '''Find the position on the line given at distance B{C{s12}}.
+        '''Return the position on this line for the given distance B{C{s12}}.
 
            @arg s12: Distance from the first point to the second (C{meter}).
 
-           @return: A C{GDict} with 12 items C{lat1, lon1, azi1, lat2, lon2,
-                    azi2, m12, a12, s12, M12, M21, S12}, possibly C{a12=NAN}.
+           @return: A C{GDict} with up to 12 items C{lat1, lon1, azi1, lat2,
+                    lon2, azi2, m12, a12, s12, M12, M21, S12}, possibly
+                    C{a12=NAN}.
         '''
-        return self._GDictInvoke(self._cmdDistance, self._Names_Distance, s12)._unCaps(outmask)
+        r = self._GDictInvoke(self._cmdDistance, self._Names_Distance, s12)
+        return r._deCaps(outmask)
+
+    def Positions(self, s12s, outmask=Caps.STANDARD):
+        '''Yield several positions on this line with a single C{GeoSolve} invokation.
+
+           @arg s12s: Iterable, each a distance from the first point (C{meter}).
+
+           @return: Yield a C{GDict} with up to 12 items C{lat1, lon1, azi1, lat2,
+                    lon2, azi2, m12, a12, s12, M12, M21, S12}, possibly C{a12=NAN}
+                    for each B{C{s12s}} item.
+        '''
+        rs = s12s = tuple(s12s)
+        if s12s:
+            rs = self._GDictInvoke(self._cmdDistance, self._Names_Distance, *s12s, _S=_NL_)
+        for r in rs:
+            yield r._deCaps(outmask)
 
     @Property_RO
     def s13(self):
@@ -411,11 +428,15 @@ if __name__ == _DMAIN_:
         printf('Inverse3: %r', gS.Inverse3(40.6, -73.8, 51.6, -0.5), nt=v)
 
         glS = GeodesicLineSolve(gS, 40.6, -73.8, 51, name='LineTest')
-        printf('Line: %r', glS)
-        p = glS.Position(5.5e6)
-        printf('Position:    %r %s', p, p == r)
+        glS.verbose = v
+        printf('Line: %r', glS, nt=v)
         p = glS.ArcPosition(49.475527)
-        printf('ArcPosition: %r %s', p, p == r)
+        printf('ArcPosition: %r %s', p, p == r, nt=v)
+        p = glS.Position(5.5e6)
+        printf('Position:    %r %s', p, p == r, nt=v)
+        ps = glS.Positions((_ * 1.5e6 for _ in (5, 10, 15)))
+        for i, p in enumerate(ps):
+            printf('Positions[%s]: %r', i, p)
 
     _main()
 
@@ -428,8 +449,11 @@ if __name__ == _DMAIN_:
 # Inverse1: 49.94131021789904
 # Inverse3: Distance3Tuple(distance=5551759.400319, initial=51.198883, final=107.821777)
 # Line: GeodesicLineSolve(geodesic=GeodesicSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, f_=298.25722356, b=6356752.31424518), GeodSolve='/opt/local/bin/GeodSolve', invokation=6, status=0), invokation=1, status=0)
-# Position:    GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141173, s12=5500000.0) False
 # ArcPosition: GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141174, s12=5499999.948497) False
+# Position:    GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141173, s12=5500000.0) False
+# Positions[0]: GDict(a12=67.468657, azi1=51.0, azi2=125.183355, lat1=40.6, lat2=43.794811, lon1=-73.8, lon2=22.913598, s12=7500000.0)
+# Positions[1]: GDict(a12=135.032013, azi1=51.0, azi2=143.465722, lat1=40.6, lat2=-6.994277, lon1=-73.8, lon2=72.338367, s12=15000000.0)
+# Positions[2]: GDict(a12=202.563531, azi1=51.0, azi2=108.057615, lat1=40.6, lat2=-51.666772, lon1=-73.8, lon2=134.4706, s12=22500000.0)
 
 
 # % python3 -m pygeodesy.geodsolve --verbose
@@ -442,7 +466,7 @@ if __name__ == _DMAIN_:
 # GeodesicSolve 'Test'@2: /opt/local/bin/GeodSolve -f -E -p 10 \ 40.6 -73.8 51.0 5500000.0 (Direct)
 # GeodesicSolve 'Test'@2: '40.600000000000001 -73.799999999999997 51.000000000000000 51.884564505606761 -1.141172861200843 107.189397162605871 5500000.0000000000 49.475527463251460 4844148.7031014860 0.65091056699808614 0.65122865892196569 39735075134877.078' (0, stdout/-err)
 # GeodesicSolve 'Test'@2: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.0, lat2=51.884564505606761, lon2=-1.141172861200843, azi2=107.189397162605871, s12=5500000.0, a12=49.47552746325146, m12=4844148.703101486, M12=0.65091056699808614, M21=0.65122865892196569, S12=39735075134877.078 (0)
-# Direct: GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141173, m12=4844148.703101, M12=0.650911, M21=0.651229, s12=5500000.0, S12=39735075134877.078125)
+# Direct: GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141173, M12=0.650911, m12=4844148.703101, M21=0.651229, s12=5500000.0, S12=39735075134877.078125)
 # GeodesicSolve 'Test'@3: /opt/local/bin/GeodSolve -f -E -p 10 \ 40.6 -73.8 51.0 5500000.0 (Direct3)
 # GeodesicSolve 'Test'@3: '40.600000000000001 -73.799999999999997 51.000000000000000 51.884564505606761 -1.141172861200843 107.189397162605871 5500000.0000000000 49.475527463251460 4844148.7031014860 0.65091056699808614 0.65122865892196569 39735075134877.078' (0, stdout/-err)
 # GeodesicSolve 'Test'@3: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.0, lat2=51.884564505606761, lon2=-1.141172861200843, azi2=107.189397162605871, s12=5500000.0, a12=49.47552746325146, m12=4844148.703101486, M12=0.65091056699808614, M21=0.65122865892196569, S12=39735075134877.078 (0)
@@ -451,7 +475,7 @@ if __name__ == _DMAIN_:
 # GeodesicSolve 'Test'@4: /opt/local/bin/GeodSolve -f -E -p 10 -i \ 40.6 -73.8 51.6 -0.5 (Inverse)
 # GeodesicSolve 'Test'@4: '40.600000000000001 -73.799999999999997 51.198882845579824 51.600000000000001 -0.500000000000000 107.821776735514248 5551759.4003186813 49.941310217899037 4877684.6027061967 0.64472969205948238 0.64504567852134398 40041368848742.531' (0, stdout/-err)
 # GeodesicSolve 'Test'@4: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.198882845579824, lat2=51.600000000000001, lon2=-0.5, azi2=107.821776735514248, s12=5551759.4003186813, a12=49.941310217899037, m12=4877684.6027061967, M12=0.64472969205948238, M21=0.64504567852134398, S12=40041368848742.531 (0)
-# Inverse: GDict(a12=49.94131, azi1=51.198883, azi2=107.821777, lat1=40.6, lat2=51.6, lon1=-73.8, lon2=-0.5, m12=4877684.602706, M12=0.64473, M21=0.645046, s12=5551759.400319, S12=40041368848742.53125)
+# Inverse: GDict(a12=49.94131, azi1=51.198883, azi2=107.821777, lat1=40.6, lat2=51.6, lon1=-73.8, lon2=-0.5, M12=0.64473, m12=4877684.602706, M21=0.645046, s12=5551759.400319, S12=40041368848742.53125)
 # GeodesicSolve 'Test'@5: /opt/local/bin/GeodSolve -f -E -p 10 -i \ 40.6 -73.8 51.6 -0.5 (Inverse1)
 # GeodesicSolve 'Test'@5: '40.600000000000001 -73.799999999999997 51.198882845579824 51.600000000000001 -0.500000000000000 107.821776735514248 5551759.4003186813 49.941310217899037 4877684.6027061967 0.64472969205948238 0.64504567852134398 40041368848742.531' (0, stdout/-err)
 # GeodesicSolve 'Test'@5: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.198882845579824, lat2=51.600000000000001, lon2=-0.5, azi2=107.821776735514248, s12=5551759.4003186813, a12=49.941310217899037, m12=4877684.6027061967, M12=0.64472969205948238, M21=0.64504567852134398, S12=40041368848742.531 (0)
@@ -461,9 +485,26 @@ if __name__ == _DMAIN_:
 # GeodesicSolve 'Test'@6: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.198882845579824, lat2=51.600000000000001, lon2=-0.5, azi2=107.821776735514248, s12=5551759.4003186813, a12=49.941310217899037, m12=4877684.6027061967, M12=0.64472969205948238, M21=0.64504567852134398, S12=40041368848742.531 (0)
 # Inverse3: Distance3Tuple(distance=5551759.400319, initial=51.198883, final=107.821777)
 #
-# Line: GeodesicLineSolve(geodesic=GeodesicSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, f_=298.25722356, b=6356752.31424518), GeodSolve='/opt/local/bin/GeodSolve', invokation=6, status=0), invokation=1, status=0)
-# Position:    GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141173, s12=5500000.0) False
+# Line: GeodesicLineSolve(geodesic=GeodesicSolve(ellipsoid=Ellipsoid(name='WGS84', a=6378137, f=0.00335281, e=0.08181919, b=6356752.31424518, f_=298.25722356), GeodSolve='/opt/local/bin/GeodSolve', invokation=6, status=0), invokation=1, status=0)
+#
+# GeodesicLineSolve 'LineTest'@2: /opt/local/bin/GeodSolve -f -E -p 10 -L 40.6 -73.8 51 -a \ 49.475527 (ArcPosition)
+# GeodesicLineSolve 'LineTest'@2: '40.600000000000001 -73.799999999999997 51.000000000000000 51.884564642403383 -1.141173575785132 107.189396600393266 5499999.9484971622 49.475527000000000 4844148.6695613628 0.65091057312325240 0.65122866504506427 39735074737272.734' (0, stdout/-err)
+# GeodesicLineSolve 'LineTest'@2: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.0, lat2=51.884564642403383, lon2=-1.141173575785132, azi2=107.189396600393266, s12=5499999.9484971622, a12=49.475527, m12=4844148.6695613628, M12=0.6509105731232524, M21=0.65122866504506427, S12=39735074737272.734 (0)
 # ArcPosition: GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141174, s12=5499999.948497) False
+#
+# GeodesicLineSolve 'LineTest'@3: /opt/local/bin/GeodSolve -f -E -p 10 -L 40.6 -73.8 51 \ 5500000.0 (Position)
+# GeodesicLineSolve 'LineTest'@3: '40.600000000000001 -73.799999999999997 51.000000000000000 51.884564505606761 -1.141172861200843 107.189397162605871 5500000.0000000000 49.475527463251460 4844148.7031014860 0.65091056699808614 0.65122865892196569 39735075134877.078' (0, stdout/-err)
+# GeodesicLineSolve 'LineTest'@3: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.0, lat2=51.884564505606761, lon2=-1.141172861200843, azi2=107.189397162605871, s12=5500000.0, a12=49.47552746325146, m12=4844148.703101486, M12=0.65091056699808614, M21=0.65122865892196569, S12=39735075134877.078 (0)
+# Position:    GDict(a12=49.475527, azi1=51.0, azi2=107.189397, lat1=40.6, lat2=51.884565, lon1=-73.8, lon2=-1.141173, s12=5500000.0) False
+#
+# GeodesicLineSolve 'LineTest'@4: /opt/local/bin/GeodSolve -f -E -p 10 -L 40.6 -73.8 51 \ 7500000.0 \ 15000000.0 \ 22500000.0 (Positions)
+# GeodesicLineSolve 'LineTest'@4: '40.600000000000001 -73.799999999999997 51.000000000000000 43.794810885573654 22.913597651170249 125.183354637470899 7500000.0000000000 67.468656868859782 5889422.3977027303 0.38522293219128750 0.38538838459245556 52457380617987.508\n40.600000000000001 -73.799999999999997 51.000000000000000 -6.994276589643050 72.338366662350509 143.465722328307208 15000000.0000000000 135.032012787346872 4521465.3563935272 -0.70266288667926802 -0.70819239943772128 65368220055677.383\n40.600000000000001 -73.799999999999997 51.000000000000000 -51.666771711397068 134.470600116427420 108.057614898675496 22500000.0000000000 202.563531122654553 -2437508.2983942460 -0.92236907652038069 -0.92770948802655040 40349085403833.445' (0, stdout/-err)
+# GeodesicLineSolve 'LineTest'@4: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.0, lat2=43.794810885573654, lon2=22.913597651170249, azi2=125.183354637470899, s12=7500000.0, a12=67.468656868859782, m12=5889422.3977027303, M12=0.3852229321912875, M21=0.38538838459245556, S12=52457380617987.508 (0)
+# Positions[0]: GDict(a12=67.468657, azi1=51.0, azi2=125.183355, lat1=40.6, lat2=43.794811, lon1=-73.8, lon2=22.913598, s12=7500000.0)
+# GeodesicLineSolve 'LineTest'@4: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.0, lat2=-6.99427658964305, lon2=72.338366662350509, azi2=143.465722328307208, s12=15000000.0, a12=135.032012787346872, m12=4521465.3563935272, M12=-0.70266288667926802, M21=-0.70819239943772128, S12=65368220055677.383 (0)
+# Positions[1]: GDict(a12=135.032013, azi1=51.0, azi2=143.465722, lat1=40.6, lat2=-6.994277, lon1=-73.8, lon2=72.338367, s12=15000000.0)
+# GeodesicLineSolve 'LineTest'@4: lat1=40.600000000000001, lon1=-73.799999999999997, azi1=51.0, lat2=-51.666771711397068, lon2=134.47060011642742, azi2=108.057614898675496, s12=22500000.0, a12=202.563531122654553, m12=-2437508.298394246, M12=-0.92236907652038069, M21=-0.9277094880265504, S12=40349085403833.445 (0)
+# Positions[2]: GDict(a12=202.563531, azi1=51.0, azi2=108.057615, lat1=40.6, lat2=-51.666772, lon1=-73.8, lon2=134.4706, s12=22500000.0)
 
 # **) MIT License
 #

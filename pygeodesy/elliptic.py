@@ -88,7 +88,7 @@ from math import asin, asinh, atan, ceil, cosh, fabs, floor, radians, \
 # import operator as _operator  # from .fmath
 
 __all__ = _ALL_LAZY.elliptic
-__version__ = '26.11.09'
+__version__ = '26.11.22'
 
 _TolRD  =  zqrt(EPS * 0.002)
 _TolRF  =  zqrt(EPS * 0.030)
@@ -161,11 +161,11 @@ class Elliptic(_Named):
         '''(INTERNAL) Bulirsch' C{sncndn} routine.
         '''
         if self.kp2:
+            dn = _1_0
             # Numerische Mathematik 7, 1965, P 89
             # implements DLMF Eqs 22.17.2 - 22.17.4
             c, d, cd, mn = self._Bcd2mn4
             sn, cn = _sincos2(cd * x)
-            dn     = _1_0
             if sn:
                 a  = cn / sn
                 c *= a
@@ -174,15 +174,15 @@ class Elliptic(_Named):
                     c *= dn
                     dn = (n + a) / (m + a)
                     a  =  c / m
-                a  = _1_0 / hypot1(c)
-                sn = _flipsign(a, sn)
+                sn = _flipsign(_1_0 / hypot1(c), sn)
                 cn =  sn * c
                 if d:  # and _signBit(self.kp2):  # PYCHOK no cover
                     cn, dn = dn, cn
                     sn = sn / d  # /= chokes PyChecker
+            r =  sn, cn, dn
         else:  # .kp2 == 0
-            sn, cn, dn = _sncndn3(x)
-        return sn, cn, dn
+            r = _sncndn3(x)
+        return r
 
     @Property_RO
     def cD(self):
@@ -261,15 +261,11 @@ class Elliptic(_Named):
                 else:
                     cG = cH = cPi = INF  # XXX or NAN?
             else:
-                cG, cPi = self.cE, self.cK
+                cG  = self.cE
+                cPi = self.cK
                 # H = K - D but this involves large cancellations if k2 is near 1.
-                # So write (for alpha2 = 0)
-                #   H = int(cos(phi)**2 / sqrt(1-k2 * sin(phi)**2), phi, 0, pi/2)
-                #     = 1 / sqrt(1-k2) * int(sin(phi)**2 / sqrt(1-k2/kp2 * sin(phi)**2,...)
-                #     = 1 / kp * D(i * k/kp)
-                # and use D(k) = RD(0, kp2, 1) / 3, so
-                #   H = 1/kp * RD(0, 1/kp2, 1) / 3
-                #     = kp2 * RD(0, 1, kp2) / 3
+                # So write (for alpha2 = 0) ...
+                #   H = kp2 * RD(0, 1, kp2) / 3
                 # using <https://DLMF.NIST.gov/19.20.E18>.  Equivalently
                 #   RF(x, 1) - RD(0, x, 1) / 3 = x * RD(0, 1, x) / 3 for x > 0
                 # For k2 = 1 and alpha2 = 0, we have
@@ -434,7 +430,7 @@ class Elliptic(_Named):
                 phi, d = _Phi2((r - sn) / dn)
             else:  # PYCHOK no cover
                 d = _0_0  # XXX continue?
-            if fabs(d) < _EPStol:  # 3-4 trips
+            if fabs(d) < _EPStol:  # 3..4 trips
                 self._iteration += i
                 break
         else:  # PYCHOK no cover
@@ -699,8 +695,7 @@ class Elliptic(_Named):
 #
 #          @return: C{phi} (C{float}).
 #       '''
-#       _, _, _, phi = self._Jsncndn4(x)
-#       return phi
+#       return self._Jsncndn3(x, am=True)
 
     @Property_RO
     def _Jpac2(self):
@@ -719,8 +714,8 @@ class Elliptic(_Named):
         self._iteration += i
         return p, ac
 
-    def _Jsncndn4(self, x):
-        '''(INTERNAL) Jacobi's C{(sn, cn, dn, phi)}, C++ v 2.8.
+    def _Jsncndn3(self, x, am=False):
+        '''(INTERNAL) Jacobi's C{(sn, cn, dn)} or amplitude C{phi}, C++ v 2.8.
         '''
         if self.k2:
             if self.kp2:  # reduce C{x} as C{y}
@@ -730,27 +725,25 @@ class Elliptic(_Named):
                 if not y:
                     sn = phi =  y
                     cn = dn  = _1_0
-                elif fabs(y) == self.cK:
+                elif fabs(y) == self.cK:  # PYCHOK no cover
                     cn, dn  = _0_0, sqrt(self.kp2)
                     sn, phi = _1_0, PI_2
                     if y < 0:
-                        sn, phi = (-sn), -phi
+                        sn, phi = neg_(sn, phi)
                 else:  # see DLMF Sec 22.20(ii) and U{Sala 1989
-                    # <https://doi.org/10.1137/0520100>}, Sec 5.
+                    # <https://doi.org/10.1137/0520100>}, Sec 5
                     p, ac =  self._Jpac2
                     phi   = _Jphi(p * y, ac, self.k2)
                     # use cn = 0 if fabs(phi) > PI_2
-                    sn, cn, dn = self._sncndn3(phi, True)
+                    sn, cn, dn = self._sncndn3(phi, cn0=True)
                 if (n % 2):  # isodd(n)
-                    cn, sn = (-cn), -sn
-                phi += PI * n
-            else:  # .kp2 == 0
-                sn, cn, dn = _sncndn3(x)
-                phi = atan(sinh(x))  # gd(x)
+                    sn, cn = neg_(sn, cn)
+                r = (phi + PI * n) if am else (sn, cn, dn)
+            else:  # .kp2 == 0, .k2 != 0
+                r = atan(sinh(x)) if am else _sncndn3(x)  # gd(x)
         else:  # .k2 == 0
-            sn, cn  = _sincos2(x)
-            dn, phi = _1_0, x
-        return sn, cn, dn, phi  # XXX phi unused
+            r = x if am else self._sncndn3(x, dn1=True)
+        return r  # == phi if am else (sn, cn, dn)
 
     @Property_RO
     def k2(self):
@@ -818,11 +811,11 @@ class Elliptic(_Named):
         self._iteration = 0
 
     def sncndn(self, x, jam=False):  # XXX jam=True tests
-        '''The Jacobi amplitude or Bulirsch' elliptic function.
+        '''Jacobi's or Bulirsch' 3-tuple C{(sn, cn, dn)}.
 
            @arg x: The argument (C{float}).
            @kwarg jam: If C{True}, use the Jacobi amplitude otherwise
-                       Bulirsch' elliptic function (C{bool}).
+                       Bulirsch' function (C{bool}).
 
            @return: An L{Elliptic3Tuple}C{(sn, cn, dn)} with C{*n(B{x}, k)}.
 
@@ -830,21 +823,22 @@ class Elliptic(_Named):
         '''
         i = self._iteration
         try:  # Jacobi amplitude, C++ am v 2.8
-            sn_cn_dn = self._Jsncndn4(x)[:3] if jam else \
-                       self._Bsncndn3(x)  # handles .kp2 == 0
+            x = Scalar(x=x)  # XXX Radians?
+            t = self._Jsncndn3(x) if jam else \
+                self._Bsncndn3(x)  # handles .kp2 == 0
         except Exception as X:
             raise _ellipticError(self.sncndn, x, jam=jam, kp2=self.kp2, cause=X)
 
         i = self._iteration - i
-        return Elliptic3Tuple(*sn_cn_dn, iteration=i or None)
+        return Elliptic3Tuple(*t, iteration=i or None)
 
-    def _sncndn3(self, phi, cn0=False):
-        '''(INTERNAL) Helper for C{.fEinv}, C{._fXf} and C{._Jsncndn4}.
+    def _sncndn3(self, phi, cn0=False, dn1=False):
+        '''(INTERNAL) Helper for C{.fEinv}, C{._fXf} and C{._Jsncndn3}.
         '''
         sn, cn = _sincos2(phi)
         if cn0 and _signBit(cn):
             cn = _0_0
-        return sn, cn, self.fDelta(sn, cn)
+        return sn, cn, (_1_0 if dn1 else self.fDelta(sn, cn))
 
     @staticmethod
     def fRC(x, y):
@@ -888,7 +882,7 @@ class Elliptic(_Named):
                    _rF2(z, x) if y == 0 else (
                    _rF2(x, y) if z == 0 else (
                    _rC( x, y) if y == z else (
-                   _rC( y, z) if z == x else (
+                   _rC( y, z) if x == z else (
                    _rC( z, x) if x == y else float(_RF3(x, y, z)))))))
         except Exception as X:
             raise _ellipticError(Elliptic.fRF, x, y, z, cause=X)
@@ -977,15 +971,18 @@ class _Hdot(dict):
     '''(INTERNAL) Caching helper for C{_Horner} and C{_RF3}.
     '''
     def __call__(self, F, h, *Xys):
-        k  = Xys[1]  # unique key
-        ys = self.get(k, None)
-        if ys is None:
-            self[k] = ys = tuple((y / h) for y in Xys[1::2])
+        k = Xys[1]  # unique key
+        try:  # ys[] / h cached at key k
+            ys = self[k]
+        except KeyError:
+            ys = tuple((y / h) for y in Xys[1::2])
+            self[k] = ys
+        # assert len(ys) * 2 == len(Xys)
         try:
-            D  = Fdot(Xys[0::2], *ys, f2product=True)
+            D = Fdot(Xys[0::2], *ys, f2product=True)
         except (OverflowError, TypeError, ValueError):
-            ts = map(_operator.mul, Xys[0::2], ys)
-            D  = Fsum(*ts, nonfinites=True)  # _Ksum(0, 0, *ts)
+            m = map(_operator.mul, Xys[0::2], ys)
+            D = Fsum(*m, nonfinites=True)  # _Ksum(0, 0, *m)
         return D.fmul(F)  # Fsum
 
 _Hdot = _Hdot()  # PYCHOK singleton
@@ -1096,7 +1093,7 @@ class _RJfma(object):
 def _abm3(x, y, inst=None, Tol=_TolRG0):
     '''(INTERNAL) Yield Carlson 3-tuples C{(xn, yn, m)}.
     '''
-    a, b = sqrt(x), (sqrt(y) if y != _1_0 else y)
+    a, b = sqrt(x), (sqrt(y) if y != 1 else y)
     if b > a:
         b, a = a, b
     yield a, -b, _0_5  # (x0 + y0)**2 * _0_5
@@ -1175,14 +1172,13 @@ def _Hsum(S, e1, E2, E3, E4, E5, over):
     #    + 3*E5/26 - E2**3/16 + 3*E3**2/40 + 3*E2*E4/20
     #    + 45*E2**2*E3/272 - 9*(E3*E4+E2*E5)/68)
     # converted to Horner-like form ...
-    _1 = _1_0
     h  =  4084080
     S *=  e1
-    S += _Hdot(E5, h, E2, -540540,                            _1,  471240)
-    S += _Hdot(E4, h, E2,  612612,               E3, -540540, _1, -556920)
-    S += _Hdot(E3, h, E2, -706860, E22,  675675, E3,  306306, _1,  680680)
-    S += _Hdot(E2, h, E2,  417690, E22, -255255,              _1, -875160)
-    S += _1
+    S += _Hdot(E5, h, E2, -540540,                            _1_0,  471240)
+    S += _Hdot(E4, h, E2,  612612,               E3, -540540, _1_0, -556920)
+    S += _Hdot(E3, h, E2, -706860, E22,  675675, E3,  306306, _1_0,  680680)
+    S += _Hdot(E2, h, E2,  417690, E22, -255255,              _1_0, -875160)
+    S += _1_0
     if over:
         e1 *= over
     return S.fdiv(e1)  # Fsum
@@ -1239,10 +1235,10 @@ def _rC(x, y):
         d = x - y
         r = asinh(sqrt(-x / y))  # atanh(sqrt(x / (x - y)))
     else:  # PYCHOK no cover
-        d = 0  # y == 0
-    if d > 0 and x >= 0:
-        return r / sqrt(d)  # PYLINT E0606 float
-    raise _ellipticError(Elliptic.fRC, x, y)
+        d = r = 0  # y == 0
+    if d <= 0 or x < 0:
+        raise _ellipticError(Elliptic.fRC, x, y)
+    return r / sqrt(d)  # float
 
 
 def _rD(y, z, *over):
@@ -1258,7 +1254,7 @@ def _RD(x, y, z, over=_0_0, inst=None):
     L = _List(x, y, z)
     S =  Fsum()
     for a, m, r, s in L.amrs4(True, _TolRF, inst):
-        if s:  # except sentinel
+        if s:  # not sentinel
             S += _3_over(r, s[2] * m)  # s[2] = sqrt(z)
     m   *=  a  # PYLINT W0631
     x, y =  L.rescale(-m, x, y)
@@ -1315,24 +1311,23 @@ def _RF3(x, y, z, inst=None):  # 3-arg version
     # (1 - E2/10 + E3/14 + E2**2/24 - 3*E2*E3/44
     #    - 5*E2**3/208 + 3*E3**2/104 + E2**2*E3/16)
     # converted to Horner-like form ...
-    _1 = _1_0
     h  =  240240
-    S  = _Hdot(e3, h, e4, 15015, e3, 6930, e2, -16380, _1,  17160)
-    S += _Hdot(e2, h, e4, -5775,           e2,  10010, _1, -24024)
-    S += _1
+    S  = _Hdot(e3, h, e4, 15015, e3, 6930, e2, -16380, _1_0,  17160)
+    S += _Hdot(e2, h, e4, -5775,           e2,  10010, _1_0, -24024)
+    S += _1_0
     return S.fdiv(sqrt(a))  # PYLINT W0631 Fsum
 
 
 def _rG2(x, y, inst=None, PI_=PI_4):  # 2-args
     '''(INTERNAL) Carlson, eqs 2.36 - 2.39.
     '''
-    a  = b = None  # silence PYLINT
     rs = []
     _r = rs.append
     for a, b, m in _abm3(x, y, inst):  # PYCHOK yield
-        _r((a - b)**2 * m)
+        if m:  # not sentinel
+            _r((a - b)**2 * m)
     rs = _fsum(rs)
-    return _over(rs * PI_, a + b)
+    return _over(rs * PI_, a + b)  # PYLINT W0631 float
 
 
 def _rG3(x, y, z):  # 3-arg version  # in .triaxials.bases
@@ -1356,7 +1351,7 @@ def _RJ(x, y, z, P, over=_0_0, inst=None):
     n =  neg(_xyzp(x, y, z, -P))
     S =  Fsum()
     for a, m, _, s in L.amrs4(True, _TolRD, inst):
-        if s:  # except sentinel
+        if s:  # not sentinel
             d = _xyzp(*s)
             if d:
                 if n:

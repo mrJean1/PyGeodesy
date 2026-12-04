@@ -76,7 +76,7 @@ from pygeodesy.utily import atan2, atan2b, atan2d, sincos2, sincos2d, \
 from math import cos, degrees, fabs, radians, tan as _tan
 
 __all__ = _ALL_LAZY.ellipsoidalVincenty
-__version__ = '25.05.26'
+__version__ = '26.11.12'
 
 _antipodal_to_ = _SPACE_(_antipodal_, _to_)
 
@@ -335,13 +335,9 @@ class LatLon(LatLonEllipsoidalBaseDI):
         return _COLONSPACE_(Fmt.no_convergence(e), _and(*t))  # PYLINT E1120
 
 
-def _AB2(u2):  # WGS84 e22 = 0.00673949674227643
-    # 2-Tuple C{(A, B)} polynomials
-    if u2:
-        A = Fpolynomial(u2, 16384, 4096, -768, 320, -175).fover(16384)
-        B = Fpolynomial(u2,     0,  256, -128,  74,  -47).fover( 1024)
-        return A, B
-    return _1_0, _0_0
+def _AB2(u2):  # 2-Tuple C{(A, B)} polynomials
+    return (Fpolynomial(u2, 16384, 4096, -768, 320, -175).fover(16384),
+            Fpolynomial(u2,     0,  256, -128,  74,  -47).fover( 1024)) if u2 else (_1_0, _0_0)
 
 
 def _c2sm2(c2sm):

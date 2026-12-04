@@ -71,7 +71,7 @@ from pygeodesy.utily import asin1, atan1, atan2, atan2b, atan2d, \
 from math import acos, degrees, fabs, sin, sqrt
 
 __all__ = _ALL_LAZY.azimuthal
-__version__ = '26.10.30'
+__version__ = '26.11.12'
 
 _EPS_K         = _EPStol * _0_1  # Karney's eps_ or _EPSmin * _0_1?
 _over_horizon_ = 'over horizon'
@@ -485,15 +485,15 @@ class _EquidistantBase(_AzimuthalGeodesic):
            @kwarg name: Optional C{B{name}=NN} for the location (C{str}).
 
            @return: An L{Azimuthal7Tuple}C{(x, y, lat, lon, azimuth, scale, datum)}
-                    with easting C{x} and northing C{y} of point in C{meter} and C{lat}
+                    with easting C{x} and northing C{y} of point in C{meter}, C{lat}
                     and C{lon} in C{degrees} and C{azimuth} clockwise from true North.
                     The C{scale} of the projection is C{1} in I{radial} direction and
                     is C{1 / reciprocal} in the direction perpendicular to this.
 
            @raise AzimuthalError: Invalid B{C{lat}} or B{C{lon}}.
 
-           @note: A call to C{.forward} followed by a call to C{.reverse} will return
-                  the original C{lat, lon} to within roundoff.
+           @note: A call to C{.forward} followed by a call to C{.reverse} returns
+                  the original C{lat, lon} within roundoff.
        '''
         r = self.geodesic.Inverse(self.lat0, self.lon0,
                                   Lat_(lat), Lon_(lon), outmask=self._mask)
@@ -656,7 +656,7 @@ class Gnomonic(_AzimuthalBase):
            @kwarg name: Optional C{B{name}=NN} for the location (C{str}).
 
            @return: An L{Azimuthal7Tuple}C{(x, y, lat, lon, azimuth, scale, datum)}
-                    with easting C{x} and northing C{y} of point in C{meter} and C{lat}
+                    with easting C{x} and northing C{y} of point in C{meter}, C{lat}
                     and C{lon} in C{degrees} and C{azimuth} clockwise from true North.
                     The C{scale} of the projection is C{1} in I{radial} direction and
                     is C{1 / reciprocal} in the direction perpendicular to this.
@@ -682,11 +682,10 @@ class Gnomonic(_AzimuthalBase):
            @return: The geodetic (C{LatLon}) or if C{B{LatLon} is None} an
                     L{Azimuthal7Tuple}C{(x, y, lat, lon, azimuth, scale, datum)}.
 
-           @note: The C{lat} will be in the range C{[-90..90] degrees} and C{lon}
-                  in the range C{[-180..180] degrees}.  The C{scale} of the
-                  projection is C{1} in I{radial} direction, C{azimuth} clockwise
-                  from true North and C{1 / reciprocal} in the direction
-                  perpendicular to this.
+           @note: The C{lat} will be in the range C{[-90..90] degrees} and C{lon} in the
+                  range C{[-180..180] degrees}.  The C{scale} of the projection is C{1}
+                  in I{radial} direction, C{azimuth} clockwise from true North and C{1 /
+                  reciprocal} in the direction perpendicular to this.
         '''
         def _c(c):
             return atan1(c) if c > EPS else None
@@ -711,11 +710,11 @@ def gnomonic(lat0, lon0, datum=_WGS84, exact=False, geodsolve=False, **name):
        @return: A L{GnomonicExact}, L{GnomonicGeodSolve},
                 L{GnomonicKarney} or L{Gnomonic} instance.
 
-       @raise AzimuthalError: Invalid B{C{lat0}} or B{C{lon0}} or
-                              (spherical) B{C{datum}}.
+       @raise AzimuthalError: Invalid B{C{lat0}} or B{C{lon0}} or (spherical)
+                              B{C{datum}}.
 
-       @raise GeodesicError: Issue with L{GeodesicExact}, L{GeodesicSolve}
-                             or I{Karney}'s wrapped C{Geodesic}.
+       @raise GeodesicError: Issue with L{GeodesicExact}, L{GeodesicSolve} or
+                             I{Karney}'s wrapped C{Geodesic}.
 
        @raise TypeError: Invalid B{C{datum}}.
     '''
@@ -751,7 +750,7 @@ class _GnomonicBase(_AzimuthalGeodesic):
            @kwarg name: Optional C{B{name}=NN} for the location (C{str}).
 
            @return: An L{Azimuthal7Tuple}C{(x, y, lat, lon, azimuth, scale, datum)}
-                    with easting C{x} and northing C{y} in C{meter} and C{lat} and
+                    with easting C{x} and northing C{y} in C{meter}, C{lat} and
                     C{lon} in C{degrees} and C{azimuth} clockwise from true North.
                     The C{scale} of the projection is C{1 / reciprocal**2} in I{radial}
                     direction and C{1 / reciprocal} in the direction perpendicular to
@@ -792,10 +791,10 @@ class _GnomonicBase(_AzimuthalGeodesic):
 
            @raise AzimuthalError: No convergence.
 
-           @note: The C{lat} will be in the range C{[-90..90] degrees} and C{lon} in the range
-                  C{[-180..180] degrees}.  The C{azimuth} is clockwise from true North.  The
-                  scale is C{1 / reciprocal**2} in C{radial} direction and C{1 / reciprocal}
-                  in the direction perpendicular to this.
+           @note: The C{lat} will be in the range C{[-90..90] degrees} and C{lon} in the
+                  range C{[-180..180] degrees}.  The C{azimuth} is clockwise from true
+                  North.  The scale is C{1 / reciprocal**2} in C{radial} direction and
+                  C{1 / reciprocal} in the direction perpendicular to this.
         '''
         e, n, z, q = _enzh4(x, y)
 
@@ -954,7 +953,7 @@ class LambertEqualArea(_AzimuthalBase):
            @kwarg name: Optional C{B{name}=NN} for the location (C{str}).
 
            @return: An L{Azimuthal7Tuple}C{(x, y, lat, lon, azimuth, scale, datum)}
-                    with easting C{x} and northing C{y} of point in C{meter} and C{lat}
+                    with easting C{x} and northing C{y} of point in C{meter}, C{lat}
                     and C{lon} in C{degrees} and C{azimuth} clockwise from true North.
                     The C{scale} of the projection is C{1} in I{radial} direction and
                     is C{1 / reciprocal} in the direction perpendicular to this.
@@ -1009,7 +1008,7 @@ class Orthographic(_AzimuthalBase):
            @kwarg name: Optional C{B{name}=NN} for the location (C{str}).
 
            @return: An L{Azimuthal7Tuple}C{(x, y, lat, lon, azimuth, scale, datum)}
-                    with easting C{x} and northing C{y} of point in C{meter} and C{lat}
+                    with easting C{x} and northing C{y} of point in C{meter}, C{lat}
                     and C{lon} in C{degrees} and C{azimuth} clockwise from true North.
                     The C{scale} of the projection is C{1} in I{radial} direction and
                     is C{1 / reciprocal} in the direction perpendicular to this.
@@ -1063,7 +1062,7 @@ class Stereographic(_AzimuthalBase):
            @kwarg name: Optional C{B{name}=NN} for the location (C{str}).
 
            @return: An L{Azimuthal7Tuple}C{(x, y, lat, lon, azimuth, scale, datum)}
-                    with easting C{x} and northing C{y} of point in C{meter} and C{lat}
+                    with easting C{x} and northing C{y} of point in C{meter}, C{lat}
                     and C{lon} in C{degrees} and C{azimuth} clockwise from true North.
                     The C{scale} of the projection is C{1} in I{radial} direction and
                     is C{1 / reciprocal} in the direction perpendicular to this.

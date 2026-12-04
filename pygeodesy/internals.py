@@ -463,14 +463,25 @@ def _plural(noun, n, nn=NN):
     return NN(noun, _s_) if n > 1 else (noun if n else nn)
 
 
-def _popen2(cmd, stdin=None):  # in .mgrs, .solveBase, .testMgrs
+def _popen2(cmd, stdin=None):  # in .karney, .mgrs, .solveBase, .testMgrs
     '''(INTERNAL) Invoke C{B{cmd} tuple} and return 2-tuple C{(std, status)}
        with all C{stdout/-err} output, I{stripped} and C{int} exit status.
     '''
     _Popen, kwds = _MODS._Popen_kwds2
-    p = _Popen(cmd, **kwds)  # PYCHOK kwArgs
-    r =  p.communicate(stdin)[0]  # stdout + NL + stderr
-    return _MODS.basics.ub2str(r).strip(), p.returncode
+    P = _Popen(cmd, **kwds)  # PYCHOK kwArgs
+    r =  P.communicate(stdin)[0]  # stdout == stdout + NL + stderr
+    return _MODS.basics.ub2str(r).strip(), P.returncode
+
+
+# def _popen3(cmd, stdin=None):
+#     '''(INTERNAL) Invoke C{B{cmd} tuple} and return 3-tuple C{(std, status, Popen)}
+#        with all C{stdout/-err} output, I{stripped}, the C{int} exit status and the
+#        C{_Popen} instance still open.
+#     '''
+#     _Popen, kwds = _MODS._Popen_kwds2
+#     P = _Popen(cmd, **kwds)  # PYCHOK kwArgs
+#     r =  P.communicate(stdin)[0]  # stdout == stdout + NL + stderr
+#     return _MODS.basics.ub2str(r).strip(), P.returncode, P
 
 
 def _pregistry(registry):
@@ -734,7 +745,7 @@ def _versions(sep=_SPACE_, **prefix_version):  # in pyaxqg, pybelbg, pyrdnap
 
 
 __all__ = tuple(map(typename, (machine, print_, printf, typename)))
-__version__ = '26.10.03'
+__version__ = '26.12.02'
 
 if __name__ == _DMAIN_:
 

@@ -4,7 +4,7 @@
 # Some basic C{rhumb.aux_} vs C++ C{RhumbSolve} tests.
 
 __all__ = ('Tests',)
-__version__ = '24.08.30'
+__version__ = '26.12.03'
 
 from bases import coverage, _fLate, RhumbSolve, startswith, TestsBase
 
@@ -337,6 +337,9 @@ class Tests(TestsBase):
                 self.test('unroll', S.unroll, t)
                 S.verbose = t = True
                 self.test('verbose', S.verbose, t)
+
+                p1, p2 = S.Positions((2e6, 2e6))
+                self.test('Positions', p1.toStr(), p2.toStr())
 
 
 if __name__ == '__main__':

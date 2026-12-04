@@ -93,7 +93,7 @@ from pygeodesy.utm import _cmlon, _LLEB, _parseUTM5, _toBand, _toXtm8, \
 from math import asinh, degrees, radians, sinh, sqrt
 
 __all__ = _ALL_LAZY.etm
-__version__ = '25.09.15'
+__version__ = '26.11.12'
 
 _OVERFLOW = _1_EPS**2  # ~2e+31
 _TAYTOL   =  pow(EPS,  0.6)
@@ -577,7 +577,7 @@ class ExactTransverseMercator(_NamedBase):
         '''
         return _3_0 / (self._mv * self._e)
 
-    def _Newton2(self, taup, lam, u, v, C, *psi):  # or (xi, eta, u, v)
+    def _Newton2(self, taup, lam, u, v, C, psi2=0):  # or (xi, eta, u, v)
         '''(INTERNAL) Invert C{_zetaInv2} or C{_sigmaInv2} using Newton's method.
 
            @return: 2-Tuple C{(u, v)}.
@@ -585,9 +585,9 @@ class ExactTransverseMercator(_NamedBase):
            @raise ETMError: No convergence.
         '''
         sca1, tol2 = _1_0, _TOL_10
-        if psi:  # _zetaInv2
-            sca1 = sca1 / hypot1(taup)  # /= chokes PyChecker
-            tol2 = tol2 / max(psi[0], _1_0)**2
+        if psi2:  # _zetaInv2
+            tol2 = tol2 / psi2  # /= chokes PyChecker
+            sca1 = sca1 / hypot1(taup)
 
             _zeta3    = self._zeta3
             _zetaDwd2 = self._zetaDwd2
@@ -595,12 +595,11 @@ class ExactTransverseMercator(_NamedBase):
             _zeta3    = self._sigma3
             _zetaDwd2 = self._sigmaDwd2
 
-        d2, r = tol2, self.raiser
-        _U_2  = Fsum(u).fsum2f_
-        _V_2  = Fsum(v).fsum2f_
-        # min iterations 2, max 6 or 7, mean 3.9 or 4.0
-        _hy2  = hypot2
-        for i in range(1, _TRIPS):  # GEOGRAPHICLIB_PANIC
+        _U_2 = Fsum(u).fsum2f_
+        _V_2 = Fsum(v).fsum2f_
+        _hy2 = hypot2
+        d2   = tol2
+        for i in range(1, _TRIPS):  # min 2, max 6..7
             sncndn6 =  self._sncndn6(u, v)
             du, dv  = _zetaDwd2(*sncndn6)
             T, L, _ = _zeta3(v, *sncndn6)
@@ -609,15 +608,15 @@ class ExactTransverseMercator(_NamedBase):
             u, dU = _U_2(T * du,  L * dv)
             v, dV = _V_2(T * dv, -L * du)
             if d2 < tol2:
-                r = False
+                self._iteration = i
                 break
             d2 = _hy2(dU, dV)
-
-        self._iteration = i
-        if r:  # PYCHOK no cover
-            n = callername(up=2, underOK=True)
-            t = unstr(n, taup, lam, u, v, C=C)
-            raise ETMError(Fmt.no_convergence(d2, tol2), txt=t)
+        else:  # PYCHOK no cover
+            if self.raiser:
+                n = callername(up=2, underOK=True)
+                t = unstr(n, taup, lam, u, v, C=C)
+                e = Fmt.no_convergence(d2, tol2)
+                raise ETMError(e, txt=t)
         return u, v
 
     @property_doc_(''' raise an L{ETMError} for convergence failures (C{bool}).''')
@@ -958,7 +957,7 @@ class ExactTransverseMercator(_NamedBase):
         psi = asinh(taup)
         u, v, t, self._zetaC = self._zetaInv04(psi, lam)
         if not t:
-            u, v = self._Newton2(taup, lam, u, v, self._zetaC, psi)
+            u, v = self._Newton2(taup, lam, u, v, self._zetaC, max(psi**2, _1_0))
         return u, v
 
     def _zetaInv04(self, psi, lam):

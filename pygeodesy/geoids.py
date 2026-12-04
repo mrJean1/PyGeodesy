@@ -127,7 +127,7 @@ except ImportError:  # Python 3+
     from pygeodesy.basics import ub2str as _ub2str
 
 __all__ = _ALL_LAZY.geoids
-__version__ = '26.08.26'
+__version__ = '26.11.12'
 
 _assert_    = 'assert'
 _bHASH_     = b'#'
@@ -242,9 +242,9 @@ class _GeoidBase(_HeightBase):
         xs, self._lon_d = self._gaxis2(p.wlon, p.dlon, p.nlon, _lon_ + _s_)
 
         bb = ys[0], ys[-1], xs[0], xs[-1] + p.dlon  # fudge lon_hi
-        # geoid grids are typically stored in row-major order, some
-        # with rows (90..-90) reversed and columns (0..360) wrapped
-        # to Easten longitude, 0 <= east < 180 and 180 <= west < 360
+        # geoid grids are typically stored in row-major order, some with
+        # rows (90..-90) reversed north..south and columns (0..360) wrapped
+        # to Eastern longitude, 0 <= east < 180 and 180 <= west < 360
         k = self.kind
         if k in self._k2interp2d:  # see _HeightBase
             self._interp2d(xs, ys, hs, kind=k)
@@ -565,12 +565,12 @@ class _GeoidBase(_HeightBase):
         return self._llh3LL(self._lowerleft, LatLon)
 
     @Property_RO
-    def _loweright(self):
-        '''(INTERNAL) Cache for C{.loweright}.
+    def _lowerright(self):
+        '''(INTERNAL) Cache for C{.lowerright}.
         '''
         return self._llh3(self._lat_lo, self._lon_hi - self._fudge)
 
-    def loweright(self, LatLon=None):
+    def lowerright(self, LatLon=None):
         '''Return the lower-right location and height of this geoid.
 
            @kwarg LatLon: Optional class to return the location and height
@@ -580,9 +580,9 @@ class _GeoidBase(_HeightBase):
                     otherwise a B{C{LatLon}} instance with the lat-, longitude and
                     geoid height of the lower-right, SE grid corner.
         '''
-        return self._llh3LL(self._loweright, LatLon)
+        return self._llh3LL(self._lowerright, LatLon)
 
-    lowerright = loweright  # synonymous
+    loweright = lowerright  # synonymous
 
     @Property_RO
     def _lowest(self):
@@ -769,6 +769,8 @@ class _GeoidBase(_HeightBase):
                     geoid height of the upper-right, NE grid corner.
         '''
         return self._llh3LL(self._upperright, LatLon)
+
+    upperight = upperright  # synonymous
 
 
 class GeoidEGM96(_GeoidBase):
@@ -1685,12 +1687,13 @@ class _PGM(_Gpars):
         self.slat, self.wlon = self.Origin  # PYLINT E0633
         # note, negative .dlat and .rlat since rows
         # are from .slat 90N down in decreasing lat
-        self.dlat, self.dlon = (_180_0 / (1 - nlat)), (_360_0 / nlon)
-        self.rlat, self.rlon = ((1 - nlat) / _180_0), (nlon / _360_0)
+        s = 1 - nlat
+        self.dlat, self.dlon = (_180_0 / s), (_360_0 / nlon)
+        self.rlat, self.rlon = (s / _180_0), (nlon / _360_0)
 
         # grid corners in earth (lat, lon), .slat = 90, .dlat < 0
         n = float(self.slat)
-        s = n + self.dlat * (nlat - 1)
+        s = n - s * self.dlat
         w = self.wlon - self.glon
         e = w + self.dlon * nlon
         self.crop4 = s, w, n, e

@@ -16,7 +16,8 @@ from pygeodesy.constants import _0_0, _0_5, _360_0, _over
 # from pygeodesy.ellipses import Ellipse  # _MODS
 from pygeodesy.errors import GeodesicError, _xkwds_get
 # from pygeodesy.fmath import hypot  # from .angles
-from pygeodesy.interns import NN, _a12_, _DMAIN_, _s12_, _UNDER_, _UNUSED_
+from pygeodesy.interns import _a12_, _DMAIN_, _NL_, NN, _s12_, \
+                              _UNDER_, _UNUSED_
 from pygeodesy.karney import Caps, _GTuple, _Xables,  sincos2d
 # from pygeodesy.lazily import _ALL_DOCS, _ALL_LAZY, _ALL_MODS as _MODS
 from pygeodesy.props import Property, Property_RO, property_RO
@@ -26,7 +27,7 @@ from pygeodesy.units import Degrees, Meter
 # from pygeodesy.utily import sincos2d  # from .karney
 
 __all__ = _ALL_LAZY.geod3solve
-__version__ = '26.02.12'
+__version__ = '26.12.04'
 
 _Triaxial3_WGS84 = Triaxial3s.WGS84_3r  # a=6378172, b=6378102, c=6356752
 
@@ -61,13 +62,19 @@ class Geod3Solve8Tuple(_GTuple):
 #       return Deg(d)
 
 
+_key2Caps = (Caps.LATITUDE, Caps.LONGITUDE, Caps.AZIMUTH) * 2 + \
+            (Caps.DISTANCE,) * 2
+assert len(_key2Caps) == len(Geod3Solve8Tuple._Names_)
+_key2Caps = dict(zip(Geod3Solve8Tuple._Names_, _key2Caps))  # like .karney._key2Caps
+
+
 class _Geodesic3SolveBase(_Solve3Base):
     '''(INTERNAL) Base class for L{Geodesic3Solve} and L{GeodesicLine3Solve}.
     '''
     _a12x          =  Geod3Solve8Tuple._Names_.index(_a12_)  # last
     _Error         =  Geodesic3Error
     _Names_Direct  = _Names_Distance = \
-    _Names_Inverse =  Geod3Solve8Tuple._Names_[:_a12x]  # 7 only, always
+    _Names_Inverse =  Geod3Solve8Tuple._Names_[:_a12x]  # 7 only, ALWAYS
     _triaxial3     = _Triaxial3_WGS84
     _Xable_name    = _Xables.Geod3Solve.__name__  # typename
     _Xable_path    = _Xables.Geod3Solve()  # PYLINT E1120
@@ -177,12 +184,11 @@ class Geodesic3Solve(_Geodesic3SolveBase):
         '''
         d = r.s12
         if d:
-            a, b, c = self.triaxial3.abc3
-            E = _MODS.ellipses.Ellipse
-            z = _toAzi(r.alp1) + _toAzi(r.alp2)
-            s, z = sincos2d(z * _0_5)
-            d *= hypot(_over(s, E(a, b).perimeter2k),  # azimuth!
-                       _over(z, E(b, c).perimeter2k)) * _360_0
+            z    = _toAzi(r.alp1) + _toAzi(r.alp2)
+            s, z =  sincos2d(z * _0_5)
+            S, Z =  self._perimeter2k2
+            d   *=  hypot(_over(s, S),  # azimuth!
+                          _over(z, Z)) * _360_0
         r[_a12_] = d or _0_0
         return r
 
@@ -245,6 +251,13 @@ class Geodesic3Solve(_Geodesic3SolveBase):
 #       gl._a13 = r.a12  # gl.SetArc(r.a12)
 #       gl._s13 = r.s12  # gl.SetDistance(r.s12)
         return gl
+
+    @Property_RO
+    def _perimeter2k2(self):  # get equatorial and polar perimeters, I{once}
+        E = _MODS.ellipses.Ellipse
+        a, b, c = self.triaxial3.abc3
+        return (E(a, b).perimeter2k,
+                E(b, c).perimeter2k)
 
     def toStr(self, **prec_sep_other):  # PYCHOK signature
         '''Return this C{Geodesic3Solve} as string.
@@ -365,15 +378,30 @@ class GeodesicLine3Solve(_Geodesic3SolveBase):  # _SolveGDictLineBase):
         '''B{Not implemented}, throws a C{NotImplementedError} always.'''
         self._notImplemented(bet0, omg0, **kwds)
 
-    def Position(self, s12, outmask=Caps.ALL):  # PYCHOK usused
-        '''Find the position on the line given B{C{s12}}.
+    def Position(self, s12, outmask=Caps.STANDARD):
+        '''Return the position on this line for the given distance B{C{s12}}.
 
            @arg s12: Distance from the first point to the second (C{meter}).
 
-           @return: A C{GDict} with 7 items C{bet1, omg1, alp1, bet2, omg2, alp2, s12}.
+           @return: A C{GDict} with up to 8 items C{bet1, omg1, alp1,
+                    bet2, omg2, alp2, a12, s12}.
         '''
-        r = self._GDictInvoke(self._cmdDistance, self._Names_Distance, s12)  # ._unCaps(outmask)
-        return self.geodesic3._a12d(r)
+        r = self._GDictInvoke(self._cmdDistance, self._Names_Distance, s12)
+        return self.geodesic3._a12d(r)._deCaps(outmask, key2Caps=_key2Caps)
+
+    def Positions(self, s12s, outmask=Caps.STANDARD):
+        '''Yield several positions on this line with a single C{Geo3Solve} invokation.
+
+           @arg s12s: Iterable, each a distance from the first point (C{meter}).
+
+           @return: Yield a C{GDict} with up to 8 items C{bet1, omg1, alp1,
+                    bet2, omg2, alp2, a12, s12} for each B{C{s12s}} item.
+        '''
+        rs = s12s = tuple(s12s)
+        if s12s:
+            rs = self._GDictInvoke(self._cmdDistance, self._Names_Distance, *s12s, _S=_NL_)
+        for r in map(self.geodesic3._a12d, rs):
+            yield r._deCaps(outmask, key2Caps=_key2Caps)  # _key2Caps above, NOT .karney's!
 
     def toStr(self, **prec_sep_other):  # PYCHOK signature
         '''Return this C{GeodesicLine3Solve} as string.
@@ -425,9 +453,12 @@ if __name__ == _DMAIN_:
         printf('Inverse: %r',  gS.Inverse( 40.6, -73.8, 51.6, -0.5), nt=v)
 
         glS = GeodesicLine3Solve(gS, 40.6, -73.8, 51, name='LineTest')
-        printf('Line: %r', glS)
+        glS.verbose = v
+        printf('Line: %r', glS, nt=v)
         p = glS.Position(5.5e6)
-        printf('Position: %r %s', p, p == r)
+        printf('Position: %r %s', p, p == r, nt=v)
+        for i, p in enumerate(glS.Positions((_ * 1.5e6 for _ in (5, 10, 15)))):
+            printf('Positions[%s]: %r', i, p)
 
     _main()
 
@@ -438,6 +469,9 @@ if __name__ == _DMAIN_:
 # Inverse: GDict(a12=49.816802, alp1=51.235527, alp2=107.918138, bet1=40.6, bet2=51.6, omg1=-73.8, omg2=-0.5, s12=5545275.651379)
 # Line: GeodesicLine3Solve(alp1=51.0, bet1=40.6, geodesic3=Geodesic3Solve(Geod3Solve='/opt/local/bin/Geod3Solve', invokation=3, status=0), invokation=1, omg1=-73.8, status=0)
 # Position: GDict(a12=49.410276, alp1=51.0, alp2=107.340251, bet1=40.6, bet2=51.895816, omg1=-73.8, omg2=-1.038308, s12=5500000.0) True
+# Positions[0]: GDict(a12=67.373759, alp1=51.0, alp2=125.387767, bet1=40.6, bet2=43.721344, omg1=-73.8, omg2=23.005542, s12=7500000.0)
+# Positions[1]: GDict(a12=134.75089, alp1=51.0, alp2=143.472729, bet1=40.6, bet2=-7.070401, omg1=-73.8, omg2=72.318866, s12=15000000.0)
+# Positions[2]: GDict(a12=202.132107, alp1=51.0, alp2=108.119257, bet1=40.6, bet2=-51.689271, omg1=-73.8, omg2=134.478683, s12=22500000.0)
 
 
 # % python3 -m pygeodesy.geod3solve --verbose
@@ -447,9 +481,9 @@ if __name__ == _DMAIN_:
 # Geodesic3Solve 'Test'@1: /opt/local/bin/Geod3Solve: GeographicLib version 2.7 (0)
 # version: /opt/local/bin/Geod3Solve: GeographicLib version 2.7
 #
-# Geodesic3Solve 'Test'@2: /opt/local/bin/Geod3Solve -f -t 6378172.0 6378102.0 6356752.0 -p 10 \ 40.6 -73.8 51.0 5500000.0 (Direct)
-# Geodesic3Solve 'Test'@2: '40.600000000000001 -73.799999999999997 51.000000000000007 51.895816223972680 -1.038308043217667 107.340251322641734 5500000.0000000000' (0, stdout/-err)
-# Geodesic3Solve 'Test'@2: bet1=40.600000000000001, omg1=-73.799999999999997, alp1=51.000000000000007, bet2=51.89581622397268, omg2=-1.038308043217667, alp2=107.340251322641734, s12=5500000.0 (0)
+# Geodesic3Solve 'Test'@2: /opt/local/bin/Geod3Solve -f -t 6378172.0 6378102.0 6356752.0 -p 10 \ 40.6 -73.8 50.99999999999999 5500000.0 (Direct)
+# Geodesic3Solve 'Test'@2: '40.600000000000001 -73.799999999999997 50.999999999999986 51.895816223972680 -1.038308043217667 107.340251322641734 5500000.0000000000' (0, stdout/-err)
+# Geodesic3Solve 'Test'@2: bet1=40.600000000000001, omg1=-73.799999999999997, alp1=50.999999999999986, bet2=51.89581622397268, omg2=-1.038308043217667, alp2=107.340251322641734, s12=5500000.0 (0)
 # Direct: GDict(a12=49.410276, alp1=51.0, alp2=107.340251, bet1=40.6, bet2=51.895816, omg1=-73.8, omg2=-1.038308, s12=5500000.0)
 #
 # Geodesic3Solve 'Test'@3: /opt/local/bin/Geod3Solve -f -t 6378172.0 6378102.0 6356752.0 -p 10 -i \ 40.6 -73.8 51.6 -0.5 (Inverse)
@@ -458,7 +492,20 @@ if __name__ == _DMAIN_:
 # Inverse: GDict(a12=49.816802, alp1=51.235527, alp2=107.918138, bet1=40.6, bet2=51.6, omg1=-73.8, omg2=-0.5, s12=5545275.651379)
 #
 # Line: GeodesicLine3Solve(alp1=51.0, bet1=40.6, geodesic3=Geodesic3Solve(Geod3Solve='/opt/local/bin/Geod3Solve', invokation=3, status=0), invokation=1, omg1=-73.8, status=0)
+#
+# GeodesicLine3Solve 'LineTest'@2: /opt/local/bin/Geod3Solve -f -t 6378172.0 6378102.0 6356752.0 -p 10 -L 40.6 -73.8 50.99999999999999 \ 5500000.0 (Position)
+# GeodesicLine3Solve 'LineTest'@2: '40.600000000000001 -73.799999999999997 50.999999999999986 51.895816223972680 -1.038308043217667 107.340251322641734 5500000.0000000000' (0, stdout/-err)
+# GeodesicLine3Solve 'LineTest'@2: bet1=40.600000000000001, omg1=-73.799999999999997, alp1=50.999999999999986, bet2=51.89581622397268, omg2=-1.038308043217667, alp2=107.340251322641734, s12=5500000.0 (0)
 # Position: GDict(a12=49.410276, alp1=51.0, alp2=107.340251, bet1=40.6, bet2=51.895816, omg1=-73.8, omg2=-1.038308, s12=5500000.0) True
+#
+# GeodesicLine3Solve 'LineTest'@3: /opt/local/bin/Geod3Solve -f -t 6378172.0 6378102.0 6356752.0 -p 10 -L 40.6 -73.8 50.99999999999999 \ 7500000.0 \ 15000000.0 \ 22500000.0 (Positions)
+# GeodesicLine3Solve 'LineTest'@3: '40.600000000000001 -73.799999999999997 50.999999999999986 43.721343584485417 23.005542144355864 125.387766795821079 7500000.0000000000\n40.600000000000001 -73.799999999999997 50.999999999999986 -7.070401052505417 72.318865514718752 143.472728775981125 15000000.0000000000\n40.600000000000001 -73.799999999999997 50.999999999999986 -51.689270625967474 134.478683382154941 108.119257173528339 22500000.0000000000' (0, stdout/-err)
+# GeodesicLine3Solve 'LineTest'@3: bet1=40.600000000000001, omg1=-73.799999999999997, alp1=50.999999999999986, bet2=43.721343584485417, omg2=23.005542144355864, alp2=125.387766795821079, s12=7500000.0 (0)
+# GeodesicLine3Solve 'LineTest'@3: bet1=40.600000000000001, omg1=-73.799999999999997, alp1=50.999999999999986, bet2=-7.070401052505417, omg2=72.318865514718752, alp2=143.472728775981125, s12=15000000.0 (0)
+# GeodesicLine3Solve 'LineTest'@3: bet1=40.600000000000001, omg1=-73.799999999999997, alp1=50.999999999999986, bet2=-51.689270625967474, omg2=134.478683382154941, alp2=108.119257173528339, s12=22500000.0 (0)
+# Positions[0]: GDict(a12=67.373759, alp1=51.0, alp2=125.387767, bet1=40.6, bet2=43.721344, omg1=-73.8, omg2=23.005542, s12=7500000.0)
+# Positions[1]: GDict(a12=134.75089, alp1=51.0, alp2=143.472729, bet1=40.6, bet2=-7.070401, omg1=-73.8, omg2=72.318866, s12=15000000.0)
+# Positions[2]: GDict(a12=202.132107, alp1=51.0, alp2=108.119257, bet1=40.6, bet2=-51.689271, omg1=-73.8, omg2=134.478683, s12=22500000.0)
 
 
 # Examples <https://GeographicLib.SourceForge.io/C++/doc/Geod3Solve.1.html>

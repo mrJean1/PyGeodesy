@@ -2574,6 +2574,7 @@ pygeodesy.geod3solve.__all__	pygeodesy.geod3solve-module.html#__all__
 pygeodesy.geod3solve.isAng	pygeodesy.angles-module.html#isAng
 pygeodesy.geod3solve._over	pygeodesy.constants-module.html#_over
 pygeodesy.geod3solve._toDegrees	pygeodesy.geod3solve-module.html#_toDegrees
+pygeodesy.geod3solve._key2Caps	pygeodesy.geod3solve-module.html#_key2Caps
 pygeodesy.geod3solve.Deg	pygeodesy.angles-module.html#Deg
 pygeodesy.geod3solve._xinstanceof	pygeodesy.basics-module.html#_xinstanceof
 pygeodesy.geod3solve.__package__	pygeodesy.geod3solve-module.html#__package__
@@ -4222,8 +4223,8 @@ pygeodesy.rhumb.ekx._over	pygeodesy.constants-module.html#_over
 pygeodesy.rhumb.ekx._Dtan	pygeodesy.rhumb.ekx-module.html#_Dtan
 pygeodesy.rhumb.solve	pygeodesy.rhumb.solve-module.html
 pygeodesy.rhumb.solve.r	pygeodesy.rhumb.solve-module.html#r
-pygeodesy.rhumb.solve.p	pygeodesy.rhumb.solve-module.html#p
 pygeodesy.rhumb.solve._ALL_DOCS	pygeodesy.lazily-module.html#_ALL_OTHER
+pygeodesy.rhumb.solve.ps	pygeodesy.rhumb.solve-module.html#ps
 pygeodesy.rhumb.solve._unrollon	pygeodesy.utily-module.html#_unrollon
 pygeodesy.rhumb.solve._sincos2d	pygeodesy.karney-module.html#_sincos2d
 pygeodesy.rhumb.solve._xinstanceof	pygeodesy.basics-module.html#_xinstanceof
@@ -4236,6 +4237,7 @@ pygeodesy.rhumb.solve.rS	pygeodesy.rhumb.solve-module.html#rS
 pygeodesy.rhumb.solve.__package__	pygeodesy.rhumb.solve-module.html#__package__
 pygeodesy.rhumb.solve.v	pygeodesy.rhumb.solve-module.html#v
 pygeodesy.rhumb.solve._over	pygeodesy.constants-module.html#_over
+pygeodesy.rhumb.solve.p	pygeodesy.rhumb.solve-module.html#p
 pygeodesy.rhumb.solve.rlS	pygeodesy.rhumb.solve-module.html#rlS
 pygeodesy.simplify	pygeodesy.simplify-module.html
 pygeodesy.simplify.len2	pygeodesy.basics-module.html#len2
@@ -4597,7 +4599,6 @@ pygeodesy.triaxials.bases.km2m	pygeodesy.utily-module.html#km2m
 pygeodesy.triaxials.bases._Fsumf_	pygeodesy.fsums-module.html#_Fsumf_
 pygeodesy.triaxials.bases._llk_	pygeodesy.triaxials.bases-module.html#_llk_
 pygeodesy.triaxials.bases.fsumf_	pygeodesy.fsums-module.html#fsumf_
-pygeodesy.triaxials.bases._not_ordered_	pygeodesy.triaxials.bases-module.html#_not_ordered_
 pygeodesy.triaxials.bases._over0	pygeodesy.triaxials.bases-module.html#_over0
 pygeodesy.triaxials.bases.float0_	pygeodesy.constants-module.html#float0_
 pygeodesy.triaxials.bases.hypot	pygeodesy.fmath-module.html#hypot
@@ -4610,7 +4611,7 @@ pygeodesy.triaxials.bases._isfinite	pygeodesy.constants-module.html#_isfinite
 pygeodesy.triaxials.bases._sqrt0	pygeodesy.triaxials.bases-module.html#_sqrt0
 pygeodesy.triaxials.bases.cbrt	pygeodesy.fmath-module.html#cbrt
 pygeodesy.triaxials.bases.map1	pygeodesy.basics-module.html#map1
-pygeodesy.triaxials.bases._omg_	pygeodesy.triaxials.bases-module.html#_omg_
+pygeodesy.triaxials.bases._ordered_	pygeodesy.triaxials.bases-module.html#_ordered_
 pygeodesy.triaxials.bases.norm2	pygeodesy.fmath-module.html#norm2
 pygeodesy.triaxials.bases._ALL_DOCS	pygeodesy.lazily-module.html#_ALL_OTHER
 pygeodesy.triaxials.bases._HeightINT0	pygeodesy.triaxials.bases-module.html#_HeightINT0
@@ -4628,6 +4629,7 @@ pygeodesy.triaxials.bases.sqrt	pygeodesy.geodesicx.gx-module.html#sqrt
 pygeodesy.triaxials.bases.__package__	pygeodesy.triaxials.bases-module.html#__package__
 pygeodesy.triaxials.bases._Lat0	pygeodesy.units-module.html#_Lat0
 pygeodesy.triaxials.bases.deprecated_method	pygeodesy.props-module.html#deprecated_method
+pygeodesy.triaxials.bases._omg_	pygeodesy.triaxials.bases-module.html#_omg_
 pygeodesy.triaxials.bases.__all__	pygeodesy.triaxials.bases-module.html#__all__
 pygeodesy.triaxials.bases._bet_	pygeodesy.triaxials.bases-module.html#_bet_
 pygeodesy.triaxials.bases._1_over	pygeodesy.constants-module.html#_1_over
@@ -4728,6 +4730,7 @@ pygeodesy.triaxials.triaxial5.__all__	pygeodesy.triaxials.triaxial5-module.html#
 pygeodesy.triaxials.triaxial5.atan2d	pygeodesy.utily-module.html#atan2d
 pygeodesy.triaxials.triaxial5._isin	pygeodesy.basics-module.html#_isin
 pygeodesy.triaxials.triaxial5._otherV3d_	pygeodesy.triaxials.bases-module.html#_otherV3d_
+pygeodesy.triaxials.triaxial5._spherical_datum	pygeodesy.datums-module.html#_spherical_datum
 pygeodesy.triaxials.triaxial5._isfinite	pygeodesy.constants-module.html#_isfinite
 pygeodesy.triaxials.triaxial5.isnear1	pygeodesy.constants-module.html#isnear1
 pygeodesy.triaxials.triaxial5._sqrt0	pygeodesy.triaxials.bases-module.html#_sqrt0
@@ -4740,8 +4743,6 @@ pygeodesy.triaxials.triaxial5._plumbTo3	pygeodesy.triaxials.triaxial5-module.htm
 pygeodesy.triaxials.triaxial5._otherV3d	pygeodesy.vector3d-module.html#_otherV3d
 pygeodesy.triaxials.triaxial5._over02	pygeodesy.triaxials.bases-module.html#_over02
 pygeodesy.triaxials.triaxial5.height4	pygeodesy.triaxials.triaxial5-module.html#height4
-pygeodesy.triaxials.triaxial5._spherical_datum	pygeodesy.datums-module.html#_spherical_datum
-pygeodesy.triaxials.triaxial5._ordered	pygeodesy.triaxials.triaxial5-module.html#_ordered
 pygeodesy.triaxials.triaxial5.fabs	pygeodesy.booleans-module.html#fabs
 pygeodesy.triaxials.triaxial5.sqrt	pygeodesy.geodesicx.gx-module.html#sqrt
 pygeodesy.triaxials.triaxial5.__package__	pygeodesy.triaxials.triaxial5-module.html#__package__
@@ -15814,7 +15815,7 @@ pygeodesy.named._Named.__matmul__	pygeodesy.named._Named-class.html#__matmul__
 pygeodesy.elliptic.Elliptic._reset	pygeodesy.elliptic.Elliptic-class.html#_reset
 pygeodesy.named._Named.named	pygeodesy.named._Named-class.html#named
 pygeodesy.elliptic.Elliptic.deltaEinv	pygeodesy.elliptic.Elliptic-class.html#deltaEinv
-pygeodesy.elliptic.Elliptic._Jsncndn4	pygeodesy.elliptic.Elliptic-class.html#_Jsncndn4
+pygeodesy.elliptic.Elliptic._Jsncndn3	pygeodesy.elliptic.Elliptic-class.html#_Jsncndn3
 pygeodesy.elliptic.Elliptic._Bcd2mn4	pygeodesy.elliptic.Elliptic-class.html#_Bcd2mn4
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
 pygeodesy.named._Named._DOT_	pygeodesy.named._Named-class.html#_DOT_
@@ -19800,6 +19801,7 @@ pygeodesy.named._Named.sizeof	pygeodesy.named._Named-class.html#sizeof
 pygeodesy.karney._CapsBase.EMPTY	pygeodesy.karney._CapsBase-class.html#EMPTY
 pygeodesy.geod3solve._Geodesic3SolveBase._Names_Inverse	pygeodesy.geod3solve._Geodesic3SolveBase-class.html#_Names_Inverse
 pygeodesy.named._Named._iteration	pygeodesy.named._Named-class.html#_iteration
+pygeodesy.solveBase._SolveBase.reverse2	pygeodesy.solveBase._SolveBase-class.html#reverse2
 pygeodesy.geod3solve._Geodesic3SolveBase._Names_Distance	pygeodesy.geod3solve._Geodesic3SolveBase-class.html#_Names_Distance
 pygeodesy.solveBase._SolveCapsBase.version	pygeodesy.solveBase._SolveCapsBase-class.html#version
 pygeodesy.geod3solve._Geodesic3SolveBase.flattening	pygeodesy.geod3solve._Geodesic3SolveBase-class.html#flattening
@@ -19829,7 +19831,7 @@ pygeodesy.named._NamedBase.others	pygeodesy.named._NamedBase-class.html#others
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
 pygeodesy.solveBase._SolveCapsBase._p_option	pygeodesy.solveBase._SolveCapsBase-class.html#_p_option
 pygeodesy.solveBase._SolveCapsBase._linelimit	pygeodesy.solveBase._SolveCapsBase-class.html#_linelimit
-pygeodesy.solveBase._SolveBase.reverse2	pygeodesy.solveBase._SolveBase-class.html#reverse2
+pygeodesy.geod3solve.Geodesic3Solve._perimeter2k2	pygeodesy.geod3solve.Geodesic3Solve-class.html#_perimeter2k2
 pygeodesy.solveBase._SolveCapsBase.linelimit	pygeodesy.solveBase._SolveCapsBase-class.html#linelimit
 pygeodesy.karney._CapsBase.AREA	pygeodesy.karney._CapsBase-class.html#AREA
 pygeodesy.solveBase._SolveCapsBase.prec	pygeodesy.solveBase._SolveCapsBase-class.html#prec
@@ -19965,7 +19967,7 @@ pygeodesy.solveBase._SolveCapsBase._Dicts	pygeodesy.solveBase._SolveCapsBase-cla
 pygeodesy.geod3solve._Geodesic3SolveBase._Error	pygeodesy.geod3solve.Geodesic3Error-class.html
 pygeodesy.named._Named.named2	pygeodesy.named._Named-class.html#named2
 pygeodesy.solveBase._SolveCapsBase._prec	pygeodesy.solveBase._SolveCapsBase-class.html#_prec
-pygeodesy.named._Named._notImplemented	pygeodesy.named._Named-class.html#_notImplemented
+pygeodesy.geod3solve.GeodesicLine3Solve.Positions	pygeodesy.geod3solve.GeodesicLine3Solve-class.html#Positions
 pygeodesy.karney._CapsBase.STANDARD	pygeodesy.karney._CapsBase-class.html#STANDARD
 pygeodesy.karney._CapsBase._caps	pygeodesy.karney._CapsBase-class.html#_caps
 pygeodesy.solveBase._SolveBase._unroll	pygeodesy.solveBase._SolveBase-class.html#_unroll
@@ -19993,6 +19995,7 @@ pygeodesy.karney._CapsBase.LINE_CAPS	pygeodesy.karney._CapsBase-class.html#LINE_
 pygeodesy.named._Named.__format__	pygeodesy.named._Named-class.html#__format__
 pygeodesy.named._Named._classnaming	pygeodesy.named._Named-class.html#_classnaming
 pygeodesy.geod3solve.GeodesicLine3Solve.__init__	pygeodesy.geod3solve.GeodesicLine3Solve-class.html#__init__
+pygeodesy.named._Named._notImplemented	pygeodesy.named._Named-class.html#_notImplemented
 pygeodesy.geod3solve.GeodesicLine3Solve.triaxial3	pygeodesy.geod3solve.GeodesicLine3Solve-class.html#triaxial3
 pygeodesy.solveBase._SolveCapsBase.invokat	pygeodesy.solveBase._SolveCapsBase-class.html#invokat
 pygeodesy.solveBase._SolveCapsBase.status	pygeodesy.solveBase._SolveCapsBase-class.html#status
@@ -21414,7 +21417,7 @@ pygeodesy.geodsolve._GeodesicSolveBase._Error	pygeodesy.errors.GeodesicError-cla
 pygeodesy.geodsolve.GeodesicLineSolve._s13	pygeodesy.geodsolve.GeodesicLineSolve-class.html#_s13
 pygeodesy.named._Named.named2	pygeodesy.named._Named-class.html#named2
 pygeodesy.solveBase._SolveCapsBase._prec	pygeodesy.solveBase._SolveCapsBase-class.html#_prec
-pygeodesy.named._Named._notImplemented	pygeodesy.named._Named-class.html#_notImplemented
+pygeodesy.geodsolve.GeodesicLineSolve.Positions	pygeodesy.geodsolve.GeodesicLineSolve-class.html#Positions
 pygeodesy.karney._CapsBase.STANDARD	pygeodesy.karney._CapsBase-class.html#STANDARD
 pygeodesy.karney._CapsBase._caps	pygeodesy.karney._CapsBase-class.html#_caps
 pygeodesy.solveBase._SolveBase._unroll	pygeodesy.solveBase._SolveBase-class.html#_unroll
@@ -21441,6 +21444,7 @@ pygeodesy.named._Named.__format__	pygeodesy.named._Named-class.html#__format__
 pygeodesy.geodsolve.GeodesicLineSolve.azi1_sincos2	pygeodesy.geodsolve.GeodesicLineSolve-class.html#azi1_sincos2
 pygeodesy.geodsolve.GeodesicLineSolve.azi12	pygeodesy.geodsolve.GeodesicLineSolve-class.html#azi12
 pygeodesy.solveBase._SolveGDictLineBase._solve	pygeodesy.solveBase._SolveGDictLineBase-class.html#_solve
+pygeodesy.named._Named._notImplemented	pygeodesy.named._Named-class.html#_notImplemented
 pygeodesy.solveBase._SolveCapsBase.invokat	pygeodesy.solveBase._SolveCapsBase-class.html#invokat
 pygeodesy.solveBase._SolveCapsBase.status	pygeodesy.solveBase._SolveCapsBase-class.html#status
 pygeodesy.geodsolve.GeodesicLineSolve.Distance	pygeodesy.geodsolve.GeodesicLineSolve-class.html#Distance
@@ -21966,7 +21970,6 @@ pygeodesy.geoids._GeoidBase._egm	pygeodesy.geoids._GeoidBase-class.html#_egm
 pygeodesy.geoids._GeoidBase.toStr	pygeodesy.geoids._GeoidBase-class.html#toStr
 pygeodesy.heights._HeightNamed._datum	pygeodesy.heights._HeightNamed-class.html#_datum
 pygeodesy.geoids._GeoidBase._gyx2g2	pygeodesy.geoids._GeoidBase-class.html#_gyx2g2
-pygeodesy.geoids._GeoidBase._loweright	pygeodesy.geoids._GeoidBase-class.html#_loweright
 pygeodesy.heights._HeightBase.scipy	pygeodesy.heights._HeightBase-class.html#scipy
 pygeodesy.geoids._GeoidBase.sizeB	pygeodesy.geoids._GeoidBase-class.html#sizeB
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
@@ -21978,6 +21981,7 @@ pygeodesy.named._Named.renamed	pygeodesy.named._Named-class.html#renamed
 pygeodesy.geoids._GeoidBase._heightOrthometric	pygeodesy.geoids._GeoidBase-class.html#_heightOrthometric
 pygeodesy.geoids._GeoidBase._cropped	pygeodesy.geoids._GeoidBase-class.html#_cropped
 pygeodesy.named._Named._xrenamed	pygeodesy.named._Named-class.html#_xrenamed
+pygeodesy.geoids._GeoidBase._lowerright	pygeodesy.geoids._GeoidBase-class.html#_lowerright
 pygeodesy.geoids._GeoidBase.mean	pygeodesy.geoids._GeoidBase-class.html#mean
 pygeodesy.named._Named.toRepr	pygeodesy.named._Named-class.html#toRepr
 pygeodesy.geoids._GeoidBase._upperright	pygeodesy.geoids._GeoidBase-class.html#_upperright
@@ -21990,6 +21994,7 @@ pygeodesy.geoids._GeoidBase.close	pygeodesy.geoids._GeoidBase-class.html#close
 pygeodesy.heights._HeightNamed._as_lls	pygeodesy.heights._HeightNamed-class.html#_as_lls
 pygeodesy.geoids._GeoidBase._lowerleft	pygeodesy.geoids._GeoidBase-class.html#_lowerleft
 pygeodesy.geoids._GeoidBase._swne	pygeodesy.geoids._GeoidBase-class.html#_swne
+pygeodesy.geoids._GeoidBase.upperight	pygeodesy.geoids._GeoidBase-class.html#upperight
 pygeodesy.geoids._GeoidBase.outside	pygeodesy.geoids._GeoidBase-class.html#outside
 pygeodesy.geoids._GeoidBase.closed	pygeodesy.geoids._GeoidBase-class.html#closed
 pygeodesy.heights._HeightBase._as_xyllis4	pygeodesy.heights._HeightBase-class.html#_as_xyllis4
@@ -22100,7 +22105,6 @@ pygeodesy.geoids._GeoidBase._egm	pygeodesy.geoids._GeoidBase-class.html#_egm
 pygeodesy.geoids._GeoidBase.toStr	pygeodesy.geoids._GeoidBase-class.html#toStr
 pygeodesy.geoids.GeoidG2012B._datum	pygeodesy.geoids.GeoidG2012B-class.html#_datum
 pygeodesy.geoids._GeoidBase._gyx2g2	pygeodesy.geoids._GeoidBase-class.html#_gyx2g2
-pygeodesy.geoids._GeoidBase._loweright	pygeodesy.geoids._GeoidBase-class.html#_loweright
 pygeodesy.heights._HeightBase.scipy	pygeodesy.heights._HeightBase-class.html#scipy
 pygeodesy.geoids._GeoidBase.sizeB	pygeodesy.geoids._GeoidBase-class.html#sizeB
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
@@ -22112,6 +22116,7 @@ pygeodesy.named._Named.renamed	pygeodesy.named._Named-class.html#renamed
 pygeodesy.geoids._GeoidBase._heightOrthometric	pygeodesy.geoids._GeoidBase-class.html#_heightOrthometric
 pygeodesy.geoids._GeoidBase._cropped	pygeodesy.geoids._GeoidBase-class.html#_cropped
 pygeodesy.named._Named._xrenamed	pygeodesy.named._Named-class.html#_xrenamed
+pygeodesy.geoids._GeoidBase._lowerright	pygeodesy.geoids._GeoidBase-class.html#_lowerright
 pygeodesy.geoids._GeoidBase.mean	pygeodesy.geoids._GeoidBase-class.html#mean
 pygeodesy.named._Named.toRepr	pygeodesy.named._Named-class.html#toRepr
 pygeodesy.geoids._GeoidBase._upperright	pygeodesy.geoids._GeoidBase-class.html#_upperright
@@ -22124,6 +22129,7 @@ pygeodesy.geoids._GeoidBase.close	pygeodesy.geoids._GeoidBase-class.html#close
 pygeodesy.heights._HeightNamed._as_lls	pygeodesy.heights._HeightNamed-class.html#_as_lls
 pygeodesy.geoids._GeoidBase._lowerleft	pygeodesy.geoids._GeoidBase-class.html#_lowerleft
 pygeodesy.geoids._GeoidBase._swne	pygeodesy.geoids._GeoidBase-class.html#_swne
+pygeodesy.geoids._GeoidBase.upperight	pygeodesy.geoids._GeoidBase-class.html#upperight
 pygeodesy.geoids._GeoidBase.outside	pygeodesy.geoids._GeoidBase-class.html#outside
 pygeodesy.geoids._GeoidBase.closed	pygeodesy.geoids._GeoidBase-class.html#closed
 pygeodesy.heights._HeightBase._as_xyllis4	pygeodesy.heights._HeightBase-class.html#_as_xyllis4
@@ -22291,7 +22297,6 @@ pygeodesy.geoids.GeoidKarney._nterms	pygeodesy.geoids.GeoidKarney-class.html#_nt
 pygeodesy.geoids._GeoidBase.toStr	pygeodesy.geoids._GeoidBase-class.html#toStr
 pygeodesy.geoids.GeoidKarney._BT	pygeodesy.geoids.GeoidKarney-class.html#_BT
 pygeodesy.geoids.GeoidKarney._gyx2g2	pygeodesy.geoids.GeoidKarney-class.html#_gyx2g2
-pygeodesy.geoids._GeoidBase._loweright	pygeodesy.geoids._GeoidBase-class.html#_loweright
 pygeodesy.heights._HeightBase.scipy	pygeodesy.heights._HeightBase-class.html#scipy
 pygeodesy.geoids._GeoidBase.sizeB	pygeodesy.geoids._GeoidBase-class.html#sizeB
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
@@ -22303,6 +22308,7 @@ pygeodesy.named._Named.renamed	pygeodesy.named._Named-class.html#renamed
 pygeodesy.geoids._GeoidBase._heightOrthometric	pygeodesy.geoids._GeoidBase-class.html#_heightOrthometric
 pygeodesy.geoids._GeoidBase._cropped	pygeodesy.geoids._GeoidBase-class.html#_cropped
 pygeodesy.named._Named._xrenamed	pygeodesy.named._Named-class.html#_xrenamed
+pygeodesy.geoids._GeoidBase._lowerright	pygeodesy.geoids._GeoidBase-class.html#_lowerright
 pygeodesy.geoids._GeoidBase.mean	pygeodesy.geoids._GeoidBase-class.html#mean
 pygeodesy.geoids.GeoidKarney._4endian	pygeodesy.geoids.GeoidKarney-class.html#_4endian
 pygeodesy.geoids._GeoidBase._upperright	pygeodesy.geoids._GeoidBase-class.html#_upperright
@@ -22317,6 +22323,7 @@ pygeodesy.geoids._GeoidBase.close	pygeodesy.geoids._GeoidBase-class.html#close
 pygeodesy.heights._HeightNamed._as_lls	pygeodesy.heights._HeightNamed-class.html#_as_lls
 pygeodesy.geoids._GeoidBase._lowerleft	pygeodesy.geoids._GeoidBase-class.html#_lowerleft
 pygeodesy.geoids._GeoidBase._swne	pygeodesy.geoids._GeoidBase-class.html#_swne
+pygeodesy.geoids._GeoidBase.upperight	pygeodesy.geoids._GeoidBase-class.html#upperight
 pygeodesy.geoids.GeoidKarney._raw2	pygeodesy.geoids.GeoidKarney-class.html#_raw2
 pygeodesy.geoids._GeoidBase.outside	pygeodesy.geoids._GeoidBase-class.html#outside
 pygeodesy.geoids._GeoidBase.closed	pygeodesy.geoids._GeoidBase-class.html#closed
@@ -22442,7 +22449,6 @@ pygeodesy.geoids._GeoidBase._egm	pygeodesy.geoids._GeoidBase-class.html#_egm
 pygeodesy.geoids._GeoidBase.toStr	pygeodesy.geoids._GeoidBase-class.html#toStr
 pygeodesy.heights._HeightNamed._datum	pygeodesy.heights._HeightNamed-class.html#_datum
 pygeodesy.geoids._GeoidBase._gyx2g2	pygeodesy.geoids._GeoidBase-class.html#_gyx2g2
-pygeodesy.geoids._GeoidBase._loweright	pygeodesy.geoids._GeoidBase-class.html#_loweright
 pygeodesy.heights._HeightBase.scipy	pygeodesy.heights._HeightBase-class.html#scipy
 pygeodesy.geoids._GeoidBase.sizeB	pygeodesy.geoids._GeoidBase-class.html#sizeB
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
@@ -22454,6 +22460,7 @@ pygeodesy.named._Named.renamed	pygeodesy.named._Named-class.html#renamed
 pygeodesy.geoids._GeoidBase._heightOrthometric	pygeodesy.geoids._GeoidBase-class.html#_heightOrthometric
 pygeodesy.geoids.GeoidPGM._cropped	pygeodesy.geoids.GeoidPGM-class.html#_cropped
 pygeodesy.named._Named._xrenamed	pygeodesy.named._Named-class.html#_xrenamed
+pygeodesy.geoids._GeoidBase._lowerright	pygeodesy.geoids._GeoidBase-class.html#_lowerright
 pygeodesy.geoids._GeoidBase.mean	pygeodesy.geoids._GeoidBase-class.html#mean
 pygeodesy.named._Named.toRepr	pygeodesy.named._Named-class.html#toRepr
 pygeodesy.geoids._GeoidBase._upperright	pygeodesy.geoids._GeoidBase-class.html#_upperright
@@ -22466,6 +22473,7 @@ pygeodesy.geoids._GeoidBase.close	pygeodesy.geoids._GeoidBase-class.html#close
 pygeodesy.heights._HeightNamed._as_lls	pygeodesy.heights._HeightNamed-class.html#_as_lls
 pygeodesy.geoids._GeoidBase._lowerleft	pygeodesy.geoids._GeoidBase-class.html#_lowerleft
 pygeodesy.geoids._GeoidBase._swne	pygeodesy.geoids._GeoidBase-class.html#_swne
+pygeodesy.geoids._GeoidBase.upperight	pygeodesy.geoids._GeoidBase-class.html#upperight
 pygeodesy.geoids._GeoidBase.outside	pygeodesy.geoids._GeoidBase-class.html#outside
 pygeodesy.geoids._GeoidBase.closed	pygeodesy.geoids._GeoidBase-class.html#closed
 pygeodesy.heights._HeightBase._as_xyllis4	pygeodesy.heights._HeightBase-class.html#_as_xyllis4
@@ -22575,7 +22583,6 @@ pygeodesy.geoids._GeoidBase._egm	pygeodesy.geoids._GeoidBase-class.html#_egm
 pygeodesy.geoids._GeoidBase.toStr	pygeodesy.geoids._GeoidBase-class.html#toStr
 pygeodesy.heights._HeightNamed._datum	pygeodesy.heights._HeightNamed-class.html#_datum
 pygeodesy.geoids._GeoidBase._gyx2g2	pygeodesy.geoids._GeoidBase-class.html#_gyx2g2
-pygeodesy.geoids._GeoidBase._loweright	pygeodesy.geoids._GeoidBase-class.html#_loweright
 pygeodesy.heights._HeightBase.scipy	pygeodesy.heights._HeightBase-class.html#scipy
 pygeodesy.geoids._GeoidBase.sizeB	pygeodesy.geoids._GeoidBase-class.html#sizeB
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
@@ -22587,6 +22594,7 @@ pygeodesy.named._Named.renamed	pygeodesy.named._Named-class.html#renamed
 pygeodesy.geoids._GeoidBase._heightOrthometric	pygeodesy.geoids._GeoidBase-class.html#_heightOrthometric
 pygeodesy.geoids._GeoidBase._cropped	pygeodesy.geoids._GeoidBase-class.html#_cropped
 pygeodesy.named._Named._xrenamed	pygeodesy.named._Named-class.html#_xrenamed
+pygeodesy.geoids._GeoidBase._lowerright	pygeodesy.geoids._GeoidBase-class.html#_lowerright
 pygeodesy.geoids._GeoidBase.mean	pygeodesy.geoids._GeoidBase-class.html#mean
 pygeodesy.named._Named.toRepr	pygeodesy.named._Named-class.html#toRepr
 pygeodesy.geoids._GeoidBase._upperright	pygeodesy.geoids._GeoidBase-class.html#_upperright
@@ -22599,6 +22607,7 @@ pygeodesy.geoids._GeoidBase.close	pygeodesy.geoids._GeoidBase-class.html#close
 pygeodesy.heights._HeightNamed._as_lls	pygeodesy.heights._HeightNamed-class.html#_as_lls
 pygeodesy.geoids._GeoidBase._lowerleft	pygeodesy.geoids._GeoidBase-class.html#_lowerleft
 pygeodesy.geoids._GeoidBase._swne	pygeodesy.geoids._GeoidBase-class.html#_swne
+pygeodesy.geoids._GeoidBase.upperight	pygeodesy.geoids._GeoidBase-class.html#upperight
 pygeodesy.geoids._GeoidBase.outside	pygeodesy.geoids._GeoidBase-class.html#outside
 pygeodesy.geoids._GeoidBase.closed	pygeodesy.geoids._GeoidBase-class.html#closed
 pygeodesy.heights._HeightBase._as_xyllis4	pygeodesy.heights._HeightBase-class.html#_as_xyllis4
@@ -22710,7 +22719,6 @@ pygeodesy.geoids._GeoidBase._egm	pygeodesy.geoids._GeoidBase-class.html#_egm
 pygeodesy.geoids._GeoidBase.toStr	pygeodesy.geoids._GeoidBase-class.html#toStr
 pygeodesy.heights._HeightNamed._datum	pygeodesy.heights._HeightNamed-class.html#_datum
 pygeodesy.geoids._GeoidBase._gyx2g2	pygeodesy.geoids._GeoidBase-class.html#_gyx2g2
-pygeodesy.geoids._GeoidBase._loweright	pygeodesy.geoids._GeoidBase-class.html#_loweright
 pygeodesy.heights._HeightBase.scipy	pygeodesy.heights._HeightBase-class.html#scipy
 pygeodesy.geoids._GeoidBase.sizeB	pygeodesy.geoids._GeoidBase-class.html#sizeB
 pygeodesy.named._Named.classname	pygeodesy.named._Named-class.html#classname
@@ -22722,6 +22730,7 @@ pygeodesy.named._Named.renamed	pygeodesy.named._Named-class.html#renamed
 pygeodesy.geoids._GeoidBase._heightOrthometric	pygeodesy.geoids._GeoidBase-class.html#_heightOrthometric
 pygeodesy.geoids._GeoidBase._cropped	pygeodesy.geoids._GeoidBase-class.html#_cropped
 pygeodesy.named._Named._xrenamed	pygeodesy.named._Named-class.html#_xrenamed
+pygeodesy.geoids._GeoidBase._lowerright	pygeodesy.geoids._GeoidBase-class.html#_lowerright
 pygeodesy.geoids._GeoidBase.mean	pygeodesy.geoids._GeoidBase-class.html#mean
 pygeodesy.named._Named.toRepr	pygeodesy.named._Named-class.html#toRepr
 pygeodesy.geoids._GeoidBase._upperright	pygeodesy.geoids._GeoidBase-class.html#_upperright
@@ -22734,6 +22743,7 @@ pygeodesy.geoids._GeoidBase.close	pygeodesy.geoids._GeoidBase-class.html#close
 pygeodesy.heights._HeightNamed._as_lls	pygeodesy.heights._HeightNamed-class.html#_as_lls
 pygeodesy.geoids._GeoidBase._lowerleft	pygeodesy.geoids._GeoidBase-class.html#_lowerleft
 pygeodesy.geoids._GeoidBase._swne	pygeodesy.geoids._GeoidBase-class.html#_swne
+pygeodesy.geoids._GeoidBase.upperight	pygeodesy.geoids._GeoidBase-class.html#upperight
 pygeodesy.geoids._GeoidBase.outside	pygeodesy.geoids._GeoidBase-class.html#outside
 pygeodesy.geoids._GeoidBase.closed	pygeodesy.geoids._GeoidBase-class.html#closed
 pygeodesy.heights._HeightBase._as_xyllis4	pygeodesy.heights._HeightBase-class.html#_as_xyllis4
@@ -25702,7 +25712,7 @@ pygeodesy.karney.Direct9Tuple._Units_	pygeodesy.karney.Direct9Tuple-class.html#_
 pygeodesy.karney.GDict	pygeodesy.karney.GDict-class.html
 pygeodesy.named.ADict.toRepr	pygeodesy.named.ADict-class.html#toRepr
 pygeodesy.karney.GDict.toRhumbSolve7Tuple	pygeodesy.karney.GDict-class.html#toRhumbSolve7Tuple
-pygeodesy.karney.GDict.toGeodSolve12Tuple	pygeodesy.karney.GDict-class.html#toGeodSolve12Tuple
+pygeodesy.named.ADict.__str__	pygeodesy.named.ADict-class.html#__str__
 pygeodesy.karney.GDict._toNAN	pygeodesy.karney.GDict-class.html#_toNAN
 pygeodesy.karney.GDict._toTuple	pygeodesy.karney.GDict-class.html#_toTuple
 pygeodesy.named.ADict.__setattr__	pygeodesy.named.ADict-class.html#__setattr__
@@ -25714,11 +25724,11 @@ pygeodesy.karney.GDict.toRhumb7Tuple	pygeodesy.karney.GDict-class.html#toRhumb7T
 pygeodesy.named.ADict.__getattr__	pygeodesy.named.ADict-class.html#__getattr__
 pygeodesy.karney.GDict.toDirect9Tuple	pygeodesy.karney.GDict-class.html#toDirect9Tuple
 pygeodesy.named.ADict._toL	pygeodesy.named.ADict-class.html#_toL
-pygeodesy.karney.GDict._unCaps	pygeodesy.karney.GDict-class.html#_unCaps
-pygeodesy.named.ADict.__str__	pygeodesy.named.ADict-class.html#__str__
+pygeodesy.karney.GDict.toGeodSolve12Tuple	pygeodesy.karney.GDict-class.html#toGeodSolve12Tuple
 pygeodesy.named.ADict._AttributeError	pygeodesy.named.ADict-class.html#_AttributeError
 pygeodesy.named.ADict._iteration	pygeodesy.named.ADict-class.html#_iteration
 pygeodesy.named.ADict.toStr	pygeodesy.named.ADict-class.html#toStr
+pygeodesy.karney.GDict._deCaps	pygeodesy.karney.GDict-class.html#_deCaps
 pygeodesy.karney.GDict._2X	pygeodesy.karney.GDict-class.html#_2X
 pygeodesy.named.ADict.set_	pygeodesy.named.ADict-class.html#set_
 pygeodesy.named.ADict.iteration	pygeodesy.named.ADict-class.html#iteration
@@ -32683,7 +32693,7 @@ pygeodesy.solveBase._SolveCapsBase._Exact	pygeodesy.solveBase._SolveCapsBase-cla
 pygeodesy.solveBase._SolveCapsBase._e_option	pygeodesy.solveBase._SolveCapsBase-class.html#_e_option
 pygeodesy.solveBase._SolveGDictLineBase.ellipsoid	pygeodesy.solveBase._SolveGDictLineBase-class.html#ellipsoid
 pygeodesy.named._Named._classnaming	pygeodesy.named._Named-class.html#_classnaming
-pygeodesy.named._Named._xnamed	pygeodesy.named._Named-class.html#_xnamed
+pygeodesy.rhumb.solve.RhumbLineSolve._PositionDict	pygeodesy.rhumb.solve.RhumbLineSolve-class.html#_PositionDict
 pygeodesy.solveBase._SolveBase.unroll	pygeodesy.solveBase._SolveBase-class.html#unroll
 pygeodesy.named._Named._name__	pygeodesy.named._Named-class.html#_name__
 pygeodesy.solveBase._SolveCapsBase._E_option	pygeodesy.solveBase._SolveCapsBase-class.html#_E_option
@@ -32741,6 +32751,7 @@ pygeodesy.named._NamedBase.others	pygeodesy.named._NamedBase-class.html#others
 pygeodesy.rhumb.solve.RhumbLineSolve.azi12_sincos2	pygeodesy.rhumb.solve.RhumbLineSolve-class.html#azi12_sincos2
 pygeodesy.solveBase._SolveCapsBase._p_option	pygeodesy.solveBase._SolveCapsBase-class.html#_p_option
 pygeodesy.solveBase._SolveCapsBase._linelimit	pygeodesy.solveBase._SolveCapsBase-class.html#_linelimit
+pygeodesy.named._Named._xnamed	pygeodesy.named._Named-class.html#_xnamed
 pygeodesy.solveBase._SolveBase.reverse2	pygeodesy.solveBase._SolveBase-class.html#reverse2
 pygeodesy.solveBase._SolveCapsBase.linelimit	pygeodesy.solveBase._SolveCapsBase-class.html#linelimit
 pygeodesy.karney._CapsBase.AREA	pygeodesy.karney._CapsBase-class.html#AREA
@@ -32755,7 +32766,7 @@ pygeodesy.solveBase._SolveCapsBase._Dicts	pygeodesy.solveBase._SolveCapsBase-cla
 pygeodesy.rhumb.solve._RhumbSolveBase._Error	pygeodesy.errors.RhumbError-class.html
 pygeodesy.named._Named.named2	pygeodesy.named._Named-class.html#named2
 pygeodesy.solveBase._SolveCapsBase._prec	pygeodesy.solveBase._SolveCapsBase-class.html#_prec
-pygeodesy.named._Named._notImplemented	pygeodesy.named._Named-class.html#_notImplemented
+pygeodesy.rhumb.solve.RhumbLineSolve.Positions	pygeodesy.rhumb.solve.RhumbLineSolve-class.html#Positions
 pygeodesy.karney._CapsBase.STANDARD	pygeodesy.karney._CapsBase-class.html#STANDARD
 pygeodesy.karney._CapsBase._caps	pygeodesy.karney._CapsBase-class.html#_caps
 pygeodesy.solveBase._SolveBase._unroll	pygeodesy.solveBase._SolveBase-class.html#_unroll
@@ -32775,12 +32786,13 @@ pygeodesy.rhumb.solve._RhumbSolveBase._Xable_name	pygeodesy.rhumb.solve._RhumbSo
 pygeodesy.karney._CapsBase.GEODESICSCALE	pygeodesy.karney._CapsBase-class.html#GEODESICSCALE
 pygeodesy.solveBase._SolveCapsBase._print	pygeodesy.solveBase._SolveCapsBase-class.html#_print
 pygeodesy.karney._CapsBase.LINE_OFF	pygeodesy.karney._CapsBase-class.html#LINE_OFF
-pygeodesy.solveBase._SolveGDictLineBase._solve	pygeodesy.solveBase._SolveGDictLineBase-class.html#_solve
+pygeodesy.rhumb.solve.RhumbLineSolve.__init__	pygeodesy.rhumb.solve.RhumbLineSolve-class.html#__init__
 pygeodesy.karney._CapsBase.LINE_CAPS	pygeodesy.karney._CapsBase-class.html#LINE_CAPS
 pygeodesy.named._Named.__format__	pygeodesy.named._Named-class.html#__format__
 pygeodesy.rhumb.solve.RhumbLineSolve.azi1_sincos2	pygeodesy.rhumb.solve.RhumbLineSolve-class.html#azi1_sincos2
 pygeodesy.rhumb.solve.RhumbLineSolve.azi12	pygeodesy.rhumb.solve.RhumbLineSolve-class.html#azi12
-pygeodesy.rhumb.solve.RhumbLineSolve.__init__	pygeodesy.rhumb.solve.RhumbLineSolve-class.html#__init__
+pygeodesy.solveBase._SolveGDictLineBase._solve	pygeodesy.solveBase._SolveGDictLineBase-class.html#_solve
+pygeodesy.named._Named._notImplemented	pygeodesy.named._Named-class.html#_notImplemented
 pygeodesy.solveBase._SolveCapsBase.invokat	pygeodesy.solveBase._SolveCapsBase-class.html#invokat
 pygeodesy.solveBase._SolveCapsBase.status	pygeodesy.solveBase._SolveCapsBase-class.html#status
 pygeodesy.karney._CapsBase.LONG_UNROLL	pygeodesy.karney._CapsBase-class.html#LONG_UNROLL
@@ -35681,6 +35693,7 @@ pygeodesy.triaxials.bases._UnOrderedTriaxialBase.normal3d	pygeodesy.triaxials.ba
 pygeodesy.named._Named.rename	pygeodesy.named._Named-class.html#rename
 pygeodesy.triaxials.bases._UnOrderedTriaxialBase.isOrdered	pygeodesy.triaxials.bases._UnOrderedTriaxialBase-class.html#isOrdered
 pygeodesy.named._NamedBase._update	pygeodesy.named._NamedBase-class.html#_update
+pygeodesy.triaxials.conformal3.Conformal3._h1sg	pygeodesy.triaxials.conformal3.Conformal3-class.html#_h1sg
 pygeodesy.triaxials.conformal3.Conformal3.equi3Sphere	pygeodesy.triaxials.conformal3.Conformal3-class.html#equi3Sphere
 pygeodesy.named._Named._classnaming	pygeodesy.named._Named-class.html#_classnaming
 pygeodesy.triaxials.conformal3.Conformal3._sphScale_m	pygeodesy.triaxials.conformal3.Conformal3-class.html#_sphScale_m
@@ -35819,6 +35832,7 @@ pygeodesy.triaxials.bases._UnOrderedTriaxialBase.normal3d	pygeodesy.triaxials.ba
 pygeodesy.named._Named.rename	pygeodesy.named._Named-class.html#rename
 pygeodesy.triaxials.bases._UnOrderedTriaxialBase.isOrdered	pygeodesy.triaxials.bases._UnOrderedTriaxialBase-class.html#isOrdered
 pygeodesy.named._NamedBase._update	pygeodesy.named._NamedBase-class.html#_update
+pygeodesy.triaxials.conformal3.Conformal3._h1sg	pygeodesy.triaxials.conformal3.Conformal3-class.html#_h1sg
 pygeodesy.triaxials.conformal3.Conformal3.equi3Sphere	pygeodesy.triaxials.conformal3.Conformal3-class.html#equi3Sphere
 pygeodesy.named._Named._classnaming	pygeodesy.named._Named-class.html#_classnaming
 pygeodesy.triaxials.conformal3.Conformal3._sphScale_m	pygeodesy.triaxials.conformal3.Conformal3-class.html#_sphScale_m

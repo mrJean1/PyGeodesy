@@ -6,7 +6,7 @@
 from __future__ import division as _; del _  # noqa: E702 ;
 
 __all__ = ('Tests',)
-__version__ = '26.10.28'
+__version__ = '26.12.03'
 
 from bases import Geod3Solve, numpy, random, startswith, TestsBase
 
@@ -304,6 +304,10 @@ class Tests(TestsBase):
         self.test(n, t, '{a12: 137.869863, alp1: 3.20824, alp2: ', known=startswith)
         t = t.toGeod3Solve8Tuple()
         self.test(n, t, '(40.57193, ', known=startswith)
+
+        p1, p2 = gl3S.Positions((15347603, 15347603))
+        n = gl3S.Positions.__name__
+        self.test(n, p1.toStr(), p2.toStr())
 
     def testTriaxial3(self, module):
         n = module.Triaxial3.__name__

@@ -16,7 +16,7 @@ from pygeodesy.props import deprecated_function
 from pygeodesy.units import _1mm, Number_, Scalar_
 
 __all__ = _ALL_DEPRECATED.deprecated_functions
-__version__ = '26.02.12'
+__version__ = '26.11.12'
 
 _WGS84 = _UTM = object()
 
@@ -234,7 +234,7 @@ def fStrzs(floatstr):  # PYCHOK no cover
 
 
 @deprecated_function
-def Fsum2product(*xs, **kwds):
+def Fsum2product(*xs, **kwds):  # PYCHOK no cover
     '''DEPRECATED on 2024.09.19, use L{Fsum}C{(*B{xs}, B{f2product}=True, ...)}.'''
     F = _MODS.fsums.Fsum(**kwds)
     _ = F.f2product(True)

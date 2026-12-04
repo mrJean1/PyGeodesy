@@ -31,7 +31,7 @@ from math import fabs, sqrt  # pow
 import operator as _operator  # in .datums, .elliptic, .trf, .utm
 
 __all__ = _ALL_LAZY.fmath
-__version__ = '26.11.06'
+__version__ = '26.11.12'
 
 # 1.4142135623730950_48801688724209 <https://WikiPedia.org/wiki/Square_root_of_2>
 # math.sqrt(2) - 1 == 0.4142135623730950_3 == 3730904090310553 / 9007199254740992
@@ -606,8 +606,8 @@ try:
     from math import fma as _fma  # in .resections
 
     def _fhornerf(x, *cs, **incx):
-        '''(INTERNAL) Horner form for C{float} coefficients C{cs} and C{x}
-           and C{B{incx}=True} in- or decreasing with exponents=.
+        '''(INTERNAL) Horner form for C{float} coefficients C{cs}
+           and C{x} with C{B{incx}=True} increasing exponents.
         '''
         h = _0_0
         if cs:
@@ -1018,7 +1018,8 @@ def norm2(x, y, *x0_y0):
 
        @see: Function L{polar3}.
     '''
-    return polar3(x, y, *x0_y0)[:2]
+    x, y, _ = polar3(x, y, *x0_y0)
+    return x, y
 
 
 def norm_(*xs):
@@ -1079,7 +1080,6 @@ def polar3(x, y, *x0_y0):
        @see: Function L{norm2}.
     '''
     try:
-        h       =  None
         x, y, h = _map03(float, x, y, *x0_y0)
         if h:
             t = (x / h), (y / h), h
@@ -1087,7 +1087,7 @@ def polar3(x, y, *x0_y0):
             t = (_copysign_0_0(x),  # pass?
                  _copysign_0_0(y), h)
     except Exception as X:
-        raise _xError(X, x=x, y=y, h=h)
+        raise _xError(X, x=x, y=y)
     return t
 
 

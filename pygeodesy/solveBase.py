@@ -11,9 +11,9 @@ from pygeodesy.datums import _earth_datum, _WGS84,  _EWGS84
 from pygeodesy.errors import _AssertionError, _xkwds_get, _xkwds_get1, \
                              _xkwds_item2
 from pygeodesy.internals import _enquote, _popen2, printf
-from pygeodesy.interns import NN, _0_, _AT_,_BACKSLASH_, _COLONSPACE_, \
-                             _COMMASPACE_, _EQUAL_, _Error_, _SPACE_, \
-                             _UNUSED_
+from pygeodesy.interns import _0_, _AT_,_BACKSLASH_, _COLONSPACE_, \
+                              _COMMASPACE_, _EQUAL_, _Error_, _NL_, NN, \
+                              _SPACE_, _UNUSED_
 from pygeodesy.karney import Caps, _CapsBase, GDict
 from pygeodesy.lazily import _ALL_DOCS, _ALL_LAZY
 from pygeodesy.named import callername, _name2__, notOverloaded
@@ -23,7 +23,7 @@ from pygeodesy.units import Precision_
 from pygeodesy.utily import unroll180
 
 __all__ = _ALL_LAZY.solveBase
-__version__ = '25.12.06'
+__version__ = '26.12.03'
 
 _ERROR_ = 'ERROR'
 
@@ -32,7 +32,9 @@ def _cmd_stdin_(cmd, stdin):  # PYCHOK no cover
     '''(INTERNAL) Cmd line, stdin and caller as sC{str}.
     '''
     if stdin is not None:
-        cmd += _BACKSLASH_, str(stdin)
+        stdin = str(stdin)
+        for line in stdin.split(_NL_):
+            cmd += _BACKSLASH_, line
     cmd += Fmt.PAREN(callername(up=3)),
     return _SPACE_.join(cmd)
 
@@ -90,15 +92,15 @@ class _SolveCapsBase(_CapsBase):
             v = map(float, v)  # _float_int, see Intersectool._XDistInvoke
         return Dict(_zip(n, v))  # strict=True
 
-    def _DictInvoke2(self, cmd, args, Names, Dict, **floats_R):
+    def _DictInvoke2(self, cmd, args, Names, Dict, _S=_SPACE_, **floats_R):
         '''(INTERNAL) Invoke C{Solve}, return results as C{Dict}.
         '''
         N = len(Names)
         if N < 1:
             raise _AssertionError(cmd=cmd, Names=Names)
-        i = fstr(args, prec=self._prec2stdin, fmt=Fmt.F, sep=_SPACE_) if args else None  # NOT Fmt.G!
+        i = fstr(args, prec=self._prec2stdin, fmt=Fmt.F, sep=_S) if args else None  # NOT Fmt.G!
         t = self._invoke(cmd, stdin=i, **floats_R).lstrip().split()  # 12-/++ tuple
-        if _xkwds_get(floats_R, _R=None):  # == '-R' in cmd
+        if _S is _NL_ or _xkwds_get(floats_R, _R=None):  # == '-R' in cmd
             return self._Dicts(Dict, Names, t, **floats_R), True
         elif len(t) > N:  # PYCHOK no cover
             # unzip instrumented name=value pairs to names and values
@@ -409,10 +411,10 @@ class _Solve3Base(_SolveBase):
         return self._GDictInvoke(self._cmdInverse, self._Names_Inverse,
                                                    lat1, lon1, lat2, lon2, **floats)
 
-    def _GDictInvoke(self, cmd,  Names, *args, **floats):
+    def _GDictInvoke(self, cmd,  Names, *args, **_S_floats):
         '''(INTERNAL) Invoke C{Solve}, return results as C{Dict}.
         '''
-        return self._DictInvoke2(cmd, args, Names, GDict, **floats)[0]  # _R
+        return self._DictInvoke2(cmd, args, Names, GDict, **_S_floats)[0]  # _R
 
     def toStr(self, **prec_sep_other):  # PYCHOK signature
         '''Return this instance as string.
