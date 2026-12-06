@@ -4,15 +4,16 @@
 # Test L{fmath} module.
 
 __all__ = ('Tests',)
-__version__ = '25.09.09'
+__version__ = '26.12.06'
 
 from bases import endswith, isPython2, isWindows, startswith, TestsBase
 
-from pygeodesy import EPS, Fcbrt, Fhypot, INF, Fpowers, Froot, Fsqrt, Fsum, \
+from pygeodesy import Fcbrt, Fhypot, Fpowers, Froot, Fsqrt, Fsum, Fsum2Tuple, \
                       bqrt, cbrt, cbrt2, euclid_, Ellipsoids, facos1, fasin1, \
                       fatan, fatan1, fatan2, fhorner, fma, fmath, f2mul_, \
                       fpolynomial, fpowers, frandoms, fsum_, hypot, hypot_, \
-                      hypot2_, isinf, norm_, signOf, sqrt3, sqrt_a, zcrt, zqrt
+                      hypot1, hypot2_, isinf, norm_, polar2, polar3, signOf, \
+                      sqrt3, sqrt_a, zcrt, zqrt, EPS, INF
 
 from math import acos, asin, atan, atan2, sqrt
 from sys import version_info as _version_info
@@ -203,6 +204,24 @@ class Tests(TestsBase):
         self.test('f2mul_', t, INF, known=isinf(t))
         t = f2mul_(INF, 3, INF, nonfinites=True)
         self.test('f2mul_', t, INF, known=isinf(t))
+
+        t = str(cbrt(Fsum2Tuple(6, 2)))
+        self.test(cbrt.__name__, t, t, nl=1)
+        from pygeodesy.fmath import _fhornerf
+        t = str(_fhornerf(1, 2, 3))
+        self.test(_fhornerf.__name__, t, t)
+        t = str(hypot1(Fsum2Tuple(4 / 3.0, 0)))
+        self.test(hypot1.__name__, t, t)
+        t = str(hypot1(Fsum2Tuple(4 / 3.0, 1)))
+        self.test(hypot1.__name__, t, t)
+        t = str(polar2(3, 4))
+        self.test(polar2.__name__, t, t)
+        t = str(polar3(0, 0))
+        self.test(polar3.__name__, t, t)
+        t = str(Fsum2Tuple(2, 1)**3)
+        self.test('pow', t, t)
+        t = str(pow(Fsum2Tuple(2, 1), 4.2))
+        self.test('pow', t, t)
 
 
 if __name__ == '__main__':

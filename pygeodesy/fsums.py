@@ -62,7 +62,7 @@ from math import fabs, isinf, isnan, \
                  ceil as _ceil, floor as _floor  # PYCHOK used! .ltp
 
 __all__ = _ALL_LAZY.fsums
-__version__ = '26.10.28'
+__version__ = '26.12.05'
 
 from pygeodesy.interns import (
   _PLUS_     as _add_op_,  # in .auxilats.auxAngle
@@ -1209,10 +1209,10 @@ class Fsum(_Named):  # sync __methods__ with .vector3dBase.Vector3dBase, .fstats
                     return _Pow4(s)
             elif isint(p, both=True) and int(p) >= 0:
                 p = s = int(p)
-                m = Fsum._pow_int
+                m = typename(Fsum._pow_int)
             else:
                 p = s = _2float(power=p, **self._isfine)
-                m = Fsum._pow_scalar
+                m = typename(Fsum._pow_scalar)
             return m, p, s, r
 
         _Pow, p, s, r = _Pow4(power)
@@ -1222,7 +1222,8 @@ class Fsum(_Named):  # sync __methods__ with .vector3dBase.Vector3dBase, .fstats
             _pow =  self._pow_2_3
 
             def _P(X):
-                f = _Pow(X, p, power, op, **raiser_RESIDUAL)
+                _P =  getattr(X, _Pow)
+                f  = _P(p, power, op, **raiser_RESIDUAL)
                 return f._ps if isinstance(f, _FsT) else (f,)
 
             def _p(x):
@@ -2586,8 +2587,17 @@ class Fsum2Tuple(_NamedTuple):  # in .fstats
     def __abs__(self):  # in .fmath
         return self._Fsum.__abs__()
 
+    def __add__(self, other):
+        return self._op(self.__add__, other)
+
     def __bool__(self):  # PYCHOK Python 3+
         return bool(self._Fsum)
+
+    def __ceil__(self):  # PYCHOK no cover
+        return self._op(self.__ceil__)
+
+#   def __divmod__(self, other, **raiser_RESIDUAL):
+#       return self._op(self.__divmod__, other, **raiser_RESIDUAL)
 
     def __eq__(self, other):
         return self._other_op(other, self.__eq__)
@@ -2595,20 +2605,71 @@ class Fsum2Tuple(_NamedTuple):  # in .fstats
     def __float__(self):
         return self._Fsum.__float__()
 
+    def __floor__(self):  # PYCHOK no cover
+        return self._op(self.__floor__)
+
+#   def __floordiv__(self, other):
+#       return self._op(self.__floordiv__, other)
+
     def __ge__(self, other):
         return self._other_op(other, self.__ge__)
 
     def __gt__(self, other):
         return self._other_op(other, self.__gt__)
 
+#   def __hash__(self):
+#       return hash(self._Fsum)
+
+#   def __iadd__(self, other):
+#       return _NotImplemented(self, other)
+
+#   def __ifloordiv__(self, other):
+#       return _NotImplemented(self, other)
+
+#   def __imatmul__(self, other):
+#       return _NotImplemented(self, other)
+
+#   def __imod__(self, other):
+#       return _NotImplemented(self, other)
+
+#   def __imul__(self, other):
+#       return _NotImplemented(self, other)
+
+    def __int__(self):
+        return self._Fsum.__int__()
+
+#   def __invert__(self, other, *mod_raiser_RESIDUAL):
+#       return _NotImplemented(self, other, *mod_raiser_RESIDUAL)
+
+#   def __ipow__(self, other):
+#       return _NotImplemented(self, other)
+
+#   def __isub__(self, other):
+#       return _NotImplemented(self, other)
+
+# # def __iter__(self):  # throws RecursionError
+# #     return self._Fsum.__iter__()
+
+#   def __itruediv__(self, other, *mod_raiser_RESIDUAL):
+#       return _NotImplemented(self, other, *mod_raiser_RESIDUAL)
+
     def __le__(self, other):
         return self._other_op(other, self.__le__)
+
+# # def __len__(self):  # throws RecursionError
+# #     return self._n
 
     def __lt__(self, other):
         return self._other_op(other, self.__lt__)
 
-    def __int__(self):
-        return self._Fsum.__int__()
+#   def __matmul__(self, other):
+#       return _NotImplemented(self, other)
+
+#   def __mod__(self, other):
+#       return self._op(self.__mod__, other)
+
+    def __mul__(self, other):
+        return self._op(self.__mul__, other)
 
     def __ne__(self, other):
         return self._other_op(other, self.__ne__)
@@ -2616,10 +2677,58 @@ class Fsum2Tuple(_NamedTuple):  # in .fstats
     def __neg__(self):
         return self._Fsum.__neg__()
 
-    __nonzero__ = __bool__  # Python 2-
-
     def __pos__(self):
         return self._Fsum.__pos__()
+
+    def __pow__(self, other, *mod):
+        return self._op(self.__pow__, other, *mod)
+
+    def __radd__(self, other):
+        return self._op(self.__radd__, other)
+
+#   def __rdivmod__(self, other):
+#       return self._op(self.__rdivmod__, other)
+
+#   def __rfloordiv__(self, other):
+#       return self._op(self.__rfloordiv__, other)
+
+#   def __rmatmul__(self, other):  # PYCHOK no cover
+#       return _NotImplemented(self, other)
+
+#   def __rmod__(self, other):
+#       return self._op(self.__rmod__, other)
+
+    def __rmul__(self, other):
+        return self._op(self.__rmul__, other)
+
+    def __round__(self, other):
+        return self._op(self.__round__, other)
+
+    def __rpow__(self, other, *mod):
+        return self._op(self.__rpow__, other, *mod)
+
+    def __rsub__(self, other):
+        return self._op(self.__rsub__, other)
+
+#   def __rtruediv__(self, other):
+#       return self._op(self.__rtruediv__, other)
+
+    def __sub__(self, other):
+        return self._op(self.__sub__, other)
+
+#   def __truediv__(self, other):
+#       return self._op(self.__truediv__, other)
+
+    def __trunc__(self):
+        return self._op(self.__trunv__)
+
+    if _MODS.sys_version_info2 < (3, 0):  # PYCHOK no cover
+        # <https://docs.Python.org/2/library/operator.html#mapping-operators-to-functions>
+        # __div__   = __truediv__
+        # __idiv__  = __itruediv__
+        __long__    = __int__
+        __nonzero__ = __bool__
+        # __rdiv__  = __rtruediv__
 
     def as_integer_ratio(self):
         '''Return this instance as the ratio of 2 integers.
@@ -2627,6 +2736,9 @@ class Fsum2Tuple(_NamedTuple):  # in .fstats
            @see: Method L{Fsum.as_integer_ratio} for further details.
         '''
         return self._Fsum.as_integer_ratio()
+
+    def _ErrorX(self, *X_op_other_mod):
+        return self._Fsum._ErrorX(*X_op_other_mod)
 
     @property_RO
     def _fint2(self):
@@ -2665,15 +2777,31 @@ class Fsum2Tuple(_NamedTuple):  # in .fstats
         return self._Fsum.is_integer()
 
     def _mul_scalar(self, other, op):  # for Fsum._fmul
-        return self._Fsum._mul_scalar(other, op)
+        return self._op(self._mul_scalar, other, op)
 
     @property_RO
     def _n(self):
         return self._Fsum._n
 
+    def _op(self, which, *args, **kwds):  # use Fsum.__op__
+        _op =  getattr(self._Fsum, which.__name__)  # typename(which)
+        f   = _op(*args, **kwds) if kwds else _op(*args)
+        if isinstance(f, Fsum):
+            f = Fsum2Tuple(f._nfprs2)
+        return f  # Fsum, Fsum2Tuple, float, int, DivMode2Tuple, etc.
+
     def _other_op(self, other, which):
         C, s = (tuple, self) if isinstance(other, tuple) else (Fsum, self._Fsum)
-        return getattr(C, typename(which))(s, other)
+        return getattr(C, which.__name__)(s, other)  # typename(which)
+
+    def _pow_2_3(self, *b_x_other_op_mod, **raiser_RESIDUAL):
+        return self._op(self._pow_2_3, *b_x_other_op_mod, **raiser_RESIDUAL)
+
+    def _pow_int(self, *x_other_op, **raiser_RESIDUAL):
+        return self._op(self._pow_int, *x_other_op, **raiser_RESIDUAL)
+
+    def _pow_scalar(self, *x_other_op, **raiser_RESIDUAL):
+        return self._op(self._pow_scalar, *x_other_op, **raiser_RESIDUAL)
 
     @property_RO
     def _ps(self):
@@ -2682,6 +2810,9 @@ class Fsum2Tuple(_NamedTuple):  # in .fstats
     @property_RO
     def _ps_neg(self):
         return self._Fsum._ps_neg
+
+    def _ps_mul(self, *op_factors):  # for Fsum._fmul
+        return self._op(self._ps_mul, *op_factors)
 
     def signOf(self, **res):
         '''Like method L{Fsum.signOf}.

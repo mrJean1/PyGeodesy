@@ -101,7 +101,7 @@ class _Geodesic3SolveBase(_Solve3Base):
 
     @Property_RO
     def _cmdBasic(self):
-        '''(INTERNAL) Get the basic C{GeodSolve} cmd (C{tuple}).
+        '''(INTERNAL) Get the basic C{Geod3Solve} cmd (C{tuple}).
         '''
         return (self.Geod3Solve, '-f') + (self._t_option +
                                           self._p_option +
@@ -154,10 +154,10 @@ class Geodesic3Solve(_Geodesic3SolveBase):
        as a C{triaxial} version of I{Karney}'s Python class U{Geodesic<https://GeographicLib.SourceForge.io/C++/doc/
        python/code.html#geographiclib.geodesic.Geodesic>}.
 
-       @note: Use property C{GeodSolve} or env variable C{PYGEODESY_GEOD3SOLVE} to specify the (fully
+       @note: Use property C{Geod3Solve} or env variable C{PYGEODESY_GEOD3SOLVE} to specify the (fully
               qualified) path to the C{Geod3Solve} executable.
 
-       @note: This C{geodesic} is intended I{for testing purposes only}, it invokes the C{GeodSolve}
+       @note: This C{geodesic} is intended I{for testing purposes mainly}, it invokes the C{Geod3Solve}
               executable for I{every} method call.
     '''
 
@@ -165,8 +165,8 @@ class Geodesic3Solve(_Geodesic3SolveBase):
         '''New C{Solve} instance.
 
            @arg triaxial3: A triaxial (L{Triaxial3}), default C{Triaxial3s.WGS84_3r}.
-           @kwarg path: Optionally, the (fully qualified) path to the C{GeodSolve}
-                        or C{RhumbSolve} executable (C{filename}).
+           @kwarg path: Optionally, the (fully qualified) path to the C{Geod3Solve} or
+                        C{RhumbSolve} executable (C{filename}).
            @kwarg name: Optional C{B{name}=NN} (C{str}).
 
            @raise TypeError: Invalid B{C{a_ellipsoid}} or B{C{f}}.
@@ -200,8 +200,7 @@ class Geodesic3Solve(_Geodesic3SolveBase):
         return self._a12d(r)
 
     def DirectLine(self, bet1, omg1, alp1, caps=Caps.ALL, **unit_name):
-        '''Set up a L{GeodesicLine3Solve} to compute several points
-           on a single geodesic.
+        '''Set up a L{GeodesicLine3Solve} to compute several points on a triaxial geodesic.
 
            @arg bet1: Ellipsoidal Latitude of the first point (C{Ang} or B{C{unit}}).
            @arg omg1: Ellipsoidal Longitude of the first point (C{Ang} or B{C{unit}}).
@@ -227,8 +226,7 @@ class Geodesic3Solve(_Geodesic3SolveBase):
         return self._a12d(r)
 
     def InverseLine(self, bet1, omg1, bet2, omg2, caps=Caps.ALL, **unit_name):
-        '''Set up a L{GeodesicLine3Solve} to compute several points
-           on a single geodesic.
+        '''Set up a L{GeodesicLine3Solve} to compute several points on a triaxial geodesic.
 
            @arg bet1: Latitude of the first point (C{Ang} or B{C{unit}}).
            @arg omg1: Longitude of the first point (C{Ang} or B{C{unit}}).
@@ -276,14 +274,14 @@ class Geodesic3Solve(_Geodesic3SolveBase):
 
 
 class GeodesicLine3Solve(_Geodesic3SolveBase):  # _SolveGDictLineBase):
-    '''Wrapper to invoke I{Karney}'s U{Geod3Solve<https://GeographicLib.SourceForge.io/C++/doc/GeodSolve.3.html>}
+    '''Wrapper to invoke I{Karney}'s U{Geod3Solve<https://GeographicLib.SourceForge.io/C++/doc/Geod3Solve.1.html>}
        as a C{triaxial} version of I{Karney}'s Python class U{GeodesicLine<https://GeographicLib.SourceForge.io/
        C++/doc/python/code.html#geographiclib.geodesicline.GeodesicLine>}.
 
-       @note: Use property C{GeodSolve} or env variable C{PYGEODESY_GEODSOLVE} to specify the (fully
-              qualified) path to the C{GeodSolve} executable.
+       @note: Use property C{Geod3Solve} or env variable C{PYGEODESY_GEODSOLVE} to specify the (fully
+              qualified) path to the C{Geod3Solve} executable.
 
-       @note: This C{geodesic} is intended I{for testing purposes only}, it invokes the C{GeodSolve}
+       @note: This C{geodesic} is intended I{for testing purposes mainly}, it invokes the C{Geod3Solve}
               executable for I{every} method call.
     '''
 #   _a13   = \
@@ -291,8 +289,8 @@ class GeodesicLine3Solve(_Geodesic3SolveBase):  # _SolveGDictLineBase):
     _solve = None  # L{Geodesic3Solve} instance
 
     def __init__(self, geodesic3, bet1, omg1, alp1, caps=Caps.ALL, **unit_name):
-        '''New L{GeodesicLine3Solve} instance, allowing points to be found along
-           a geodesic starting at C{(B{bet1}, B{omg1})} with azimuth B{C{alp1}}.
+        '''New L{GeodesicLine3Solve} instance, allowing points to be found along a triaxial
+           geodesic starting at C{(B{bet1}, B{omg1})} with azimuth B{C{alp1}}.
 
            @arg geodesic3: The geodesic to use (L{Geodesic3Solve}).
            @arg bet1: Ellipsoidal latitude of the first point (C{Ang} or B{C{unit}}).
@@ -390,7 +388,7 @@ class GeodesicLine3Solve(_Geodesic3SolveBase):  # _SolveGDictLineBase):
         return self.geodesic3._a12d(r)._deCaps(outmask, key2Caps=_key2Caps)
 
     def Positions(self, s12s, outmask=Caps.STANDARD):
-        '''Yield several positions on this line with a single C{Geo3Solve} invokation.
+        '''Yield multiple positions on this line with a single C{Geo3Solve} invokation.
 
            @arg s12s: Iterable, each a distance from the first point (C{meter}).
 

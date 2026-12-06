@@ -138,8 +138,7 @@ class GeodesicSolve(_GeodesicSolveBase):
         return self.DirectLine(ll1.lat, ll1.lon, azi12, **caps_name)
 
     def DirectLine(self, lat1, lon1, azi1, caps=Caps.ALL, **name):
-        '''Set up a L{GeodesicLineSolve} to compute several points
-           on a single geodesic.
+        '''Set up a L{GeodesicLineSolve} to compute several points on a single geodesic.
 
            @arg lat1: Latitude of the first point (C{degrees}).
            @arg lon1: Longitude of the first point (C{degrees}).
@@ -186,8 +185,7 @@ class GeodesicSolve(_GeodesicSolveBase):
         return self.InverseLine(ll1.lat, ll1.lon, ll2.lat, ll2.lon, **caps_name)
 
     def InverseLine(self, lat1, lon1, lat2, lon2, caps=Caps.ALL, **name):  # PYCHOK no cover
-        '''Set up a L{GeodesicLineSolve} to compute several points
-           on a single geodesic.
+        '''Set up a L{GeodesicLineSolve} to compute several points on a single geodesic.
 
            @arg lat1: Latitude of the first point (C{degrees}).
            @arg lon1: Longitude of the first point (C{degrees}).
@@ -235,8 +233,8 @@ class GeodesicLineSolve(_GeodesicSolveBase, _SolveGDictLineBase):
     _s13 = NAN  # see GeodesicSolve._InverseLine
 
     def __init__(self, geodesic, lat1, lon1, azi1, caps=Caps.ALL, **name):  # PYLINT W0231
-        '''New L{GeodesicLineSolve} instance, allowing points to be found along
-           a geodesic starting at C{(B{lat1}, B{lon1})} with azimuth B{C{azi1}}.
+        '''New L{GeodesicLineSolve} instance, allowing points to be found along a geodesic
+           starting at C{(B{lat1}, B{lon1})} with azimuth B{C{azi1}}.
 
            @arg geodesic: The geodesic to use (L{GeodesicSolve}).
            @arg lat1: Latitude of the first point (C{degrees}).
@@ -343,7 +341,7 @@ class GeodesicLineSolve(_GeodesicSolveBase, _SolveGDictLineBase):
         return r._deCaps(outmask)
 
     def Positions(self, s12s, outmask=Caps.STANDARD):
-        '''Yield several positions on this line with a single C{GeoSolve} invokation.
+        '''Yield multiple positions on this line with a single C{GeoSolve} invokation.
 
            @arg s12s: Iterable, each a distance from the first point (C{meter}).
 

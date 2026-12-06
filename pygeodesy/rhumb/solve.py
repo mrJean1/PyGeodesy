@@ -8,8 +8,8 @@ as an (exact) rhumb or rhumb line from I{either GeographicLib 2.0 or 2.2+}.
 @note: Set env variable C{PYGEODESY_RHUMBSOLVE} to the (fully qualified)
        path of the C{RhumbSolve} executable.
 '''
-from pygeodesy.basics import _xinstanceof
-from pygeodesy.constants import _180_0, _N_180_0, _over,  _0_0  # PYCHOK used!
+from pygeodesy.basics import _copysign, _xinstanceof
+from pygeodesy.constants import _0_0, _180_0, _over
 from pygeodesy.errors import RhumbError   # PYCHOK used!
 from pygeodesy.interns import _a12_, _azi12_, _DMAIN_, _lat2_, _lon2_, \
                                NN, _NL_, _s12_, _S12_, _UNDER_
@@ -105,7 +105,7 @@ class RhumbSolve(_RhumbSolveBase):
         '''
         z = _norm180(float(azimuth))
         if self.reverse2:  # like .utils.atan2d
-            z += _180_0 if z < 0 else _N_180_0
+            z -= _copysign(_180_0, z)
         return z
 
     def _Direct(self, ll1, azi12, s12, **outmask):
@@ -239,8 +239,8 @@ class RhumbLineSolve(_RhumbSolveBase, _SolveGDictLineBase):
               executable for I{every} method call.
     '''
     def __init__(self, rhumb, lat1, lon1, azi12, caps=Caps.STANDARD, **name):  # PYLINT W0231
-        '''New L{RhumbLineSolve} instance, allowing points to be found along
-           a rhumb starting at C{(B{lat1}, B{lon1})} with azimuth B{C{azi12}}.
+        '''New L{RhumbLineSolve} instance, allowing points to be found along a rhumb
+           starting at C{(B{lat1}, B{lon1})} with azimuth B{C{azi12}}.
 
            @arg rhumb: The rhumb to use (L{RhumbSolve}).
            @arg lat1: Latitude of the first point (C{degrees90}).
@@ -323,7 +323,7 @@ class RhumbLineSolve(_RhumbSolveBase, _SolveGDictLineBase):
         return r
 
     def Positions(self, s12s, **unused):  # outmask=Caps.ALL
-        '''Yield several positions on this line with a single C{RhumbSolve} invokation.
+        '''Yield multiple positions on this line with a single C{RhumbSolve} invokation.
 
            @arg s12s: Iterable, each a distance from the first point (C{meter}).
 

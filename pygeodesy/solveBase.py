@@ -23,7 +23,7 @@ from pygeodesy.units import Precision_
 from pygeodesy.utily import unroll180
 
 __all__ = _ALL_LAZY.solveBase
-__version__ = '26.12.03'
+__version__ = '26.12.04'
 
 _ERROR_ = 'ERROR'
 
@@ -319,8 +319,8 @@ class _SolveCapsBase(_CapsBase):
 
     @verbose.setter  # PYCHOK setter!
     def verbose(self, verbose):
-        '''Set the C{verbose} option (C{bool}), C{True} prints
-           a message around each C{RhumbSolve} invokation.
+        '''Set the C{verbose} option (C{bool}), C{True} prints a message
+           around each C{RhumbSolve} invokation.
         '''
         self._verbose = bool(verbose)
 

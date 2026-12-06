@@ -29,7 +29,7 @@ from pygeodesy.unitsBase import Float, Int, _NamedUnit, Radius, Str,  Fmt, fstr
 from math import degrees, radians
 
 __all__ = _ALL_LAZY.units
-__version__ = '26.10.18'
+__version__ = '26.12.04'
 
 
 class Float_(Float):
@@ -697,7 +697,7 @@ class Meter(Float):
         return self.toRepr(std=self._std_repr)
 
 
-# _1Å   = Meter(     _Å= 1e-10)  # PyCHOK 1 Ångstrōm
+# _1Å   = Meter(     _Å= 1e-10)  # PYCHOK 1 Ångstrōm
 _1um    = Meter(   _1um= 1.e-6)  # PYCHOK 1 micrometer in .mgrs
 _10um   = Meter(  _10um= 1.e-5)  # PYCHOK 10 micrometer in .osgr
 _1mm    = Meter(   _1mm=_0_001)  # PYCHOK 1 millimeter in .ellipsoidal...
