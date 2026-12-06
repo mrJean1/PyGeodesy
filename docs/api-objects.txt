@@ -19596,7 +19596,6 @@ pygeodesy.fsums.Fsum2Tuple.Fsum_	pygeodesy.fsums.Fsum2Tuple-class.html#Fsum_
 pygeodesy.fsums.Fsum2Tuple.__bool__	pygeodesy.fsums.Fsum2Tuple-class.html#__bool__
 pygeodesy.named._Named.methodname	pygeodesy.named._Named-class.html#methodname
 pygeodesy.fsums.Fsum2Tuple.__round__	pygeodesy.fsums.Fsum2Tuple-class.html#__round__
-pygeodesy.fsums.Fsum2Tuple._pow_2_3	pygeodesy.fsums.Fsum2Tuple-class.html#_pow_2_3
 pygeodesy.fsums.Fsum2Tuple.__nonzero__	pygeodesy.fsums.Fsum2Tuple-class.html#__nonzero__
 pygeodesy.named._Named.name	pygeodesy.named._Named-class.html#name
 pygeodesy.fsums.Fsum2Tuple.signOf	pygeodesy.fsums.Fsum2Tuple-class.html#signOf
@@ -19616,7 +19615,6 @@ pygeodesy.named._NamedTuple.__setattr__	pygeodesy.named._NamedTuple-class.html#_
 pygeodesy.named._NamedTuple.__getattr__	pygeodesy.named._NamedTuple-class.html#__getattr__
 pygeodesy.fsums.Fsum2Tuple.as_integer_ratio	pygeodesy.fsums.Fsum2Tuple-class.html#as_integer_ratio
 pygeodesy.fsums.Fsum2Tuple.__ne__	pygeodesy.fsums.Fsum2Tuple-class.html#__ne__
-pygeodesy.fsums.Fsum2Tuple._pow_int	pygeodesy.fsums.Fsum2Tuple-class.html#_pow_int
 pygeodesy.fsums.Fsum2Tuple._fprs2	pygeodesy.fsums.Fsum2Tuple-class.html#_fprs2
 pygeodesy.fsums.Fsum2Tuple._ErrorX	pygeodesy.fsums.Fsum2Tuple-class.html#_ErrorX
 pygeodesy.named._Named.__rmatmul__	pygeodesy.named._Named-class.html#__rmatmul__
@@ -19670,7 +19668,6 @@ pygeodesy.fsums.Fsum2Tuple.is_finite	pygeodesy.fsums.Fsum2Tuple-class.html#is_fi
 pygeodesy.named._Named.toStr2	pygeodesy.named._Named-class.html#toStr2
 pygeodesy.named._NamedTuple.iterunits	pygeodesy.named._NamedTuple-class.html#iterunits
 pygeodesy.fsums.Fsum2Tuple.__add__	pygeodesy.fsums.Fsum2Tuple-class.html#__add__
-pygeodesy.fsums.Fsum2Tuple._pow_scalar	pygeodesy.fsums.Fsum2Tuple-class.html#_pow_scalar
 pygeodesy.fsums.Fsum2Tuple.__neg__	pygeodesy.fsums.Fsum2Tuple-class.html#__neg__
 pygeodesy.fsums.ResidualError	pygeodesy.fsums.ResidualError-class.html
 pygeodesy.gars.GARSError	pygeodesy.gars.GARSError-class.html

@@ -62,7 +62,7 @@ from math import fabs, isinf, isnan, \
                  ceil as _ceil, floor as _floor  # PYCHOK used! .ltp
 
 __all__ = _ALL_LAZY.fsums
-__version__ = '26.12.05'
+__version__ = '26.12.06'
 
 from pygeodesy.interns import (
   _PLUS_     as _add_op_,  # in .auxilats.auxAngle
@@ -1209,10 +1209,10 @@ class Fsum(_Named):  # sync __methods__ with .vector3dBase.Vector3dBase, .fstats
                     return _Pow4(s)
             elif isint(p, both=True) and int(p) >= 0:
                 p = s = int(p)
-                m = typename(Fsum._pow_int)
+                m = Fsum._pow_int
             else:
                 p = s = _2float(power=p, **self._isfine)
-                m = typename(Fsum._pow_scalar)
+                m = Fsum._pow_scalar
             return m, p, s, r
 
         _Pow, p, s, r = _Pow4(power)
@@ -1222,8 +1222,7 @@ class Fsum(_Named):  # sync __methods__ with .vector3dBase.Vector3dBase, .fstats
             _pow =  self._pow_2_3
 
             def _P(X):
-                _P =  getattr(X, _Pow)
-                f  = _P(p, power, op, **raiser_RESIDUAL)
+                f = _Pow(X._Fsum, p, power, op, **raiser_RESIDUAL)
                 return f._ps if isinstance(f, _FsT) else (f,)
 
             def _p(x):
@@ -2793,15 +2792,6 @@ class Fsum2Tuple(_NamedTuple):  # in .fstats
     def _other_op(self, other, which):
         C, s = (tuple, self) if isinstance(other, tuple) else (Fsum, self._Fsum)
         return getattr(C, which.__name__)(s, other)  # typename(which)
-
-    def _pow_2_3(self, *b_x_other_op_mod, **raiser_RESIDUAL):
-        return self._op(self._pow_2_3, *b_x_other_op_mod, **raiser_RESIDUAL)
-
-    def _pow_int(self, *x_other_op, **raiser_RESIDUAL):
-        return self._op(self._pow_int, *x_other_op, **raiser_RESIDUAL)
-
-    def _pow_scalar(self, *x_other_op, **raiser_RESIDUAL):
-        return self._op(self._pow_scalar, *x_other_op, **raiser_RESIDUAL)
 
     @property_RO
     def _ps(self):
