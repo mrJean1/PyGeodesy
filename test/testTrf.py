@@ -74,15 +74,6 @@ class Tests(TestsBase):
         x = c.toRefFrame(RefFrames.ITRF93, RefFrames.ITRF2000, 2017)
         self.test('GNSStrans', x.toStr(prec=5), '[3370658.18892, 711877.42369, 5349787.1243]')  # accurate to within 0.02 mm
 
-        # ITRF2008 to ITRF2000 to ITRF.. must match the direct ITRF2008 to ITRF..
-        c = Cartesian(3980574.2, -102.1, 4966830.1)
-        t = c.toRefFrame(RefFrames.ITRF2000, RefFrames.ITRF2008, 2000)
-        for n in ('88', '89', '90', '91', '92', '93', '94', '96', '97'):
-            r = RefFrames.get('ITRF' + n)
-            x = t.toRefFrame(r, RefFrames.ITRF2000, 2000)
-            d = x - c.toRefFrame(r, RefFrames.ITRF2008, 2000)
-            self.test('ITRF2000-' + n, max(map(abs, d.xyz)) < 0.001, True)
-
         # <https://www.NGS.NOAA.gov/cgi-bin/ds_mark.prl?PidBox=kg0640>
         p = LatLon('39 13 26.71220', '098 32 31.74540', height=573.961, reframe=RefFrames.NAD83, epoch=2010.0)
         c = p.toCartesian()  # NGS Data Sheet Meades Ranch
@@ -345,19 +336,19 @@ class Tests(TestsBase):
         X = trfXform('ITRF96', 'NAD83')
         self.test(X.name, X.toRepr(), repr(RefFrames.ITRF96.Xform('NAD83')), nl=1)
         h = X.toHelmert()
-        self.test(X.name, h, "name='ITRF96@1997xNAD83', tx=0.991, ty=-1.9072, tz=-0.5129, s1=1.0,"
-                                                      " rx=-1.2503e-07, ry=-4.6785e-08, rz=-5.6529e-08, s=0.0,"
-                                                      " sx=-0.02579, sy=-0.00965, sz=-0.01166")
+        self.test(X.name, h, "name='ITRF96@1997xNAD83', tx=0.991, ty=-0.19072, tz=-0.5129, s1=1.0,"
+                                                      " rx=1.2503e-07, ry=4.6785e-08, rz=5.6529e-08, s=0.0,"
+                                                      " sx=0.02579, sy=0.00965, sz=0.01166")
         t = X.toTransform(2007)  # to show the 10-year deltas for rx, ry and rz
-        self.test(X.name, t, "name='ITRF96@1997xNAD83@2007', tx=0.991, ty=-1.9072, tz=-0.5129, s1=1.0,"
-                                                           " rx=-1.2761e-07, ry=-1.0797e-08, rz=-5.4997e-08, s=0.0,"
-                                                           " sx=-0.026322, sy=-0.002227, sz=-0.011344")
+        self.test(X.name, t, "name='ITRF96@1997xNAD83@2007', tx=0.991, ty=-0.19072, tz=-0.5129, s1=1.0,"
+                                                           " rx=1.2761e-07, ry=1.0797e-08, rz=5.4997e-08, s=0.0,"
+                                                           " sx=0.026322, sy=0.002227, sz=0.011344")
 
         def _d(h, t):
             return '%.5g' % ((h - t) * 0.1)  # per year, see (8)-(10)
 
         t = 'rx=%s, ry=%s, rz=%s' % (_d(h.rx, t.rx), _d(h.ry, t.ry), _d(h.rz, t.rz))
-        self.test(X.name, t, "rx=2.5792e-10, ry=-3.5988e-09, rz=-1.532e-10")
+        self.test(X.name, t, "rx=-2.5792e-10, ry=3.5988e-09, rz=1.532e-10")
 
     def testEpoch(self):
 

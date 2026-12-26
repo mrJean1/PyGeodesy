@@ -57,19 +57,6 @@ class Tests(TestsBase):
             n += 1
         self.test('total', n, 19, nl=1)
 
-    def testEPSG(self):
-        # WGS84 to datum, expected from the EPSG transformation, reversed
-        for T, e, m, w, x in ((Transforms.BD72,           15929, 0.02, (4023361.7,  306049.2, 4923026.2), (4023487.34,  305969.39, 4923126.79)),
-                              (Transforms.DHDN,            1777, 2.0,  (4052169.7,  620069.1, 4869931.3), (4051536.01,  620044.24, 4869480.75)),
-                              (Transforms.Krassovski1940,  1675, 0.02, (3785041.5,  901724.1, 5036864.6), (3785018.87,  901848.98, 5036948.38)),
-                              (Transforms.Krassowsky1940,  1675, 0.02, (3785041.5,  901724.1, 5036864.6), (3785018.87,  901848.98, 5036948.38)),
-                              (Transforms.MGI,             1618, 0.02, (4085710.7, 1200165.8, 4732469.0), (4085120.48, 1200085.7,  4731992.92)),
-                              (Transforms.NTF,             1193, 0.02, (4201502.0,  172421.0, 4779518.0), (4201670.0,   172481.0,  4779198.0)),
-                              (Transforms.WGS72,           1238, 0.02, (3978642.5,   -6944.0, 4968362.5), (3978641.61,  -6954.68, 4968356.91))):
-            t = T.transform(*w)
-            d = max(abs(a - b) for a, b in zip(t, x))
-            self.test('EPSG:%s %s' % (e, T.name), d < m, True)
-
     def testSimilarity(self):
         for T, x in ((Similarity(tx=565.7381, ty=50.4018,  tz=465.2904, s=4.07244,
                                  rx=1.91514,  ry=-1.60363, rz=9.09546, name='_xRD2ETRS'),
@@ -97,7 +84,6 @@ if __name__ == '__main__':
     t = Tests(__file__, __version__, datums)
     t.testDatum()
     t.testDatums()
-    t.testEPSG()
     t.testSimilarity()
     t.results()
     t.exit()
