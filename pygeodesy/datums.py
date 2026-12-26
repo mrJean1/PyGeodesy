@@ -44,25 +44,25 @@ datum, q.v. U{"A Guide to Coordinate Systems in Great Britain", Section 6
 @var Datums.WGS72: Datum(name='WGS72', ellipsoid=Ellipsoids.WGS72, transform=Transforms.WGS72)
 @var Datums.WGS84: Datum(name='WGS84', ellipsoid=Ellipsoids.WGS84, transform=Transforms.WGS84)
 
-@var Transforms.BD72: Transform(name='BD72', tx=106.87, ty=-52.298, tz=103.72, s1=1.0, rx=-1.6317e-06, ry=-2.2154e-06, rz=-8.9311e-06, s=1.2727, sx=-0.33657, sy=-0.45696, sz=-1.8422)
+@var Transforms.BD72: Transform(name='BD72', tx=106.87, ty=-52.298, tz=103.72, s1=1.0, rx=-1.6317e-06, ry=2.2154e-06, rz=-8.9311e-06, s=1.2747, sx=-0.33657, sy=0.45696, sz=-1.8422)
 @var Transforms.Bessel1841: Transform(name='Bessel1841', tx=-582, ty=-105, tz=-414, s1=0.99999, rx=-5.0421e-06, ry=-1.6968e-06, rz=1.4932e-05, s=-8.3, sx=-1.04, sy=-0.35, sz=3.08)
 @var Transforms.Clarke1866: Transform(name='Clarke1866', tx=8.0, ty=-160, tz=-176, s1=1.0, rx=0.0, ry=0.0, rz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
-@var Transforms.DHDN: Transform(name='DHDN', tx=-591.28, ty=-81.35, tz=-396.39, s1=0.99999, rx=7.1607e-06, ry=-3.5682e-07, rz=-7.0686e-06, s=-9.82, sx=1.477, sy=-0.0736, sz=-1.458)
+@var Transforms.DHDN: Transform(name='DHDN', tx=-591.28, ty=-81.35, tz=-396.39, s1=0.99999, rx=-7.1607e-06, ry=3.5682e-07, rz=7.0686e-06, s=-9.82, sx=-1.477, sy=0.0736, sz=1.458)
 @var Transforms.DHDNE: Transform(name='DHDNE', tx=-612.4, ty=-77, tz=-440.2, s1=1.0, rx=2.618e-07, ry=-2.7634e-07, rz=1.356e-05, s=-2.55, sx=0.054, sy=-0.057, sz=2.797)
 @var Transforms.DHDNW: Transform(name='DHDNW', tx=-598.1, ty=-73.7, tz=-418.2, s1=0.99999, rx=-9.7932e-07, ry=-2.1817e-07, rz=1.1902e-05, s=-6.7, sx=-0.202, sy=-0.045, sz=2.455)
 @var Transforms.ED50: Transform(name='ED50', tx=89.5, ty=93.8, tz=123.1, s1=1.0, rx=0.0, ry=0.0, rz=7.5631e-07, s=-1.2, sx=0.0, sy=0.0, sz=0.156)
 @var Transforms.Identity: Transform(name='Identity', tx=0.0, ty=0.0, tz=0.0, s1=1.0, rx=0.0, ry=0.0, rz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
 @var Transforms.Irl1965: Transform(name='Irl1965', tx=-482.53, ty=130.6, tz=-564.56, s1=0.99999, rx=5.0518e-06, ry=1.0375e-06, rz=3.0592e-06, s=-8.15, sx=1.042, sy=0.214, sz=0.631)
 @var Transforms.Irl1975: Transform(name='Irl1975', tx=-482.53, ty=130.6, tz=-564.56, s1=0.99999, rx=5.0518e-06, ry=1.0375e-06, rz=3.0592e-06, s=-8.15, sx=1.042, sy=0.214, sz=0.631)
-@var Transforms.Krassovski1940: Transform(name='Krassovski1940', tx=-24, ty=123.0, tz=94.0, s1=1.0, rx=-9.6963e-08, ry=1.2605e-06, rz=6.3026e-07, s=-2.423, sx=-0.02, sy=0.26, sz=0.13)
-@var Transforms.Krassowsky1940: Transform(name='Krassowsky1940', tx=-24, ty=123.0, tz=94.0, s1=1.0, rx=-9.6963e-08, ry=1.2605e-06, rz=6.3026e-07, s=-2.423, sx=-0.02, sy=0.26, sz=0.13)
-@var Transforms.MGI: Transform(name='MGI', tx=-577.33, ty=-90.129, tz=-463.92, s1=1.0, rx=2.4905e-05, ry=7.1462e-06, rz=2.5681e-05, s=-2.423, sx=5.137, sy=1.474, sz=5.297)
+@var Transforms.Krassovski1940: Transform(name='Krassovski1940', tx=-24, ty=123.0, tz=94.0, s1=1.0, rx=-9.6963e-08, ry=1.212e-06, rz=6.3026e-07, s=-1.1, sx=-0.02, sy=0.25, sz=0.13)
+@var Transforms.Krassowsky1940: Transform(name='Krassowsky1940', tx=-24, ty=123.0, tz=94.0, s1=1.0, rx=-9.6963e-08, ry=1.212e-06, rz=6.3026e-07, s=-1.1, sx=-0.02, sy=0.25, sz=0.13)
+@var Transforms.MGI: Transform(name='MGI', tx=-577.33, ty=-90.129, tz=-463.92, s1=1.0, rx=-2.4905e-05, ry=-7.1462e-06, rz=-2.5681e-05, s=-2.423, sx=-5.137, sy=-1.474, sz=-5.297)
 @var Transforms.NAD27: Transform(name='NAD27', tx=8.0, ty=-160, tz=-176, s1=1.0, rx=0.0, ry=0.0, rz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
 @var Transforms.NAD83: Transform(name='NAD83', tx=1.004, ty=-1.91, tz=-0.515, s1=1.0, rx=1.2945e-07, ry=1.6484e-09, rz=5.333e-08, s=-0.0015, sx=0.0267, sy=0.00034, sz=0.011)
-@var Transforms.NTF: Transform(name='NTF', tx=-168, ty=-60, tz=320.0, s1=1.0, rx=0.0, ry=0.0, rz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
+@var Transforms.NTF: Transform(name='NTF', tx=168.0, ty=60.0, tz=-320, s1=1.0, rx=0.0, ry=0.0, rz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
 @var Transforms.OSGB36: Transform(name='OSGB36', tx=-446.45, ty=125.16, tz=-542.06, s1=1.0, rx=-7.2819e-07, ry=-1.1975e-06, rz=-4.0826e-06, s=20.489, sx=-0.1502, sy=-0.247, sz=-0.8421)
 @var Transforms.TokyoJapan: Transform(name='TokyoJapan', tx=148.0, ty=-507, tz=-685, s1=1.0, rx=0.0, ry=0.0, rz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
-@var Transforms.WGS72: Transform(name='WGS72', tx=0.0, ty=0.0, tz=-4.5, s1=1.0, rx=0.0, ry=0.0, rz=2.6859e-06, s=-0.22, sx=0.0, sy=0.0, sz=0.554)
+@var Transforms.WGS72: Transform(name='WGS72', tx=0.0, ty=0.0, tz=-4.5, s1=1.0, rx=0.0, ry=0.0, rz=-2.6859e-06, s=-0.22, sx=0.0, sy=0.0, sz=-0.554)
 @var Transforms.WGS84: Transform(name='WGS84', tx=0.0, ty=0.0, tz=0.0, s1=1.0, rx=0.0, ry=0.0, rz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
 '''
 # make sure int/int division yields float quotient, see .basics
@@ -418,10 +418,10 @@ Transforms = Transforms(Transform)  # PYCHOK singleton
 '''Some pre-defined L{Transform}s, all I{lazily} instantiated.'''
 # <https://WikiPedia.org/wiki/Helmert_transformation> from WGS84 to ...
 Transforms._assert(
-    BD72           = _lazy(_BD72_, tx=_F(106.868628), ty=_F(-52.297783), tz=_F(103.723893), s=_F(1.2727),
+    BD72           = _lazy(_BD72_, tx=_F(106.868628), ty=_F(-52.297783), tz=_F(103.723893), s=_F(1.2747),
                                    # <https://www.NGI.Be/FR/FR4-4.shtm> ETRS89 == WG84
                                    # <https://EPSG.org/transformation_15929/BD72-to-WGS-84-3.html>
-                                   sx=_F( -0.33657),  sy=_F( -0.456955), sz=_F( -1.84218)),
+                                   sx=_F( -0.33657),  sy=_F(  0.456955), sz=_F( -1.84218)),
 
     Bessel1841     = _lazy(_Bessel1841_, tx=_F(-582.0),  ty=_F(-105.0),  tz=_F(-414.0), s=_F(-8.3),
                                          sx=_F(  -1.04), sy=_F(  -0.35), sz=_F(   3.08)),
@@ -429,7 +429,7 @@ Transforms._assert(
     Clarke1866     = _lazy(_Clarke1866_, tx=_F(8), ty=_F(-160), tz=_F(-176)),
 
     DHDN           = _lazy(_DHDN_, tx=_F(-591.28),  ty=_F(-81.35),   tz=_F(-396.39), s=_F(-9.82),
-                                   sx=_F(   1.477), sy=_F( -0.0736), sz=_F(  -1.458)),  # Germany
+                                   sx=_F(  -1.477), sy=_F(  0.0736), sz=_F(   1.458)),  # Germany
 
     DHDNE          = _lazy(_DHDNE_, tx=_F(-612.4),   ty=_F(-77.0),   tz=_F(-440.2), s=_F(-2.55),
                                     # <https://EPSG.org/transformation_15869/DHDN-to-WGS-84-3.html>
@@ -454,21 +454,24 @@ Transforms._assert(
                                       # <https://EPSG.org/transformation_1954/TM75-to-WGS-84-2.html>
                                       sx=_F(   1.042), sy=_F(  0.214), sz=_F(   0.631)),
 
-    Krassovski1940 = _lazy(_Krassovski1940_, tx=_F(-24.0),  ty=_F(123.0),  tz=_F(94.0), s=_F(-2.423),
-                                             sx=_F( -0.02), sy=_F(  0.26), sz=_F( 0.13)),  # spelling
+    # <https://EPSG.org/transformation_1675/Pulkovo-1942-83-to-WGS-84-1.html>
+    Krassovski1940 = _lazy(_Krassovski1940_, tx=_F(-24.0),  ty=_F(123.0),  tz=_F(94.0), s=_F(-1.1),
+                                             sx=_F( -0.02), sy=_F(  0.25), sz=_F( 0.13)),  # spelling
 
-    Krassowsky1940 = _lazy(_Krassowsky1940_, tx=_F(-24.0),  ty=_F(123.0),  tz=_F(94.0), s=_F(-2.423),
-                                             sx=_F( -0.02), sy=_F(  0.26), sz=_F( 0.13)),  # spelling
+    Krassowsky1940 = _lazy(_Krassowsky1940_, tx=_F(-24.0),  ty=_F(123.0),  tz=_F(94.0), s=_F(-1.1),
+                                             sx=_F( -0.02), sy=_F(  0.25), sz=_F( 0.13)),  # spelling
 
     MGI            = _lazy(_MGI_, tx=_F(-577.326), ty=_F(-90.129), tz=_F(-463.920), s=_F(-2.423),
-                                  sx=_F(   5.137), sy=_F(  1.474), sz=_F(   5.297)),  # Austria
+                                  # <https://EPSG.org/transformation_1618/MGI-to-WGS-84-3.html>
+                                  sx=_F(  -5.137), sy=_F( -1.474), sz=_F(  -5.297)),  # Austria
 
     NAD27          = _lazy(_NAD27_, tx=_8_0, ty=_F(-160), tz=_F(-176)),
 
     NAD83          = _lazy(_NAD83_, tx=_F(1.004),  ty=_F(-1.910),   tz=_F(-0.515), s=_F(-0.0015),
                                     sx=_F(0.0267), sy=_F( 0.00034), sz=_F( 0.011)),
 
-    NTF            = _lazy(_NTF_, tx=_F(-168), ty=_F(-60), tz=_F(320)),  # XXX verify
+    NTF            = _lazy(_NTF_, tx=_F(168), ty=_F(60), tz=_F(-320)),
+                                # <https://EPSG.org/transformation_1193/NTF-to-WGS-84-1.html>
 
     OSGB36         = _lazy(_OSGB36_, tx=_F(-446.448),  ty=_F(125.157),  tz=_F(-542.060), s=_F(20.4894),
                                      # <https://EPSG.org/transformation_1314/OSGB36-to-WGS-84-6.html>
@@ -476,7 +479,8 @@ Transforms._assert(
 
     TokyoJapan     = _lazy(_TokyoJapan_, tx=_F(148), ty=_F(-507), tz=_F(-685)),
 
-    WGS72          = _lazy(_WGS72_, tz=_F(-4.5), s=_F(-0.22), sz=_F(0.554)),
+    WGS72          = _lazy(_WGS72_, tz=_F(-4.5), s=_F(-0.22), sz=_F(-0.554)),
+                                    # <https://EPSG.org/transformation_1238/WGS-72-to-WGS-84-2.html>
 
     WGS84          = _lazy(_WGS84_),  # unity
 )
