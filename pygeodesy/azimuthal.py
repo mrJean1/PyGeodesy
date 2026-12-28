@@ -762,9 +762,9 @@ class _GnomonicBase(_AzimuthalGeodesic):
         '''
         r = self.geodesic.Inverse(self.lat0, self.lon0,
                                   Lat_(lat), Lon_(lon), outmask=self._mask)
-        M = r.M21
+        M = r.M12
         if M > EPS0:
-            q = r.m12 / M  # .M12
+            q = r.m12 / M
             e, n = sincos2d(r.azi1)
             e *= q
             n *= q
