@@ -1093,7 +1093,8 @@ def toEtm8(latlon, lon=None, datum=None, Etm=Etm, falsed=True,
     z, B, lat, lon, d, f, n = _to7zBlldfn(latlon, lon, datum,
                                           falsed, zone, strict,
                                           ETMError, **name_cmoff)
-    lon0 = _cmlon(z) if f else None
+    # if f, lon is already offset from the zone's central meridian
+    lon0 = _0_0 if f else None
     x, y, g, k = d.exactTM.forward(lat, lon, lon0=lon0)
 
     return _toXtm8(Etm, z, lat, x, y, B, d, g, k, f,

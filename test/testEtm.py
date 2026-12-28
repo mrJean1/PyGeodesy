@@ -8,7 +8,7 @@ __version__ = '23.08.30'
 
 from bases import TestsBase
 
-from pygeodesy import ellipsoidalVincenty, etm, ExactTransverseMercator
+from pygeodesy import ellipsoidalVincenty, etm, ExactTransverseMercator, fstr
 from pygeodesy.karney import _K_2_4
 
 
@@ -18,7 +18,7 @@ class Tests(TestsBase):
         self.subtitle(etm, LatLon.__name__)
 
         e = etm.toEtm8(ellipsoidalVincenty.LatLon(-2, 88), name='test')  # coverage
-        t = '45 S -19368242 3386457' if _K_2_4 else '45 S -20297797 5336899'
+        t = '45 S 611214 9778907' if _K_2_4 else '45 S 611213 9778905'
         self.test('toEtm8', e, t)
         self.test('name', e.name, 'test')
         u = e.toUtm()
@@ -35,6 +35,14 @@ class Tests(TestsBase):
         e = e.parse(t.replace(' ', ','))
         self.test('parse', e, t)
         self.test('name', e.name, 'parse')
+
+        for lat, lon in ((45, 3.1), (-30, 151), (60, 4), (75, 10)):  # incl. Norway, Svalbard
+            p = LatLon(lat, lon)
+            e = etm.toEtm8(p)
+            if not _K_2_4:
+                self.test('toEtm8', e, p.toUtm())
+            t = e.toLatLon(LatLon)
+            self.test('toLatLon', fstr((t.lat, t.lon), prec=6), fstr((lat, lon), prec=6))
 
     def testExactTM(self, extendp):
         self.subtitle(etm, ExactTransverseMercator.__name__)
