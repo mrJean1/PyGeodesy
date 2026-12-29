@@ -50,7 +50,7 @@ from pygeodesy.lazily import _ALL_LAZY, _ALL_MODS as _MODS, _FOR_DOCS
 from pygeodesy.named import _name__, _Pass
 from pygeodesy.namedTuples import LatLon3Tuple, _NamedTupleTo, Vector2Tuple, \
                                   Vector3Tuple, Vector4Tuple
-# from pygeodesy.props import Property_RO  # from .triaxials.angles
+# from pygeodesy.props import Property_RO  # from .angles
 # from pygeodesy.streprs import Fmt  # from .datums
 from pygeodesy.triaxials.bases import Conformal5Tuple, _HeightINT0, _hypot2_1, \
                                      _OrderedTriaxialBase, _over0, _otherV3d_, \
@@ -63,7 +63,7 @@ from pygeodesy.vector3d import _otherV3d, Vector3d
 # from math import fabs, sqrt  # from .fmath
 
 __all__ = _ALL_LAZY.triaxials_triaxial5
-__version__ = '26.11.28'
+__version__ = '26.12.21'
 
 _omega_ = 'omega'
 _TRIPS  =  359  # Eberly 1074?

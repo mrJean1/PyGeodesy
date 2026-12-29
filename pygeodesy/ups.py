@@ -49,7 +49,7 @@ from pygeodesy.utmupsBase import Fmt, _LLEB, _hemi, _parseUTMUPS5, _to4lldn, \
 from math import fabs, radians, tan  # as _tan
 
 __all__ = _ALL_LAZY.ups
-__version__ = '25.04.14'
+__version__ = '26.12.10'
 
 _BZ_UPS  = _envPYGEODESY('UPS_POLES', _std_) == _std_
 _Falsing =  Meter(2000e3)  # false easting and northing (C{meter})
@@ -140,7 +140,7 @@ class Ups(UtmUpsBase):
 
            @raise ValueError: Invalid B{C{band}}.
         '''
-        self._band1(band)
+        self._band_setter(band)
 
     @Property_RO
     def falsed2(self):

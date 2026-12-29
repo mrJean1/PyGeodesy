@@ -36,6 +36,7 @@ pygeodesy.trfTransforms	pygeodesy-module.html#trfTransforms
 pygeodesy.isnon0	pygeodesy-module.html#isnon0
 pygeodesy.radical2	pygeodesy-module.html#radical2
 pygeodesy.m2yard	pygeodesy-module.html#m2yard
+pygeodesy.normDMS	pygeodesy-module.html#normDMS
 pygeodesy.toUtm	pygeodesy-module.html#toUtm
 pygeodesy.sincos2_	pygeodesy-module.html#sincos2_
 pygeodesy.flatLocal_	pygeodesy-module.html#flatLocal_
@@ -83,6 +84,7 @@ pygeodesy.iscolinearWith	pygeodesy-module.html#iscolinearWith
 pygeodesy.geoidHeight2	pygeodesy-module.html#geoidHeight2
 pygeodesy.cotd_	pygeodesy-module.html#cotd_
 pygeodesy.cassini	pygeodesy-module.html#cassini
+pygeodesy.Aux	pygeodesy-module.html#Aux
 pygeodesy.frandoms	pygeodesy-module.html#frandoms
 pygeodesy.collins5	pygeodesy-module.html#collins5
 pygeodesy.print_	pygeodesy-module.html#print_
@@ -155,7 +157,6 @@ pygeodesy.atan1	pygeodesy-module.html#atan1
 pygeodesy.map1	pygeodesy-module.html#map1
 pygeodesy.compassAngle	pygeodesy-module.html#compassAngle
 pygeodesy.F_DMS__	pygeodesy-module.html#F_DMS__
-pygeodesy.F_MIN__	pygeodesy-module.html#F_MIN__
 pygeodesy.tienstra7	pygeodesy-module.html#tienstra7
 pygeodesy.antipode	pygeodesy-module.html#antipode
 pygeodesy.exception_chaining	pygeodesy-module.html#exception_chaining
@@ -256,7 +257,6 @@ pygeodesy.clipLB6	pygeodesy-module.html#clipLB6
 pygeodesy.triaxum5	pygeodesy-module.html#triaxum5
 pygeodesy.height4	pygeodesy-module.html#height4
 pygeodesy.HeightIDWcosineForsytheAndoyerLambert	pygeodesy-module.html#HeightIDWcosineForsytheAndoyerLambert
-pygeodesy.copysign0	pygeodesy-module.html#copysign0
 pygeodesy.triAngle5	pygeodesy-module.html#triAngle5
 pygeodesy.triAngle4	pygeodesy-module.html#triAngle4
 pygeodesy.m2ha	pygeodesy-module.html#m2ha
@@ -293,7 +293,7 @@ pygeodesy.thomas	pygeodesy-module.html#thomas
 pygeodesy.hubeny_	pygeodesy-module.html#hubeny_
 pygeodesy.f2f2	pygeodesy-module.html#f2f2
 pygeodesy.hypot2_	pygeodesy-module.html#hypot2_
-pygeodesy.isenclosedBy	pygeodesy-module.html#isenclosedBy
+pygeodesy.F_MIN__	pygeodesy-module.html#F_MIN__
 pygeodesy.F__F_	pygeodesy-module.html#F__F_
 pygeodesy.clipSH3	pygeodesy-module.html#clipSH3
 pygeodesy.bqrt	pygeodesy-module.html#bqrt
@@ -363,6 +363,7 @@ pygeodesy.fsum1	pygeodesy-module.html#fsum1
 pygeodesy.epoch2date	pygeodesy-module.html#epoch2date
 pygeodesy.EPS1_2	pygeodesy-module.html#EPS1_2
 pygeodesy.polar2	pygeodesy-module.html#polar2
+pygeodesy.luneOf	pygeodesy-module.html#luneOf
 pygeodesy.iterNumpy2	pygeodesy-module.html#iterNumpy2
 pygeodesy.MANTIS	pygeodesy-module.html#MANTIS
 pygeodesy.wrap180	pygeodesy-module.html#wrap180
@@ -372,6 +373,7 @@ pygeodesy.isNumpy2	pygeodesy-module.html#isNumpy2
 pygeodesy.boundsOf	pygeodesy-module.html#boundsOf
 pygeodesy.excessLHuilier	pygeodesy-module.html#excessLHuilier
 pygeodesy.isfloat	pygeodesy-module.html#isfloat
+pygeodesy.isenclosedBy	pygeodesy-module.html#isenclosedBy
 pygeodesy.simplify1	pygeodesy-module.html#simplify1
 pygeodesy.equirectangular	pygeodesy-module.html#equirectangular
 pygeodesy.hausdorff_	pygeodesy-module.html#hausdorff_
@@ -415,7 +417,6 @@ pygeodesy.isconvex_	pygeodesy-module.html#isconvex_
 pygeodesy.__package__	pygeodesy-module.html#__package__
 pygeodesy.isneg	pygeodesy-module.html#isneg
 pygeodesy.m2NM	pygeodesy-module.html#m2NM
-pygeodesy.luneOf	pygeodesy-module.html#luneOf
 pygeodesy.simplify2	pygeodesy-module.html#simplify2
 pygeodesy.wrapPI_2	pygeodesy-module.html#wrapPI_2
 pygeodesy.m2radians	pygeodesy-module.html#m2radians
@@ -473,7 +474,6 @@ pygeodesy.OK	pygeodesy-module.html#OK
 pygeodesy.signOf	pygeodesy-module.html#signOf
 pygeodesy.sincos2d_	pygeodesy-module.html#sincos2d_
 pygeodesy.bearingDMS	pygeodesy-module.html#bearingDMS
-pygeodesy.isantipode_	pygeodesy-module.html#isantipode_
 pygeodesy.radiansPI_2	pygeodesy-module.html#radiansPI_2
 pygeodesy.excessGirard_	pygeodesy-module.html#excessGirard_
 pygeodesy.vincentys	pygeodesy-module.html#vincentys
@@ -495,6 +495,7 @@ pygeodesy.HausdorffCosineAndoyerLambert	pygeodesy-module.html#HausdorffCosineAnd
 pygeodesy.NM2m	pygeodesy-module.html#NM2m
 pygeodesy.F_SEC_	pygeodesy-module.html#F_SEC_
 pygeodesy.fdot_	pygeodesy-module.html#fdot_
+pygeodesy.isantipode_	pygeodesy-module.html#isantipode_
 pygeodesy.fremainder	pygeodesy-module.html#fremainder
 pygeodesy.parseUPS5	pygeodesy-module.html#parseUPS5
 pygeodesy.modulename	pygeodesy-module.html#modulename
@@ -578,7 +579,7 @@ pygeodesy.toise2m	pygeodesy-module.html#toise2m
 pygeodesy.PI3_2	pygeodesy-module.html#PI3_2
 pygeodesy.opposing	pygeodesy-module.html#opposing
 pygeodesy.grades2radians	pygeodesy-module.html#grades2radians
-pygeodesy.normDMS	pygeodesy-module.html#normDMS
+pygeodesy.copysign0	pygeodesy-module.html#copysign0
 pygeodesy.freduce	pygeodesy-module.html#freduce
 pygeodesy.__main__	pygeodesy.__main__-module.html
 pygeodesy.__main__._main	pygeodesy.__main__-module.html#_main
@@ -680,7 +681,7 @@ pygeodesy.angles._over	pygeodesy.constants-module.html#_over
 pygeodesy.angles.signBit	pygeodesy.basics-module.html#signBit
 pygeodesy.angles.Ang_	pygeodesy.angles-module.html#Ang_
 pygeodesy.auxilats	pygeodesy.auxilats-module.html
-pygeodesy.auxilats._ALL_OTHER	pygeodesy.lazily-module.html#_ALL_OTHER
+pygeodesy.auxilats.__all__	pygeodesy.auxilats-module.html#__all__
 pygeodesy.auxilats.__package__	pygeodesy.auxilats-module.html#__package__
 pygeodesy.auxilats.Aux	pygeodesy.auxilats-module.html#Aux
 pygeodesy.auxilats._CX_4	pygeodesy.auxilats._CX_4-module.html
@@ -703,7 +704,6 @@ pygeodesy.auxilats.auxAngle._AuxClass	pygeodesy.auxilats.auxAngle-module.html#_A
 pygeodesy.auxilats.auxAngle._yx2	pygeodesy.auxilats.auxAngle-module.html#_yx2
 pygeodesy.auxilats.auxAngle.unstr	pygeodesy.streprs-module.html#unstr
 pygeodesy.auxilats.auxAngle.hypot	pygeodesy.fmath-module.html#hypot
-pygeodesy.auxilats.auxAngle._ALL_DOCS	pygeodesy.lazily-module.html#_ALL_OTHER
 pygeodesy.auxilats.auxAngle.sincos2d	pygeodesy.utily-module.html#sincos2d
 pygeodesy.auxilats.auxAngle.isnan	pygeodesy.constants-module.html#isnan
 pygeodesy.auxilats.auxAngle.atan2	pygeodesy.utily-module.html#atan2
@@ -715,6 +715,7 @@ pygeodesy.auxilats.auxAngle._AUXClass	pygeodesy.auxilats.auxAngle-module.html#_A
 pygeodesy.auxilats.auxAngle._update_all	pygeodesy.props-module.html#_update_all
 pygeodesy.auxilats.auxAngle._MAX_2	pygeodesy.auxilats.auxAngle-module.html#_MAX_2
 pygeodesy.auxilats.auxAngle._copysign_1_0	pygeodesy.constants-module.html#_copysign_1_0
+pygeodesy.auxilats.auxAngle._ALL_OTHER	pygeodesy.lazily-module.html#_ALL_OTHER
 pygeodesy.auxilats.auxAngle.isfinite	pygeodesy.constants-module.html#isfinite
 pygeodesy.auxilats.auxAngle.map2	pygeodesy.basics-module.html#map2
 pygeodesy.auxilats.auxAngle._xinstanceof	pygeodesy.basics-module.html#_xinstanceof
@@ -3530,7 +3531,7 @@ pygeodesy.lazily._DOT_	pygeodesy.lazily-module.html#_DOT_
 pygeodesy.lazily._lazy_init2	pygeodesy.lazily-module.html#_lazy_init2
 pygeodesy.lazily._all_missing2	pygeodesy.lazily-module.html#_all_missing2
 pygeodesy.lazily._no_	pygeodesy.lazily-module.html#_no_
-pygeodesy.lazily._EQUALSPACED_	pygeodesy.lazily-module.html#_EQUALSPACED_
+pygeodesy.lazily.printf	pygeodesy.internals-module.html#printf
 pygeodesy.lazily._intern	pygeodesy.lazily-module.html#_intern
 pygeodesy.lazily._ALL_DOCS	pygeodesy.lazily-module.html#_ALL_DOCS
 pygeodesy.lazily._UNDER_	pygeodesy.lazily-module.html#_UNDER_
@@ -3565,14 +3566,12 @@ pygeodesy.lazily._SPACE_	pygeodesy.lazily-module.html#_SPACE_
 pygeodesy.lazily._WARNINGS_X_DEV	pygeodesy.lazily-module.html#_WARNINGS_X_DEV
 pygeodesy.lazily._ALL_DEPRECATED	pygeodesy.lazily-module.html#_ALL_DEPRECATED
 pygeodesy.lazily._imported_	pygeodesy.lazily-module.html#_imported_
-pygeodesy.lazily.printf	pygeodesy.internals-module.html#printf
 pygeodesy.lazily._all_enums	pygeodesy.lazily-module.html#_all_enums
 pygeodesy.lazily._Property_RO	pygeodesy.internals-module.html#_Property_RO
 pygeodesy.lazily._all_imports	pygeodesy.lazily-module.html#_all_imports
 pygeodesy.lazily._all_deprecates	pygeodesy.lazily-module.html#_all_deprecates
 pygeodesy.lazily._attribute_	pygeodesy.lazily-module.html#_attribute_
 pygeodesy.lazily._asSPACED_	pygeodesy.lazily-module.html#_asSPACED_
-pygeodesy.lazily._ALL_STAR	pygeodesy.lazily-module.html#_ALL_STAR
 pygeodesy.lazily._SUB_PACKAGES	pygeodesy.lazily-module.html#_SUB_PACKAGES
 pygeodesy.lazily._ALL_OTHER	pygeodesy.lazily-module.html#_ALL_OTHER
 pygeodesy.lazily._doesn_t_exist_	pygeodesy.lazily-module.html#_doesn_t_exist_
@@ -4397,7 +4396,6 @@ pygeodesy.sphericalTrigonometry.typename	pygeodesy.internals-module.html#typenam
 pygeodesy.sphericalTrigonometry.atan1d	pygeodesy.utily-module.html#atan1d
 pygeodesy.sphericalTrigonometry.atan2d	pygeodesy.utily-module.html#atan2d
 pygeodesy.sphericalTrigonometry._bearingTo2	pygeodesy.formy-module.html#_bearingTo2
-pygeodesy.sphericalTrigonometry._trilaterate5	pygeodesy.latlonBase-module.html#_trilaterate5
 pygeodesy.sphericalTrigonometry.excessLHuilier_	pygeodesy.formy-module.html#excessLHuilier_
 pygeodesy.sphericalTrigonometry.fdot_	pygeodesy.fmath-module.html#fdot_
 pygeodesy.sphericalTrigonometry._isin	pygeodesy.basics-module.html#_isin
@@ -4774,7 +4772,7 @@ pygeodesy.units._isScalar	pygeodesy.units-module.html#_isScalar
 pygeodesy.units._100km	pygeodesy.units-module.html#_100km
 pygeodesy.units._isMeter	pygeodesy.units-module.html#_isMeter
 pygeodesy.units._Lat0	pygeodesy.units-module.html#_Lat0
-pygeodesy.units.fstr	pygeodesy.streprs-module.html#fstr
+pygeodesy.units._std_repr	pygeodesy.units-module.html#_std_repr
 pygeodesy.units._isHeight	pygeodesy.units-module.html#_isHeight
 pygeodesy.units._LatLon2	pygeodesy.units-module.html#_LatLon2
 pygeodesy.units._ALL_DOCS	pygeodesy.lazily-module.html#_ALL_OTHER
@@ -4790,6 +4788,7 @@ pygeodesy.units._ScalarU	pygeodesy.units-module.html#_ScalarU
 pygeodesy.units._isRadians	pygeodesy.units-module.html#_isRadians
 pygeodesy.units.parseRad	pygeodesy.dms-module.html#parseRad
 pygeodesy.units.__package__	pygeodesy.units-module.html#__package__
+pygeodesy.units.fstr	pygeodesy.streprs-module.html#fstr
 pygeodesy.units._xcallable	pygeodesy.errors-module.html#_xcallable
 pygeodesy.units._Radii	pygeodesy.units-module.html#_Radii
 pygeodesy.units.isstr	pygeodesy.basics-module.html#isstr
@@ -15258,7 +15257,6 @@ pygeodesy.latlonBase.LatLonBase._distanceTo_	pygeodesy.latlonBase.LatLonBase-cla
 pygeodesy.ellipsoidalBase.LatLonEllipsoidalBase._Radjust2	pygeodesy.ellipsoidalBase.LatLonEllipsoidalBase-class.html#_Radjust2
 pygeodesy.named._NamedBase.others	pygeodesy.named._NamedBase-class.html#others
 pygeodesy.latlonBase.LatLonBase.nearestTo	pygeodesy.latlonBase.LatLonBase-class.html#nearestTo
-pygeodesy.ellipsoidalVincenty.VincentyError	pygeodesy.ellipsoidalVincenty.VincentyError-class.html
 pygeodesy.ellipsoids.Curvature2Tuple	pygeodesy.ellipsoids.Curvature2Tuple-class.html
 pygeodesy.named._NamedTuple.toRepr	pygeodesy.named._NamedTuple-class.html#toRepr
 pygeodesy.named._Named.rename	pygeodesy.named._Named-class.html#rename
@@ -15992,6 +15990,7 @@ pygeodesy.errors.TRFError	pygeodesy.errors.TRFError-class.html
 pygeodesy.errors.TriangleError	pygeodesy.errors.TriangleError-class.html
 pygeodesy.errors.UnitError	pygeodesy.errors.UnitError-class.html
 pygeodesy.errors.VectorError	pygeodesy.errors.VectorError-class.html
+pygeodesy.errors.VincentyError	pygeodesy.errors.VincentyError-class.html
 pygeodesy.etm.ETMError	pygeodesy.etm.ETMError-class.html
 pygeodesy.etm.Etm	pygeodesy.etm.Etm-class.html
 pygeodesy.named._Named._notOverloaded	pygeodesy.named._Named-class.html#_notOverloaded
@@ -16000,6 +15999,7 @@ pygeodesy.utm.Utm.__str__	pygeodesy.utm.Utm-class.html#__str__
 pygeodesy.utm.Utm._Bands	pygeodesy.utm.Utm-class.html#_Bands
 pygeodesy.utmupsBase.UtmUpsBase.datum	pygeodesy.utmupsBase.UtmUpsBase-class.html#datum
 pygeodesy.named._Named.__imatmul__	pygeodesy.named._Named-class.html#__imatmul__
+pygeodesy.utmupsBase.UtmUpsBase._band_setter	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band_setter
 pygeodesy.etm.Etm.toLatLon	pygeodesy.etm.Etm-class.html#toLatLon
 pygeodesy.named._Named.attrs	pygeodesy.named._Named-class.html#attrs
 pygeodesy.utmupsBase.UtmUpsBase.easting	pygeodesy.utmupsBase.UtmUpsBase-class.html#easting
@@ -16068,7 +16068,6 @@ pygeodesy.etm.Etm.exactTM	pygeodesy.etm.Etm-class.html#exactTM
 pygeodesy.utmupsBase.UtmUpsBase.convergence	pygeodesy.utmupsBase.UtmUpsBase-class.html#convergence
 pygeodesy.named._Named.copy	pygeodesy.named._Named-class.html#copy
 pygeodesy.utm.Utm.__eq__	pygeodesy.utm.Utm-class.html#__eq__
-pygeodesy.utmupsBase.UtmUpsBase._band1	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band1
 pygeodesy.named._Named.iteration	pygeodesy.named._Named-class.html#iteration
 pygeodesy.named._Named.typename	pygeodesy.named._Named-class.html#typename
 pygeodesy.utmupsBase.UtmUpsBase.eastingnorthing	pygeodesy.utmupsBase.UtmUpsBase-class.html#eastingnorthing
@@ -39357,6 +39356,7 @@ pygeodesy.utmupsBase.UtmUpsBase.__str__	pygeodesy.utmupsBase.UtmUpsBase-class.ht
 pygeodesy.ups.Ups._Bands	pygeodesy.ups.Ups-class.html#_Bands
 pygeodesy.utmupsBase.UtmUpsBase.datum	pygeodesy.utmupsBase.UtmUpsBase-class.html#datum
 pygeodesy.named._Named.__imatmul__	pygeodesy.named._Named-class.html#__imatmul__
+pygeodesy.utmupsBase.UtmUpsBase._band_setter	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band_setter
 pygeodesy.ups.Ups.toLatLon	pygeodesy.ups.Ups-class.html#toLatLon
 pygeodesy.ups.Ups.rescale0	pygeodesy.ups.Ups-class.html#rescale0
 pygeodesy.utmupsBase.UtmUpsBase.easting	pygeodesy.utmupsBase.UtmUpsBase-class.html#easting
@@ -39424,7 +39424,6 @@ pygeodesy.utmupsBase.UtmUpsBase.hemisphere	pygeodesy.utmupsBase.UtmUpsBase-class
 pygeodesy.utmupsBase.UtmUpsBase.convergence	pygeodesy.utmupsBase.UtmUpsBase-class.html#convergence
 pygeodesy.named._Named.copy	pygeodesy.named._Named-class.html#copy
 pygeodesy.ups.Ups.__eq__	pygeodesy.ups.Ups-class.html#__eq__
-pygeodesy.utmupsBase.UtmUpsBase._band1	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band1
 pygeodesy.named._Named.iteration	pygeodesy.named._Named-class.html#iteration
 pygeodesy.named._Named.typename	pygeodesy.named._Named-class.html#typename
 pygeodesy.utmupsBase.UtmUpsBase.eastingnorthing	pygeodesy.utmupsBase.UtmUpsBase-class.html#eastingnorthing
@@ -39453,6 +39452,7 @@ pygeodesy.utm.Utm.__str__	pygeodesy.utm.Utm-class.html#__str__
 pygeodesy.utm.Utm._Bands	pygeodesy.utm.Utm-class.html#_Bands
 pygeodesy.utmupsBase.UtmUpsBase.datum	pygeodesy.utmupsBase.UtmUpsBase-class.html#datum
 pygeodesy.named._Named.__imatmul__	pygeodesy.named._Named-class.html#__imatmul__
+pygeodesy.utmupsBase.UtmUpsBase._band_setter	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band_setter
 pygeodesy.utm.Utm.toLatLon	pygeodesy.utm.Utm-class.html#toLatLon
 pygeodesy.named._Named.attrs	pygeodesy.named._Named-class.html#attrs
 pygeodesy.utmupsBase.UtmUpsBase.easting	pygeodesy.utmupsBase.UtmUpsBase-class.html#easting
@@ -39518,7 +39518,6 @@ pygeodesy.utmupsBase.UtmUpsBase.hemisphere	pygeodesy.utmupsBase.UtmUpsBase-class
 pygeodesy.utmupsBase.UtmUpsBase.convergence	pygeodesy.utmupsBase.UtmUpsBase-class.html#convergence
 pygeodesy.named._Named.copy	pygeodesy.named._Named-class.html#copy
 pygeodesy.utm.Utm.__eq__	pygeodesy.utm.Utm-class.html#__eq__
-pygeodesy.utmupsBase.UtmUpsBase._band1	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band1
 pygeodesy.named._Named.iteration	pygeodesy.named._Named-class.html#iteration
 pygeodesy.named._Named.typename	pygeodesy.named._Named-class.html#typename
 pygeodesy.utmupsBase.UtmUpsBase.eastingnorthing	pygeodesy.utmupsBase.UtmUpsBase-class.html#eastingnorthing
@@ -39549,6 +39548,7 @@ pygeodesy.utmupsBase.UtmUpsBase.__str__	pygeodesy.utmupsBase.UtmUpsBase-class.ht
 pygeodesy.utmupsBase.UtmUpsBase._Bands	pygeodesy.utmupsBase.UtmUpsBase-class.html#_Bands
 pygeodesy.utmupsBase.UtmUpsBase.datum	pygeodesy.utmupsBase.UtmUpsBase-class.html#datum
 pygeodesy.named._Named.__imatmul__	pygeodesy.named._Named-class.html#__imatmul__
+pygeodesy.utmupsBase.UtmUpsBase._band_setter	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band_setter
 pygeodesy.named._Named.attrs	pygeodesy.named._Named-class.html#attrs
 pygeodesy.utmupsBase.UtmUpsBase.easting	pygeodesy.utmupsBase.UtmUpsBase-class.html#easting
 pygeodesy.named._Named.classnaming	pygeodesy.named._Named-class.html#classnaming
@@ -39607,7 +39607,6 @@ pygeodesy.utmupsBase.UtmUpsBase._utm	pygeodesy.utmupsBase.UtmUpsBase-class.html#
 pygeodesy.utmupsBase.UtmUpsBase.hemisphere	pygeodesy.utmupsBase.UtmUpsBase-class.html#hemisphere
 pygeodesy.utmupsBase.UtmUpsBase.convergence	pygeodesy.utmupsBase.UtmUpsBase-class.html#convergence
 pygeodesy.named._Named.copy	pygeodesy.named._Named-class.html#copy
-pygeodesy.utmupsBase.UtmUpsBase._band1	pygeodesy.utmupsBase.UtmUpsBase-class.html#_band1
 pygeodesy.named._Named.iteration	pygeodesy.named._Named-class.html#iteration
 pygeodesy.named._Named.typename	pygeodesy.named._Named-class.html#typename
 pygeodesy.utmupsBase.UtmUpsBase.eastingnorthing	pygeodesy.utmupsBase.UtmUpsBase-class.html#eastingnorthing

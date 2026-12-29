@@ -459,7 +459,7 @@ class Intersectool(_IntersectBase, _SolveCapsBase):
        @note: Use property C{IntersectTool} or env variable C{PYGEODESY_INTERSECTTOOL}
               to specify the (fully qualified) path to the C{IntersectTool} executable.
 
-       @note: This C{Intersectool} is intended I{for testing purposes only}, it invokes
+       @note: This C{Intersectool} is intended I{mainly for testing purposes}, it invokes
               the C{IntersectTool} executable for I{every} method call.
     '''
     _c_alt       = _c__,  # Closest latA lonA aziA  latB lonB aziB

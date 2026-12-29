@@ -243,7 +243,7 @@ class _MODS_Base(object):
 
     @_Property_RO
     def sys_version_info2(self):
-        '''Get C{sys.version_inf0[:2], I{once}.
+        '''Get C{sys.version_inf0[:2]}, I{once}.
         '''
         return _sys.version_info[:2]
 
@@ -745,7 +745,7 @@ def _versions(sep=_SPACE_, **prefix_version):  # in pyaxqg, pybelbg, pyrdnap
 
 
 __all__ = tuple(map(typename, (machine, print_, printf, typename)))
-__version__ = '26.12.02'
+__version__ = '26.12.07'
 
 if __name__ == _DMAIN_:
 

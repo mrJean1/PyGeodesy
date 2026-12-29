@@ -28,7 +28,7 @@ from pygeodesy.karney import _remainder2, _tauf
 # from pygeodesy.lazily import _ALL_LAZY, _ALL_MODS as _MODS  # from .fmath
 # from pygeodesy.named import _NamedTuple, _Pass  # from .namedTuples
 from pygeodesy.namedTuples import Vector2Tuple,  _Pass
-# from pygeodesy.props import Property_RO  # from .triaxials.angles
+# from pygeodesy.props import Property_RO  # from .angles
 # from pygeodesy.streprs import Fmt  # from .fmath
 from pygeodesy.triaxials.bases import _bet_, Conformal5Tuple, LLK, _llk_, \
                                       _MAXIT, _omg_, TriaxialError, \
@@ -41,7 +41,7 @@ from pygeodesy.utily import sincos2
 from math import atan, atanh, exp, fabs, log, sinh, sqrt
 
 __all__ = _ALL_LAZY.triaxials_conformal3
-__version__ = '26.12.03'
+__version__ = '26.12.21'
 
 _gam_    = 'gam'
 _LOG2MIN =  log(EPS) * _2_0

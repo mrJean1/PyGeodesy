@@ -28,7 +28,7 @@ from pygeodesy.lazily import _ALL_LAZY, _ALL_MODS as _MODS, _PYTHON_X_DEV
 from copy import copy as _copy
 
 __all__ = _ALL_LAZY.errors  # _ALL_DOCS('_InvalidError', '_IsnotError')  _under
-__version__ = '26.10.27'
+__version__ = '26.12.10'
 
 _argument_   = 'argument'
 _basics      = _MODS.into(basics=__name__)  # PYLINT E1120
@@ -359,6 +359,13 @@ class UnitError(LimitError):  # in .named, .units
 
 class VectorError(_ValueError):  # in .nvectorBase, .vector3d, .vector3dBase
     '''L{Vector3d}, C{Cartesian*} or C{*Nvector} issues.
+    '''
+    pass  # PYLINT W0107
+
+
+class VincentyError(_ValueError):
+    '''Error raised by I{Vincenty}'s C{Direct} and C{Inverse} methods
+       for coincident points or lack of convergence.
     '''
     pass  # PYLINT W0107
 

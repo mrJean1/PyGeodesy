@@ -98,7 +98,7 @@ class GeodesicSolve(_GeodesicSolveBase):
        @note: Use property C{GeodSolve} or env variable C{PYGEODESY_GEODSOLVE} to specify the (fully
               qualified) path to the C{GeodSolve} executable.
 
-       @note: This C{geodesic} is intended I{for testing purposes only}, it invokes the C{GeodSolve}
+       @note: This C{geodesic} is intended I{mainly for testing purposes}, it invokes the C{GeodSolve}
               executable for I{every} method call.
     '''
 
@@ -226,7 +226,7 @@ class GeodesicLineSolve(_GeodesicSolveBase, _SolveGDictLineBase):
        @note: Use property C{GeodSolve} or env variable C{PYGEODESY_GEODSOLVE} to specify the (fully
               qualified) path to the C{GeodSolve} executable.
 
-       @note: This C{geodesic} is intended I{for testing purposes only}, it invokes the C{GeodSolve}
+       @note: This C{geodesic} is intended I{mainly for testing purposes}, it invokes the C{GeodSolve}
               executable for I{every} method call.
     '''
     _a13 = \

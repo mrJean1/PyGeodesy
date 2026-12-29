@@ -24,12 +24,11 @@ from pygeodesy.auxilats.auxDLat import AuxDLat  # PYCHOK exported
 from pygeodesy.auxilats.auxDST import AuxDST  # PYCHOK exported
 from pygeodesy.auxilats.auxily import Aux  # PYCHOK exported
 from pygeodesy.auxilats.auxLat import AuxLat  # PYCHOK exported
-from pygeodesy.lazily import _ALL_OTHER
+from pygeodesy.lazily import _ALL_LAZY
 
 # no modules: auxAngle, auxDLat, auxDST, auxily, auxLat
-__all__ = _ALL_OTHER(Aux, AuxAngle, AuxDLat, AuxDST, AuxLat,
-                     AuxBeta, AuxChi, AuxMu, AuxPhi, AuxTheta, AuxXi)
-__version__ = '26.11.08'
+__all__ = _ALL_LAZY.auxilats
+__version__ = '26.12.22'
 
 # **) MIT License
 #

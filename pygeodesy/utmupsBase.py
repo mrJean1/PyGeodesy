@@ -32,7 +32,7 @@ from pygeodesy.utily import atan1, _Wrap, wrap360
 from math import cos, degrees, fabs, sin, tan  # copysign as _copysign
 
 __all__ = _ALL_LAZY.utmupsBase
-__version__ = '25.05.12'
+__version__ = '26.12.10'
 
 _UPS_BANDS = _A_, _B_, _Y_, _Z_  # UPS polar bands SE, SW, NE, NW
 # _UTM_BANDS = _MODS.utm._Bands
@@ -94,7 +94,7 @@ class UtmUpsBase(_NamedBase):
         self._northing = Northing(northing, Error=E)
 
         if band:
-            self._band1(band)
+            self._band_setter(band)
 
         if not _isin(datum, None, self._datum):
             self._datum = _ellipsoidal_datum(datum)  # raiser=_datum_, name=band
@@ -113,7 +113,7 @@ class UtmUpsBase(_NamedBase):
     def __str__(self):  # PYLINT E0307
         return self.toStr()
 
-    def _band1(self, band):
+    def _band_setter(self, band):
         '''(INTERNAL) Re/set the latitudinal or polar band.
         '''
         if band:

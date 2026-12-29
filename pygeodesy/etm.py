@@ -93,7 +93,7 @@ from pygeodesy.utm import _cmlon, _LLEB, _parseUTM5, _toBand, _toXtm8, \
 from math import asinh, degrees, radians, sinh, sqrt
 
 __all__ = _ALL_LAZY.etm
-__version__ = '26.11.12'
+__version__ = '26.12.26'
 
 _OVERFLOW = _1_EPS**2  # ~2e+31
 _TAYTOL   =  pow(EPS,  0.6)
@@ -1093,9 +1093,8 @@ def toEtm8(latlon, lon=None, datum=None, Etm=Etm, falsed=True,
     z, B, lat, lon, d, f, n = _to7zBlldfn(latlon, lon, datum,
                                           falsed, zone, strict,
                                           ETMError, **name_cmoff)
-    # if f, lon is already offset from the zone's central meridian
-    lon0 = _0_0 if f else None
-    x, y, g, k = d.exactTM.forward(lat, lon, lon0=lon0)
+    # courtesy juno-kyojin <https://GitHub.com/mrJean1/PyGeodesy/pull/91>
+    x, y, g, k = d.exactTM.forward(lat, lon)  # lon0=None, dflt
 
     return _toXtm8(Etm, z, lat, x, y, B, d, g, k, f,
                         n, latlon, d.exactTM, Error=ETMError)

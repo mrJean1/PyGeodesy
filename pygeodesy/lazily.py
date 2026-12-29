@@ -34,10 +34,10 @@ from pygeodesy.internals import _caller3, _envPYGEODESY, _headof, printf, _Prope
                                 _tailof, typename, _versions  # _getenv, _PYGEODESY_ENV, \
 #                               _MODS_Base, _MODS.sys_version_info2
 from pygeodesy.interns import _attribute_, _by_, _COLONSPACE_, _COMMASPACE_, _DALL_, \
-                              _DMAIN_, _doesn_t_exist_, _DOT_, _EQUALSPACED_, _from_, \
-                              _HASH_, _line_, _module_, NN, _no_, _not_, _pygeodesy_, \
-                              _pygeodesy_abspath_, _SPACE_, _SUB_PACKAGES, _or_, \
-                              _UNDER_, _version_,  _sys, _intern  # function, _1_
+                              _DMAIN_, _doesn_t_exist_, _DOT_, _from_, _HASH_, _line_, \
+                              _module_, NN, _no_, _not_, _pygeodesy_, _pygeodesy_abspath_, \
+                              _SPACE_, _SUB_PACKAGES, _or_, _UNDER_, _version_, \
+                              _sys, _intern  # function, _1_
 try:
     from importlib import import_module  # in .rdnap._v_grid
 except ImportError as x:  # Python 2.6-
@@ -56,6 +56,16 @@ _WARNINGS_X_DEV    = _envPYGEODESY('WARNINGS') and (_PYTHON_X_DEV or bool(_sys.w
 
 # @module_property[_RO?] <https://GitHub.com/jtushman/proxy_tools/> <https://discuss.Python.org/t/47379>
 isLazy = None  # see @var isLazy in .__init__
+
+
+class _LazyAssertionError(AssertionError):
+    '''(INTERNAL) Raised for an invalid module.
+    '''
+    def __init__(self, mod, i, m):
+        t = _SPACE_(mod, 'is', _COLONSPACE_(i, _not_(m)))
+        AssertionError.__init__(self, t)
+#       i = _EQUALSPACED_(mod, i)  # throwd RecursionError
+#       _ALL_MODS.errors._error_init(AssertionError, self, i, txt_not_=str(m))
 
 
 class LazyAttributeError(AttributeError):
@@ -160,7 +170,10 @@ class _NamedEnum_RO(dict):
 def _a(*names):
     '''(INTERNAL) Intern all C{names}.
     '''
-    return tuple(map(_intern, names)) if names else _a0
+    def _internot(name):
+        return name if _asSPACED_ in name else _intern(name)
+
+    return tuple(map(_internot, names)) if names else _a0
 
 
 def _ALL_ATTRS(*attrs):
@@ -180,7 +193,8 @@ _ALL_LAZY = _NamedEnum_RO(_name='_ALL_LAZY',
                                    'AlbersEqualAreaCylindrical', 'AlbersEqualAreaNorth', 'AlbersEqualAreaSouth',
                                    'AlbersError', 'Albers7Tuple'),
                          angles=_a('Ang', 'Deg', 'Lambertian', 'Rad', 'isAng'),
-                       auxilats=_a(),  # package only
+                       auxilats=_a('Aux', 'AuxAngle', 'AuxDLat', 'AuxDST', 'AuxLat',
+                                   'AuxBeta', 'AuxChi', 'AuxMu', 'AuxPhi', 'AuxTheta', 'AuxXi'),
                       azimuthal=_a('AzimuthalError', 'Azimuthal7Tuple',
                                    'Equidistant', 'EquidistantExact', 'EquidistantGeodSolve', 'EquidistantKarney',
                                    'Gnomonic', 'GnomonicExact', 'GnomonicGeodSolve', 'GnomonicKarney',
@@ -228,7 +242,7 @@ _ALL_LAZY = _NamedEnum_RO(_name='_ALL_LAZY',
            ellipsoidalGeodSolve=_a(),  # module only
               ellipsoidalKarney=_a(),  # module only
              ellipsoidalNvector=_a(),  # module only
-            ellipsoidalVincenty=_a('VincentyError',),  # nothing else
+            ellipsoidalVincenty=_a(),  # module only
                      ellipsoids=_a('a_f2Tuple', 'Curvature2Tuple',
                                    'Ellipsoid', 'Ellipsoid2', 'Ellipsoids',
                                    'a_b2e', 'a_b2e2', 'a_b2e22', 'a_b2e32', 'a_b2f', 'a_b2f_', 'a_b2f2', 'a_b2n',
@@ -240,7 +254,8 @@ _ALL_LAZY = _NamedEnum_RO(_name='_ALL_LAZY',
                          errors=_a('AuxError', 'ClipError', 'CrossError', 'GeodesicError', 'IntersectionError',
                                    'NumPyError', 'LenError', 'LimitError', 'MGRSError',
                                    'ParseError', 'PointsError', 'RangeError', 'RhumbError',
-                                   'SciPyError', 'SciPyWarning', 'TRFError', 'TriangleError', 'UnitError', 'VectorError',
+                                   'SciPyError', 'SciPyWarning', 'TRFError', 'TriangleError',
+                                   'UnitError', 'VectorError', 'VincentyError',
                                    'crosserrors', 'exception_chaining', 'isError', 'limiterrors', 'rangerrors'),
                             etm=_a('Etm', 'ETMError', 'ExactTransverseMercator',
                                    'parseETM5', 'toEtm8'),
@@ -497,19 +512,38 @@ class _ALL_MODS(_internals._MODS_Base):
         '''
         return _sys.modules.get(name, None)
 
-    def into(self, **mod_DNAME):
-        '''Deferred import of module C{mod} into module C{_DNAME_}
-           and overwrite C{_DNAME_._mod} to module C{mod}, I{once}
-           at the first access of an attribute of module C{mod}.
+    def into(self, **mod_Dname):
+        '''Deferred import of module C{mod} into module C{_Dname}
+           and overwrite C{_Dname_._mod} with module C{mod}, I{once}
+           at the first access of any attribute of module C{mod}.
         '''
-    #   assert len(mod_DNAME) == 1
-    #   mod, dun = mod_DNAME.popitem()
+        # mod, _Dname = self.errors._xkwds_item2(mod_Dname)  # internals
+        assert (len(mod_Dname) == 1), len(mod_Dname)
+        for mod, _Dname in mod_Dname.items():  # .popitem()
+            break
+        mod  = _DOT_(*mod.split(_UNDER_))  # PYLINT W0631  NO pyg_mod!
+        _mod = _UNDER_(NN, _tailof(mod))
+        D    = _sys.modules[_Dname]  # PYLINT W0631  '__main__' OK
 
-        class _Into(object):
+        class _Into(object):  # NO self.attributes!
+            '''(INTERNAL) Usage C{_mod = _MODS.into([pack_]mod=__name__)}.
+            '''
+            def __getattr__(self, name):  # PYLINT E0213
+                _Into.assert_D_mod_is(self)
+                m = _ALL_MODS.getmodule(mod)  # NOT self, NOT _getmodule !
+                setattr(D, _mod, m)  # overwrite C{D._mod}
+                if isLazy and isLazy > 1:
+                    t = _SPACE_(_HASH_, _imported_, typename(m))
+                    _hash_imported(t, typename(_ALL_MODS.into))
+                _Into.assert_D_mod_is(m)
 
-            def __getattr__(unused, name):  # PYLINT E0213
-                m = _getmodinto(mod_DNAME, _Into)
                 return getattr(m, name)
+
+            @staticmethod
+            def assert_D_mod_is(m):
+                i = getattr(D, _mod, None)
+                if i is not m:
+                    raise _LazyAssertionError(_DOT_(_Dname, _mod), i, m)
 
         return _Into()
 
@@ -546,26 +580,26 @@ def _ALL_OTHER(*objs):
     return tuple(map(_interned, objs))  # map2
 
 
-def _ALL_STAR(pack, *mods, **abspath):  # PYCHOK no cover
-    '''(INTERNAL) Mimick "for m in mods: from m import *" inside pack.__init__
-       returning a tuple of __all__ names collected, sorted and extended with
-       "pack_abspath" for use in packs pyaxqg, pybelbg, pychlv and pyrdnap.
-    '''
-    p = import_module(pack)  # sys.modules[pack]
-    d = p.__dict__
-    t = []
-    for m in mods:
-        for n in m.__all__:
-            x = getattr(m, n)
-            if d.get(n, x) is x:
-                d[n] = x
-                t.append(n)
-            else:
-                t = '%r vs %r' % (d[n], x)
-                raise LazyAttributeError(duplicate=n, txt=t)
-    if abspath.get('abspath', True):
-        t.append(_UNDER_(pack, 'abspath'))
-    return tuple(sorted(t))
+# def _ALL_STAR(package, *mods, **abspath):  # PYCHOK no cover
+#     '''(INTERNAL) Mimick "for m in mods: from m import *" inside package.__init__
+#        returning a tuple of __all__ names collected, sorted and extended with
+#        "package_abspath" for use in C{pyaxqg, pybelbg, pychlv, pyrdnap}.
+#     '''
+#     p = import_module(package)  # sys.modules[package]
+#     d = p.__dict__
+#     t = []
+#     for m in mods:
+#         for n in m.__all__:
+#             x = getattr(m, n)
+#             if d.get(n, x) is x:
+#                 d[n] = x
+#                 t.append(n)
+#             else:
+#                 t = '%r vs %r' % (d[n], x)
+#                 raise LazyAttributeError(duplicate=n, txt=t)
+#     if abspath.get('abspath', True):
+#         t.append(_UNDER_(package, 'abspath'))
+#     return tuple(sorted(t))
 
 
 if _FOR_DOCS:  # PYCHOK no cover
@@ -648,11 +682,11 @@ def _getmodattr(m, name, mod=_pygeodesy_):
         raise LazyAttributeError(_no_(_attribute_), txt=name)
 
 
-def _getmodinto(mod_DNAME, *Intos):
+def _getmodinto(mod_Dname, *Intos):
     '''(INTERNAL) Core of C{_ALL_MODS.into}.
     '''
     _MODS = _ALL_MODS
-    mod, dun = _MODS.errors._xkwds_item2(mod_DNAME)
+    mod, dun = _MODS.errors._xkwds_item2(mod_Dname)
     _mod = _UNDER_(NN, mod)
     d = _MODS.getmodule(dun)  # '__main__' OK
     i = _getmodattr(d, _mod, dun)
@@ -688,18 +722,18 @@ def _hash_imported(t, by_into, up=3):
     printf(t)  # XXX print
 
 
-# def _lazy_attributes(DUNDER_name):
+# def _lazy_attributes(_Dname):
 #     '''(INTERNAL) Return a function to C{B{__name__}.__getattr__(attr)}
 #        on lazily imported modules and sub-modules.
 #     '''
 #     if _unlazy:
-#         raise AssertionError(_COMMASPACE_(DUNDER_name, _not_(_DEPRECATED_)))
+#         raise AssertionError(_COMMASPACE_(_Dname, _not_(_DEPRECATED_)))
 #
 #     def _getattr(attr, *dflt):
 #         try:  # a module name
 #             return _ALL_MODS.getmodule(attr)
 #         except (AttributeError, ImportError):
-#             return _ALL_MODS.getattr(DUNDER_name, attr, *dflt)
+#             return _ALL_MODS.getattr(_Dname, attr, *dflt)
 #
 #     return _getattr
 
@@ -805,7 +839,7 @@ def _lazy_import2(pack):  # MCCABE 14
 #     return _import_all
 
 
-def _lazy_import_as(DUNDER_name):
+def _lazy_import_as(_Dname):
     '''(INTERNAL) Return a function to C{import B{__name__}.mod as mod}
        I{of modules only}, see .deprecated, .rhumb or get an attribute
        lazily exported by C{__name__}.
@@ -815,25 +849,25 @@ def _lazy_import_as(DUNDER_name):
 
     def _import_as(mod):
         try:
-            return _ALL_MODS.getmodule(_DOT_(DUNDER_name, mod))
+            return _ALL_MODS.getmodule(_DOT_(_Dname, mod))
         except ImportError:
             return _lazy_module(mod)
 
     return _import_as
 
 
-# def _lazy_import_star(DUNDER_name, ALL_=_ALL_DEPRECATES):
+# def _lazy_import_star(_Dname, ALL_=_ALL_DEPRECATES):
 #     '''(INTERNAL) Return a function to mimick C{from B{__name__} import *},
 #        of all DEPRECATED items, see .deprecated, .testDeprecated
 #     '''
 #     if _unlazy:
-#         raise AssertionError(_COMMASPACE_(DUNDER_name, _not_(_DEPRECATED_)))
+#         raise AssertionError(_COMMASPACE_(_Dname, _not_(_DEPRECATED_)))
 #
 #     def _import_star(_into_):
 #         '''Do C{from B{__name__} import *} inside module C{B{__into__}}.
 #         '''
 #         d  =  dict()
-#         nm = _tailof(DUNDER_name)
+#         nm = _tailof(_Dname)
 #         _g = _ALL_MODS.getattr  # pygeodesy.__getattr__
 #         for a, m in ALL_.items():
 #             if _headof(m) == nm:
@@ -879,10 +913,9 @@ def _lazy_init2(pack):
 
     try:  # to initialize in Python 3+
         package = import_module(pack)
-        parent = package.__spec__.parent  # __spec__ only in Python 3.7+
-        if parent != pack:  # assert
-            t = _COMMASPACE_(parent, _not_(pack))  # PYCHOK no cover
-            raise AttributeError(_EQUALSPACED_('parent', t))
+        parent  = package.__spec__.parent  # __spec__ only in Python 3.7+
+        if parent != pack:  # PYCHOK no cover
+            raise LazyAttributeError(parent=parent, txt_not_=pack)
 
     except (AttributeError, ImportError) as x:
         isLazy = False  # failed
@@ -928,7 +961,7 @@ def _lazy_module(name):  # overwritten by _lazy_import2
 
 
 __all__ = _ALL_LAZY.lazily
-__version__ = '26.11.06'
+__version__ = '26.12.20'
 
 if __name__ == _DMAIN_:
 

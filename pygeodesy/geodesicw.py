@@ -5,8 +5,9 @@ u'''Wrapper around Python classes C{geodesic.Geodesic} and C{geodesicline.Geodes
 I{Karney}'s Python package U{geographiclib<https://PyPI.org/project/geographiclib>}, provided
 that package is installed.
 
-The I{wrapped} class methods return a L{GDict} instance offering access to the C{dict} items
-either by C{key} or by C{attribute} name.
+The C{wrapper} methods of classes L{Geodesic<geodesics.wrapped.Geodesic>} and L{GeodesicLine
+<geodesics.wrapped.GeodesicLine>} return a L{GDict} instance offering access to the C{dict}
+items either by C{key} or by C{attribute} name.
 
 With env variable C{PYGEODESY_GEOGRAPHICLIB} left undefined or set to C{"2"}, this module and modules
 L{pygeodesy.geodesici}, L{pygeodesy.geodesicx} and L{pygeodesy.karney} will use U{GeographicLib 2.0
@@ -39,7 +40,7 @@ from contextlib import contextmanager
 # from math import fabs  # from .utily
 
 __all__ = _ALL_LAZY.geodesicw
-__version__ = '25.05.28'
+__version__ = '26.12.23'
 
 _plumb_ = 'plumb'
 _TRIPS  =  65

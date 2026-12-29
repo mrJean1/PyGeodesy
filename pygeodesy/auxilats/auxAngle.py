@@ -21,8 +21,8 @@ from pygeodesy.constants import EPS, MAX, NAN, _0_0, _0_5, _1_0, _copysign_1_0, 
 # from pygeodesy.errors import AuxError  # from .auxilats.auxily
 from pygeodesy.fmath import hypot,  unstr
 from pygeodesy.fsums import _add_op_, _iadd_op_, _isub_op_, _sub_op_
-from pygeodesy.named import _Named,  _ALL_DOCS, _MODS
-# from pygeodesy.lazily import _ALL_DOCS, _ALL_MODS as _MODS  # from .named
+from pygeodesy.named import _Named
+from pygeodesy.lazily import _ALL_MODS as _MODS, _ALL_OTHER
 from pygeodesy.props import Property, Property_RO, property_RO, property_ROver, \
                            _update_all
 # from pygeodesy.streprs import unstr  # from .fmath
@@ -32,7 +32,7 @@ from pygeodesy.utily import atan2, atan2d, sincos2, sincos2d
 from math import asinh, copysign, degrees, fabs, radians, sinh
 
 __all__ = ()
-__version__ = '25.12.02'
+__version__ = '26.12.22'
 
 _MAX_2 = MAX * _0_5  # PYCHOK used!
 # del MAX
@@ -525,7 +525,7 @@ def _yx2(yx):
     return y, x
 
 
-__all__ += _ALL_DOCS(AuxAngle, *_AUXClass.values())
+__all__ += _ALL_OTHER(AuxAngle, *_AUXClass.values())
 
 # **) MIT License
 #

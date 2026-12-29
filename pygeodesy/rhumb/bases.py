@@ -52,7 +52,7 @@ from pygeodesy.vector3d import _intersect3d3, Vector3d  # in .Intersection below
 from math import cos, fabs
 
 __all__ = ()
-__version__ = '25.05.12'
+__version__ = '26.12.13'
 
 _anti_ = _Dash('anti')
 _rls   = []  # instances of C{RbumbLine...} to be updated
@@ -415,7 +415,7 @@ class RhumbBase(_CapsBase):
     @Property_RO
     def _mpd(self):  # PYCHOK no cover
         '''(INTERNAL) I{Must be overloaded}.'''
-        _MODS.named.notOverloaded(self)
+        self._notOverloaded(underOK=True)
 
     @property_RO
     def RAorder(self):

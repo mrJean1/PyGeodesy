@@ -76,7 +76,7 @@ class RhumbSolve(_RhumbSolveBase):
        @note: Use property C{RhumbSolve} or env variable C{PYGEODESY_RHUMBSOLVE} to specify the (fully
               qualified) path to the C{RhumbSolve} executable.
 
-       @note: This C{rhumb} is intended I{for testing purposes only}, it invokes the C{RhumbSolve}
+       @note: This C{rhumb} is intended I{mainly for testing purposes}, it invokes the C{RhumbSolve}
               executable for I{every} method call.
     '''
 #   def Area(self, polyline=False, **name):
@@ -235,7 +235,7 @@ class RhumbLineSolve(_RhumbSolveBase, _SolveGDictLineBase):
        @note: Use property C{RhumbSolve} or env variable C{PYGEODESY_RHUMBSOLVE} to specify the (fully
               qualified) path to the C{RhumbSolve} executable.
 
-       @note: This C{rhumb line} is intended I{for testing purposes only}, it invokes the C{RhumbSolve}
+       @note: This C{rhumb line} is intended I{mainly for testing purposes}, it invokes the C{RhumbSolve}
               executable for I{every} method call.
     '''
     def __init__(self, rhumb, lat1, lon1, azi12, caps=Caps.STANDARD, **name):  # PYLINT W0231

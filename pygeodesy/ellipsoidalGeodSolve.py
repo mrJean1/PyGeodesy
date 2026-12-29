@@ -1,7 +1,7 @@
 
 # -*- coding: utf-8 -*-
 
-u'''Exact ellipsoidal geodesy, intended I{for testing purposes only}.
+u'''Exact ellipsoidal geodesy, intended I{mainly for testing purposes}.
 
 Ellipsoidal geodetic (lat-/longitude) L{LatLon} and geocentric
 (ECEF) L{Cartesian} classes and functions L{areaOf}, L{intersections2},
@@ -16,15 +16,15 @@ from pygeodesy.ellipsoidalBase import CartesianEllipsoidalBase, \
 from pygeodesy.ellipsoidalBaseDI import LatLonEllipsoidalBaseDI, _TOL_M, \
                                        _intersection3, _intersections2
 # from pygeodesy.errors import _xkwds  # from .karney
-from pygeodesy.karney import fabs, _polygon,  _xkwds
+from pygeodesy.karney import _polygon,  fabs, _xkwds
 from pygeodesy.lazily import _ALL_LAZY, _ALL_MODS as _MODS, _ALL_OTHER
 from pygeodesy.points import _areaError, ispolar  # PYCHOK exported
-# from pygeodesy.props import Property_RO  # from .karney
+# from pygeodesy.props import Property_RO  # from .ellipsoidalBase
 
 # from math import fabs  # from .karney
 
 __all__ = _ALL_LAZY.ellipsoidalGeodSolve
-__version__ = '25.08.28'
+__version__ = '26.12.07'
 
 
 class Cartesian(CartesianEllipsoidalBase):

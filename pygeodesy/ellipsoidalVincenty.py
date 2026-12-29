@@ -58,7 +58,7 @@ from pygeodesy.ellipsoidalBaseDI import LatLonEllipsoidalBaseDI, \
                                        _TOL_M, intersecant2
 # from pygeodesy.ellipsoidalExact import areaOf, perimeterOf  # _MODS
 # from pygeodesy.ellipsoidalKarney import areaOf, perimeterOf  # _MODS
-from pygeodesy.errors import _and, _ValueError, _xkwds
+from pygeodesy.errors import _and, VincentyError, _xkwds
 from pygeodesy.fmath import fdot_, Fpolynomial, hypot, hypot1
 from pygeodesy.interns import _ambiguous_, _antipodal_, _COLONSPACE_, \
                               _to_, _SPACE_,  _limit_  # PYCHOK used!
@@ -76,16 +76,9 @@ from pygeodesy.utily import atan2, atan2b, atan2d, sincos2, sincos2d, \
 from math import cos, degrees, fabs, radians, tan as _tan
 
 __all__ = _ALL_LAZY.ellipsoidalVincenty
-__version__ = '26.11.12'
+__version__ = '26.12.10'
 
 _antipodal_to_ = _SPACE_(_antipodal_, _to_)
-
-
-class VincentyError(_ValueError):
-    '''Error raised by I{Vincenty}'s C{Direct} and C{Inverse} methods
-       for coincident points or lack of convergence.
-    '''
-    pass  # PYLINT W0107
 
 
 class Cartesian(CartesianEllipsoidalBase):

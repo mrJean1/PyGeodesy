@@ -45,9 +45,8 @@ from pygeodesy.interns import NN, _colinear_, _COMMASPACE_, _composite_, \
                              _near_, _no_, _NS_, _point_, _SPACE_, _UNDER_, \
                              _valid_  # _lat_, _lon_
 from pygeodesy.iters import LatLon2PsxyIter, PointsIter, points2
-from pygeodesy.latlonBase import LatLonBase, _latlonheight3, \
-                                _ALL_DOCS, _ALL_LAZY, _MODS
-# from pygeodesy.lazily import _ALL_DOCS, _ALL_LAZY, _ALL_MODS as _MODS
+from pygeodesy.latlonBase import LatLonBase, _latlonheight3
+from pygeodesy.lazily import _ALL_DOCS, _ALL_LAZY, _ALL_MODS as _MODS
 from pygeodesy.named import classname, _NamedTuple, nameof, \
                             notImplemented, notOverloaded
 from pygeodesy.namedTuples import Bounds2Tuple, Bounds4Tuple, LatLon2Tuple, \
@@ -62,7 +61,7 @@ from pygeodesy.utily import atan2b, degrees90, degrees180, degrees2m, \
 from math import cos, fabs, fmod as _fmod, radians, sin
 
 __all__ = _ALL_LAZY.points
-__version__ = '26.10.05'
+__version__ = '26.12.07'
 
 _ilat_  = 'ilat'
 _ilon_  = 'ilon'

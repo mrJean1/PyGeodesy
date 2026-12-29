@@ -10,7 +10,7 @@ u'''Package of lazily imported C{rhumb} modules L{rhumb.aux_}, L{rhumb.ekx} and 
 from pygeodesy.lazily import _ALL_LAZY, _ALL_OTHER, _lazy_import_as, _unLazy0
 
 __all__ = _ALL_LAZY.rhumb
-__version__ = '26.12.02'
+__version__ = '26.12.16'
 
 if _unLazy0:  # or _isfrozen
     from pygeodesy.rhumb.aux_ import RhumbAux, RhumbLineAux
@@ -20,7 +20,9 @@ if _unLazy0:  # or _isfrozen
 
     __all__ += _ALL_OTHER(RhumbAux, RhumbLineAux, Rhumb, RhumbLine,
                           RhumbSolve, RhumbLineSolve, RhumbSolve7Tuple, Rhumb8Tuple)
-    assert _ALL_LAZY.rhumb_aux_ + _ALL_LAZY.rhumb_ekx + _ALL_LAZY.rhumb_solve == __all__
+    assert set(_ALL_LAZY.rhumb + _ALL_LAZY.rhumb_aux_
+                               + _ALL_LAZY.rhumb_ekx
+                               + _ALL_LAZY.rhumb_solve) == set(__all__)
 
 else:  # lazily import modules and exported attrs
     __getattr__ = _lazy_import_as(__name__)

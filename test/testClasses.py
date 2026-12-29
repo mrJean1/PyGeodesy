@@ -6,11 +6,11 @@
 # classes, like LatLon.
 
 __all__ = ('Tests',)
-__version__ = '24.07.29'
+__version__ = '26.12.28'  # 24.07.29
 
 from bases import GeodSolve, TestsBase, type2str
 
-from pygeodesy import itemsorted, Geodesic, GeodesicLine, \
+from pygeodesy import AuxDST, itemsorted, Geodesic, GeodesicLine, \
                       Geohashed, Property, Property_RO, \
                       property_RO, property_ROnce, property_ROver, \
                       SciPyWarning, Str_
@@ -18,7 +18,7 @@ from pygeodesy import itemsorted, Geodesic, GeodesicLine, \
 from inspect import isclass
 from os.path import basename
 
-_No_Copy_OK = set((Geodesic, GeodesicLine,  # fail in python2
+_No_Copy_OK = set((AuxDST, Geodesic, GeodesicLine,  # fail in python2
                    Geohashed, Property, Property_RO,
                    property_RO, property_ROnce, property_ROver,
                    SciPyWarning, Str_))

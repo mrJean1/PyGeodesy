@@ -77,7 +77,7 @@ All Python source code has been statically checked_ with Ruff_, PyLint_, PyFlake
 
 For a summary of all *Karney*-based functionality in ``pygeodesy``, see module karney_.
 
-*Last updated: Dec 06, 2026.*
+*Last updated: Dec 29, 2026.*
 
 License
 =======

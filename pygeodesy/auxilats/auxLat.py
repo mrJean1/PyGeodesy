@@ -48,7 +48,7 @@ except ImportError:  # Python 3.11-
         return pow(_2_0, x)
 
 __all__ = ()
-__version__ = '26.11.08'
+__version__ = '26.12.22'
 
 _TRIPS = 1024  # XXX 2 or 3?
 
@@ -376,7 +376,7 @@ class AuxLat(AuxAngle):
             d += self.convert(auxout, Z, exact).toDegrees
             return Degrees(d, name=Aux.Greek(auxout))  # PYLINT E1120
 
-        raise AuxError(auxout=auxout, Zeta_d=Zeta_d, exact=exact)
+        raise AuxError(auxout=auxout, exact=exact, Zeta_d=Z, Zeta_type=type(Z))
 
     @Property_RO
     def _CXcoeffs(self):  # in .auxilats.__main__, .testAuxilats

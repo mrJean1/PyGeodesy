@@ -4,7 +4,7 @@
 # Test L{azimuthal} projections and intersections2 functions.
 
 __all__ = ('Tests',)
-__version__ = '25.05.09'
+__version__ = '26.12.28'  # 25.05.09
 
 from bases import GeodSolve, geographiclib, TestsBase, RandomLatLon
 
@@ -166,7 +166,7 @@ if __name__ == '__main__':
                    '170617.186469, -293210.754313, 48.833333, 2.333333, 151.589952, 0.999529',
                    '170617.186469, -293210.754313, 48.833333, 2.333333, 151.589952, 0.999529')
 
-    t.testAzimuthal(GnomonicExact,
+    t.testAzimuthal(GnomonicExact,  # courtesy FilipNowakowicz <https://GitHub.com/mrJean1/PyGeodesy/pull/92>
                    '-37543.669883, 230103.21385, 50.9, 1.8, 350.325442, 0.999333',
                    '-37543.669883, 230103.21385, 50.9, 1.8, 350.325442, 0.999333',
                    '-38000.0, 230000.0, 50.899044, 1.793528, 350.205718, 0.999333',
@@ -185,7 +185,7 @@ if __name__ == '__main__':
                        '170617.186469, -293210.754313, 48.833333, 2.333333, 151.589952, 0.999529',
                        '170617.186469, -293210.754313, 48.833333, 2.333333, 151.589952, 0.999529')
 
-        t.testAzimuthal(GnomonicGeodSolve,
+        t.testAzimuthal(GnomonicGeodSolve,  # courtesy FilipNowakowicz <https://GitHub.com/mrJean1/PyGeodesy/pull/92>
                        '-37543.669883, 230103.21385, 50.9, 1.8, 350.325442, 0.999333',
                        '-37543.669883, 230103.21385, 50.9, 1.8, 350.325442, 0.999333',
                        '-38000.0, 230000.0, 50.899044, 1.793528, 350.205718, 0.999333',
@@ -204,7 +204,7 @@ if __name__ == '__main__':
                        '170617.186469, -293210.754313, 48.833333, 2.333333, 151.589952, 0.999529',
                        '170617.186469, -293210.754313, 48.833333, 2.333333, 151.589952, 0.999529')
 
-        t.testAzimuthal(GnomonicKarney,
+        t.testAzimuthal(GnomonicKarney,  # courtesy FilipNowakowicz <https://GitHub.com/mrJean1/PyGeodesy/pull/92>
                        '-37543.669883, 230103.21385, 50.9, 1.8, 350.325442, 0.999333',
                        '-37543.669883, 230103.21385, 50.9, 1.8, 350.325442, 0.999333',
                        '-38000.0, 230000.0, 50.899044, 1.793528, 350.205718, 0.999333',
@@ -228,6 +228,7 @@ if __name__ == '__main__':
     t.testSnyder(80, 80, As, (0.26358, 1.51792), (5.67128, 32.65961), (0.23828, 1.37219), (0.17101, 0.98481), (0.33201, 1.91196))  # XXX 1.96962?
     t.testSnyder(80, 10, As, (0.04281, 1.39829), (0.17633,  5.75877), (0.03941, 1.28702), (0.03015, 0.98481), (0.05150, 1.68198))
 
+    # courtesy FilipNowakowicz <https://GitHub.com/mrJean1/PyGeodesy/pull/92>
     # from Karney's utility: echo 45 20 | GeodesicProj -g 40 10 -p 5
     t.testSnyder(45, 20, (GnomonicExact(40, 10),), (794033.99284, 606135.24774))
 

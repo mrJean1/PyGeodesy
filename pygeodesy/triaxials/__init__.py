@@ -18,7 +18,7 @@ from pygeodesy.lazily import _ALL_LAZY, _ALL_OTHER, _lazy_import_as, _unLazy0
 # from pygeodesy.triaxials.bases import TriaxialError  # likewise
 
 __all__ = _ALL_LAZY.triaxials  # _triaxial5  # likewise
-__version__ = '26.10.28'
+__version__ = '26.12.16'
 
 if _unLazy0:  # or _isfrozen
     from pygeodesy.triaxials.bases import LLK, TriaxialError
@@ -39,10 +39,10 @@ if _unLazy0:  # or _isfrozen
                           BetaOmega2Tuple, BetaOmega3Tuple,
                           Conformal, Conformal3Sphere, Conformal2Tuple, Triaxial,
                           Triaxial_, Triaxials, hartzell4, height4)
-#   assert set(_ALL_LAZY.triaxials + _ALL_LAZY.triaxials_bases
-#                                  + _ALL_LAZY.triaxials_conformal3
-#                                  + _ALL_LAZY.triaxials_triaxial3
-#                                  + _ALL_LAZY.triaxials_triaxial5) == set(__all__)
+    assert set(_ALL_LAZY.triaxials + _ALL_LAZY.triaxials_bases
+                                   + _ALL_LAZY.triaxials_conformal3
+                                   + _ALL_LAZY.triaxials_triaxial3
+                                   + _ALL_LAZY.triaxials_triaxial5) == set(__all__)
 
 else:  # lazily import modules and exported attrs
     __getattr__ = _lazy_import_as(__name__)

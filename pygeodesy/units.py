@@ -29,7 +29,7 @@ from pygeodesy.unitsBase import Float, Int, _NamedUnit, Radius, Str,  Fmt, fstr
 from math import degrees, radians
 
 __all__ = _ALL_LAZY.units
-__version__ = '26.12.04'
+__version__ = '26.12.21'
 
 
 class Float_(Float):
@@ -891,14 +891,15 @@ def _std_repr(*Classes):
     '''(INTERNAL) Use standard C{repr} or named C{toRepr}.
     '''
     from pygeodesy.internals import _getenv
+    _std_repr_ = typename(_std_repr)
     for C in Classes:
-        if hasattr(C, typename(_std_repr)):  # noqa: F821 del
+        if hasattr(C, _std_repr_):  # noqa: F821 del
             env = 'PYGEODESY_%s_STD_REPR' % (typename(C).upper(),)
             if _getenv(env, _std_).lower() != _std_:
                 C._std_repr = False
 
 _std_repr(Azimuth, Bearing, Bool, Degrees, Epoch, Float, Int, Meter, Radians, Str)  # PYCHOK expected
-del _std_repr
+# del _std_repr
 
 __all__ += _ALL_DOCS(_NamedUnit)
 

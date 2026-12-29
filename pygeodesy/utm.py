@@ -63,7 +63,7 @@ from math import asinh, atanh, cos, cosh, degrees, fabs, radians, \
 # import operator as _operator  # from .fmath
 
 __all__ = _ALL_LAZY.utm
-__version__ = '26.10.30'
+__version__ = '26.12.10'
 
 _Bands = 'CDEFGHJKLMNPQRSTUVWXX'  # UTM latitude bands C..X (no
 # I|O) 8° each, covering 80°S to 84°N and X repeated for 80-84°N
@@ -239,7 +239,7 @@ class Utm(UtmUpsBase):
 
            @raise ValueError: Invalid B{C{band}}.
         '''
-        self._band1(band)
+        self._band_setter(band)
 
     @Property_RO
     def _etm(self):
@@ -603,8 +603,8 @@ def _toBand(lat, *unused, **strict_Error):  # see ups._toBand
         t = _SPACE_(_outside_, _UTM_, _range_, r)
         E = _xkwds_get(strict_Error, Error=RangeError)
         raise E(lat=degDMS(lat), txt=t)
-    else:
-        return NN  # None
+    # courtesy Frostbyrne <https://GitHub.com/mrJean1/PyGeodesy/issues/88>
+    return _hemi(lat)  # was: NN
 
 
 def _toXtm8(Xtm, z, lat, x, y, B, d, g, k, f,  # PYCHOK 13+ args

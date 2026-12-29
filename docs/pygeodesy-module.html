@@ -460,7 +460,7 @@
 
 <hr />
 <div class="fields">      <p><strong>Version:</strong>
-        26.12.06
+        26.12.29
       </p>
 </div><!-- ==================== SUBMODULES ==================== -->
 <a name="section-Submodules"></a>
@@ -640,8 +640,8 @@
     <li> <strong class="uidlink"><a href="pygeodesy.ellipsoidalBaseDI-module.html">pygeodesy.ellipsoidalBaseDI</a></strong>: <em class="summary">(INTERNAL) Private, ellipsoidal Direct/Inverse geodesy base class 
         <code>LatLonEllipsoidalBaseDI</code> and functions.</em>    </li>
     <li> <strong class="uidlink"><a href="pygeodesy.ellipsoidalExact-module.html">pygeodesy.ellipsoidalExact</a></strong>: <em class="summary">Exact ellipsoidal geodesy using <i>Karney</i>'s Exact Geodesic.</em>    </li>
-    <li> <strong class="uidlink"><a href="pygeodesy.ellipsoidalGeodSolve-module.html">pygeodesy.ellipsoidalGeodSolve</a></strong>: <em class="summary">Exact ellipsoidal geodesy, intended <i>for testing purposes 
-        only</i>.</em>    </li>
+    <li> <strong class="uidlink"><a href="pygeodesy.ellipsoidalGeodSolve-module.html">pygeodesy.ellipsoidalGeodSolve</a></strong>: <em class="summary">Exact ellipsoidal geodesy, intended <i>mainly for testing 
+        purposes</i>.</em>    </li>
     <li> <strong class="uidlink"><a href="pygeodesy.ellipsoidalKarney-module.html">pygeodesy.ellipsoidalKarney</a></strong>: <em class="summary">Ellipsoidal, <i>Karney</i>-based geodesy.</em>    </li>
     <li> <strong class="uidlink"><a href="pygeodesy.ellipsoidalNvector-module.html">pygeodesy.ellipsoidalNvector</a></strong>: <em class="summary">Ellipsoidal, <code>N-vector</code>-based geodesy.</em>    </li>
     <li> <strong class="uidlink"><a href="pygeodesy.ellipsoidalVincenty-module.html">pygeodesy.ellipsoidalVincenty</a></strong>: <em class="summary">Ellipsoidal, <i>Vincenty</i>-based geodesy.</em>    </li>
@@ -1185,11 +1185,100 @@
     <td width="15%" align="right" valign="top" class="summary">
       <span class="summary-type">&nbsp;</span>
     </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxAngle.AuxAngle-class.html" class="summary-name">AuxAngle</a><br />
+      <a 
+        href="https://GeographicLib.SourceForge.io/C++/doc/classGeographicLib_1_1AuxAngle.html"
+        target="_top">An accurate representation of angles</a>
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxAngle.AuxBeta-class.html" class="summary-name">AuxBeta</a><br />
+      A <i>Parametric, Auxiliary</i> latitude.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxAngle.AuxChi-class.html" class="summary-name">AuxChi</a><br />
+      A <i>Conformal, Auxiliary</i> latitude.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxDLat.AuxDLat-class.html" class="summary-name">AuxDLat</a><br />
+      Class to compute <code>Divided Differences</code> of 
+        <i>Auxiliary</i> latitudes and other <code>Divided 
+        Differences</code> needed for <a 
+        href="pygeodesy.rhumb.aux_.RhumbAux-class.html" 
+        class="link">RhumbAux</a> and <a 
+        href="pygeodesy.rhumb.aux_.RhumbLineAux-class.html" 
+        class="link">RhumbLineAux</a> calculations.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxDST.AuxDST-class.html" class="summary-name">AuxDST</a><br />
+      Discrete Sine Transforms (DST) for <i>Auxiliary</i> latitudes.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
         <a href="pygeodesy.errors.AuxError-class.html" class="summary-name">AuxError</a><br />
       Error raised for a <a href="pygeodesy.rhumb.aux_-module.html" 
         class="link" onclick="show_private();">rhumb.aux_</a>, 
         <code>Aux</code>, <code>AuxDLat</code> or <code>AuxLat</code> 
         issue.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxLat.AuxLat-class.html" class="summary-name">AuxLat</a><br />
+      Base class for accurate conversion between <i>Auxiliary</i> 
+        latitudes on an ellipsoid.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxAngle.AuxMu-class.html" class="summary-name">AuxMu</a><br />
+      A <i>Rectifying, Auxiliary</i> latitude.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxAngle.AuxPhi-class.html" class="summary-name">AuxPhi</a><br />
+      A <i>Geodetic or Geographic, Auxiliary</i> latitude.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxAngle.AuxTheta-class.html" class="summary-name">AuxTheta</a><br />
+      A <i>Geocentric, Auxiliary</i> latitude.
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a href="pygeodesy.auxilats.auxAngle.AuxXi-class.html" class="summary-name">AuxXi</a><br />
+      An <i>Authalic, Auxiliary</i> latitude.
     </td>
   </tr>
 <tr>
@@ -2281,8 +2370,8 @@
         href="pygeodesy.geodsolve.GeodesicSolve-class.html" 
         class="link">GeodesicSolve</a> and <a 
         href="pygeodesy.geodsolve.GeodesicLineSolve-class.html" 
-        class="link">GeodesicLineSolve</a> and intended <i>for testing 
-        purposes only</i>.
+        class="link">GeodesicLineSolve</a> and intended <i>mainly for 
+        testing purposes</i>.
     </td>
   </tr>
 <tr>
@@ -3089,8 +3178,8 @@
         href="pygeodesy.geodsolve.GeodesicSolve-class.html" 
         class="link">GeodesicSolve</a> and <a 
         href="pygeodesy.geodsolve.GeodesicLineSolve-class.html" 
-        class="link">GeodesicLineSolve</a> and intended <i>for testing 
-        purposes only</i>.
+        class="link">GeodesicLineSolve</a> and intended <i>mainly for 
+        testing purposes</i>.
     </td>
   </tr>
 <tr>
@@ -5523,7 +5612,7 @@
     <td width="15%" align="right" valign="top" class="summary">
       <span class="summary-type">&nbsp;</span>
     </td><td class="summary">
-        <a href="pygeodesy.ellipsoidalVincenty.VincentyError-class.html" class="summary-name">VincentyError</a><br />
+        <a href="pygeodesy.errors.VincentyError-class.html" class="summary-name">VincentyError</a><br />
       Error raised by <i>Vincenty</i>'s <code>Direct</code> and 
         <code>Inverse</code> methods for coincident points or lack of 
         convergence.
@@ -9986,7 +10075,7 @@
         <span class="summary-sig-arg">seed</span>=<span class="summary-sig-default">None</span>,
         <span class="summary-sig-arg">units</span>=<span class="summary-sig-default">''</span>,
         <span class="summary-sig-arg">distance</span>=<span class="summary-sig-default">None</span>,
-        <span class="summary-sig-arg">point</span>=<span class="summary-sig-default">&lt;function _point at 0x7fe52844c150&gt;</span>)</span><br />
+        <span class="summary-sig-arg">point</span>=<span class="summary-sig-default">&lt;function _point at 0x7f84a82d9850&gt;</span>)</span><br />
       Compute the <code>directed</code> or <code>symmetric</code> <a 
       href="https://WikiPedia.org/wiki/Hausdorff_distance" 
       target="_top">Hausdorff</a> distance between 2 sets of points with or
@@ -15302,8 +15391,15 @@
     <td width="15%" align="right" valign="top" class="summary">
       <span class="summary-type">&nbsp;</span>
     </td><td class="summary">
-        <a name="version"></a><span class="summary-name">version</span> = <code title="'26.12.6'">'26.12.6'</code><br />
+        <a name="version"></a><span class="summary-name">version</span> = <code title="'26.12.29'">'26.12.29'</code><br />
       Normalized <code>pygeodesy</code> version (<code>str</code>).
+    </td>
+  </tr>
+<tr>
+    <td width="15%" align="right" valign="top" class="summary">
+      <span class="summary-type">&nbsp;</span>
+    </td><td class="summary">
+        <a name="Aux"></a><span class="summary-name">Aux</span> = <code title="Aux()">Aux()</code>
     </td>
   </tr>
 <tr>
@@ -23845,7 +23941,7 @@ c=6356752, k2=0.996726547, kp2=0.003273453, volume=1083207266220584468\
         <span class="sig-arg">seed</span>=<span class="sig-default">None</span>,
         <span class="sig-arg">units</span>=<span class="sig-default">''</span>,
         <span class="sig-arg">distance</span>=<span class="sig-default">None</span>,
-        <span class="sig-arg">point</span>=<span class="sig-default">&lt;function _point at 0x7fe52844c150&gt;</span>)</span>
+        <span class="sig-arg">point</span>=<span class="sig-default">&lt;function _point at 0x7f84a82d9850&gt;</span>)</span>
   </h3>
   </td><td align="right" valign="top"
     >&nbsp;
@@ -34757,7 +34853,7 @@ c=6356752, k2=0.996726547, kp2=0.003273453, volume=1083207266220584468<span clas
 <table border="0" cellpadding="0" cellspacing="0" width="100%%">
   <tr>
     <td align="left" class="footer">
-    Generated by Epydoc 3.0.1 on Sun Dec  6 10:22:48 2026
+    Generated by Epydoc 3.0.1 on Mon Dec 28 16:09:44 2026
     </td>
     <td align="right" class="footer">
       <a target="mainFrame" href="http://epydoc.sourceforge.net"

@@ -34,7 +34,7 @@ from pygeodesy.interns import _1_, _2_, _coincident_, _composite_, _colinear_, \
                               _concentric_, _convex_, _end_, _infinite_, \
                               _invalid_, _line_, _near_, _null_, _parallel_, \
                               _point_, _SPACE_, _too_
-from pygeodesy.latlonBase import _trilaterate5
+# from pygeodesy.latlonBase import _trilaterate5  # _MODS
 from pygeodesy.lazily import _ALL_LAZY, _ALL_MODS as _MODS, _ALL_OTHER
 # from pygeodesy.nvectorBase import _N_Vector, NvectorBase,  sumOf  # _MODS
 from pygeodesy.namedTuples import LatLon2Tuple, LatLon3Tuple, NearestOn3Tuple, \
@@ -57,7 +57,7 @@ from pygeodesy.vector3d import sumOf, Vector3d
 from math import asin, cos, degrees, fabs, radians, sin
 
 __all__ = _ALL_LAZY.sphericalTrigonometry
-__version__ = '26.10.02'
+__version__ = '26.12.07'
 
 _PI_EPS4 = PI - EPS4
 if _PI_EPS4 >= PI:
@@ -749,10 +749,10 @@ class LatLon(LatLonSphericalBase):
                               B{C{distance1}}, B{C{distance2}}, B{C{distance3}}
                               or B{C{radius}}.
         '''
-        return _trilaterate5(self, distance1,
-                             self.others(point2=point2), distance2,
-                             self.others(point3=point3), distance3,
-                             area=area, radius=radius, eps=eps, wrap=wrap)
+        return _MODS.latlonBase._trilaterate5(self,                      distance1,
+                                             self.others(point2=point2), distance2,
+                                             self.others(point3=point3), distance3,
+                                             area=area, radius=radius, eps=eps, wrap=wrap)
 
 
 _T00 = LatLon(0, 0, name='T00')  # reference instance (L{LatLon})

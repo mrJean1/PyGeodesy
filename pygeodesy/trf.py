@@ -29,11 +29,6 @@ Note WGS84(G730/G873/G1150) are coincident with ITRF at 10-centimetre level, see
 to agree at the centimeter level"}, see also U{QPS/Qinsy<https://Confluence.QPS.NL/qinsy/
 en/how-to-deal-with-etrs89-datum-and-time-dependent-transformation-parameters-45353274.html>}.
 
-@var RefFrames.ETRF2000: RefFrame(name='ETRF2000', epoch=2005, datum=Datums.GRS80) .Xforms=(0, -14)
-@var RefFrames.ETRF2005: RefFrame(name='ETRF2005', epoch=2005, datum=Datums.GRS80) .Xforms=(0, -1)
-@var RefFrames.ETRF2008: RefFrame(name='ETRF2008', epoch=2008, datum=Datums.GRS80) .Xforms=(0, 0)
-@var RefFrames.ETRF2014: RefFrame(name='ETRF2014', epoch=2014, datum=Datums.GRS80) .Xforms=(0, -14)
-@var RefFrames.ETRF2020: RefFrame(name='ETRF2020', epoch=2020, datum=Datums.GRS80) .Xforms=(0, -14)
 @var RefFrames.ETRF88: RefFrame(name='ETRF88', epoch=1988, datum=Datums.GRS80) .Xforms=(0, 0)
 @var RefFrames.ETRF89: RefFrame(name='ETRF89', epoch=1989, datum=Datums.GRS80) .Xforms=(0, -1)
 @var RefFrames.ETRF90: RefFrame(name='ETRF90', epoch=1990, datum=Datums.GRS80) .Xforms=(0, -1)
@@ -43,13 +38,13 @@ en/how-to-deal-with-etrs89-datum-and-time-dependent-transformation-parameters-45
 @var RefFrames.ETRF94: RefFrame(name='ETRF94', epoch=1994, datum=Datums.GRS80) .Xforms=(0, -1)
 @var RefFrames.ETRF96: RefFrame(name='ETRF96', epoch=1996, datum=Datums.GRS80) .Xforms=(0, -1)
 @var RefFrames.ETRF97: RefFrame(name='ETRF97', epoch=1997, datum=Datums.GRS80) .Xforms=(0, -1)
-@var RefFrames.GDA2020: RefFrame(name='GDA2020', epoch=2020, datum=Datums.GRS80) .Xforms=(0, -4)
+@var RefFrames.ETRF2000: RefFrame(name='ETRF2000', epoch=2005, datum=Datums.GRS80) .Xforms=(0, -14)
+@var RefFrames.ETRF2005: RefFrame(name='ETRF2005', epoch=2005, datum=Datums.GRS80) .Xforms=(0, -1)
+@var RefFrames.ETRF2008: RefFrame(name='ETRF2008', epoch=2008, datum=Datums.GRS80) .Xforms=(0, 0)
+@var RefFrames.ETRF2014: RefFrame(name='ETRF2014', epoch=2014, datum=Datums.GRS80) .Xforms=(0, -14)
+@var RefFrames.ETRF2020: RefFrame(name='ETRF2020', epoch=2020, datum=Datums.GRS80) .Xforms=(0, -14)
 @var RefFrames.GDA94: RefFrame(name='GDA94', epoch=1994, datum=Datums.GRS80) .Xforms=(0, -3)
-@var RefFrames.ITRF2000: RefFrame(name='ITRF2000', epoch=1997, datum=Datums.GRS80) .Xforms=(15, -5)
-@var RefFrames.ITRF2005: RefFrame(name='ITRF2005', epoch=2000, datum=Datums.GRS80) .Xforms=(8, -3)
-@var RefFrames.ITRF2008: RefFrame(name='ITRF2008', epoch=2005, datum=Datums.GRS80) .Xforms=(17, -2)
-@var RefFrames.ITRF2014: RefFrame(name='ITRF2014', epoch=2010, datum=Datums.GRS80) .Xforms=(16, -1)
-@var RefFrames.ITRF2020: RefFrame(name='ITRF2020', epoch=2015, datum=Datums.GRS80) .Xforms=(16, 0)
+@var RefFrames.GDA2020: RefFrame(name='GDA2020', epoch=2020, datum=Datums.GRS80) .Xforms=(0, -4)
 @var RefFrames.ITRF88: RefFrame(name='ITRF88', epoch=1988, datum=Datums.GRS80) .Xforms=(3, -4)
 @var RefFrames.ITRF89: RefFrame(name='ITRF89', epoch=1989, datum=Datums.GRS80) .Xforms=(4, -4)
 @var RefFrames.ITRF90: RefFrame(name='ITRF90', epoch=1988, datum=Datums.GRS80) .Xforms=(6, -4)
@@ -59,12 +54,17 @@ en/how-to-deal-with-etrs89-datum-and-time-dependent-transformation-parameters-45
 @var RefFrames.ITRF94: RefFrame(name='ITRF94', epoch=1993, datum=Datums.GRS80) .Xforms=(4, -4)
 @var RefFrames.ITRF96: RefFrame(name='ITRF96', epoch=1997, datum=Datums.GRS80) .Xforms=(5, -5)
 @var RefFrames.ITRF97: RefFrame(name='ITRF97', epoch=1997, datum=Datums.GRS80) .Xforms=(5, -4)
+@var RefFrames.ITRF2000: RefFrame(name='ITRF2000', epoch=1997, datum=Datums.GRS80) .Xforms=(15, -5)
+@var RefFrames.ITRF2005: RefFrame(name='ITRF2005', epoch=2000, datum=Datums.GRS80) .Xforms=(8, -3)
+@var RefFrames.ITRF2008: RefFrame(name='ITRF2008', epoch=2005, datum=Datums.GRS80) .Xforms=(17, -2)
+@var RefFrames.ITRF2014: RefFrame(name='ITRF2014', epoch=2010, datum=Datums.GRS80) .Xforms=(16, -1)
+@var RefFrames.ITRF2020: RefFrame(name='ITRF2020', epoch=2015, datum=Datums.GRS80) .Xforms=(16, 0)
 @var RefFrames.NAD83: RefFrame(name='NAD83', epoch=1997, datum=Datums.GRS80) .Xforms=(0, -6)
 @var RefFrames.NAD83cors96: RefFrame(name='NAD83cors96', epoch=1997, datum=Datums.GRS80) .Xforms=(1, 0)
-@var RefFrames.WGS84: RefFrame(name='WGS84', epoch=1984, datum=Datums.GRS80) .Xforms=(0, -1)
-@var RefFrames.WGS84g1150: RefFrame(name='WGS84g1150', epoch=2001, datum=Datums.GRS80) .Xforms=(1, 0)
-@var RefFrames.WGS84g1674: RefFrame(name='WGS84g1674', epoch=2005, datum=Datums.GRS80) .Xforms=(0, 0)
-@var RefFrames.WGS84g1762: RefFrame(name='WGS84g1762', epoch=2005, datum=Datums.GRS80) .Xforms=(0, 0)
+@var RefFrames.WGS84: RefFrame(name='WGS84', epoch=1984, datum=Datums.WGS84) .Xforms=(0, -1)
+@var RefFrames.WGS84g1150: RefFrame(name='WGS84g1150', epoch=2001, datum=Datums.WGS84) .Xforms=(1, 0)
+@var RefFrames.WGS84g1674: RefFrame(name='WGS84g1674', epoch=2005, datum=Datums.WGS84) .Xforms=(0, 0)
+@var RefFrames.WGS84g1762: RefFrame(name='WGS84g1762', epoch=2005, datum=Datums.WGS84) .Xforms=(0, 0)
 '''
 
 from pygeodesy.basics import _isin, map1, neg, isidentifier, isstr, _xinstanceof, \
@@ -91,7 +91,7 @@ from math import ceil as _ceil, fabs
 # import operator as _operator  # from .datums
 
 __all__ = _ALL_LAZY.trf
-__version__ = '26.10.02'
+__version__ = '26.12.26'
 
 _EP0CH    =  Epoch(0, low=0)
 _Es       = {_EP0CH: _EP0CH}  # L{Epoch}s, deleted below
@@ -1444,6 +1444,7 @@ _trfX(_ITRF2005_, _ITRF2000_, epoch=_E(2000),  # <http://ITRF.ENSG.IGN.Fr/ITRF_s
                               xform=_X(   0.1,     -0.8,    -5.8,    0.4,      _0_0,     _0_0,      _0_0),
                               rates=_R(  -0.2,      0.1,    -1.8,    0.08,     _0_0,     _0_0,      _0_0))
 
+# courtesy Nezhinsky <https://GitHub.com/mrJean1/PyGeodesy/pull/89>
 _trfX(_ITRF2000_, _ITRF97_,   epoch=_E(1997),
                               xform=_X(   6.7,      6.1,   -18.5,    1.55,     _0_0,     _0_0,      _0_0),
                               rates=_R(  _0_0,     -0.6,    -1.4,    0.01,     _0_0,     _0_0,       0.02))
@@ -1479,6 +1480,7 @@ _trfX(_ITRF2000_, _ITRF88_,   epoch=_E(1988),
 _trfX(_ITRF97_,   _ITRF96_,   epoch=_E(1997),
                               xform=_X(  -2.07,    -0.21,    9.95,  -0.93496,   0.1267,   -0.22355,  -0.06065,),
                               rates=_R(   0.69,    -0.1,     1.86,  -0.19201,   0.01347,  -0.01514,   0.00027))
+# courtesy Nezhinsky <https://GitHub.com/mrJean1/PyGeodesy/pull/89>
 _trfX(_ITRF96_,   _NAD83_,    epoch=_E(1997),  # <https://EPSG.org/transformation_8259/ITRF96-to-NAD83-CSRS-v2-1.html>
                               xform=_X( 991.0,  -1907.2,  -512.9,   _0_0,     -25.79,     -9.65,    -11.66,),
                               rates=_R(  _0_0,     _0_0,    _0_0,   _0_0,      -0.0532,    0.7423,    0.0316,))
@@ -1806,54 +1808,54 @@ if __name__ == _DMAIN_:
 
 # % python -m pygeodesy.trf
 #
-# date2epoch(2024,  1,  1) = 2024.003, epoch2date(2024.003) = 2024,  1,  1
-# date2epoch(2024,  1, 15) = 2024.041, epoch2date(2024.041) = 2024,  1, 15
-# date2epoch(2024,  1, 30) = 2024.082, epoch2date(2024.082) = 2024,  1, 30
-# date2epoch(2024,  1, 31) = 2024.085, epoch2date(2024.085) = 2024,  1, 31
-# date2epoch(2024,  2,  1) = 2024.087, epoch2date(2024.087) = 2024,  2,  2 *
-# date2epoch(2024,  2, 15) = 2024.126, epoch2date(2024.126) = 2024,  2, 16 *
-# date2epoch(2024,  2, 28) = 2024.161, epoch2date(2024.161) = 2024,  2, 28
-# date2epoch(2024,  2, 29) = 2024.164, epoch2date(2024.164) = 2024,  3,  1 *
-# date2epoch(2024,  3,  1) = 2024.167, epoch2date(2024.167) = 2024,  3,  2 *
-# date2epoch(2024,  3, 15) = 2024.205, epoch2date(2024.205) = 2024,  3, 16 *
-# date2epoch(2024,  3, 30) = 2024.246, epoch2date(2024.246) = 2024,  3, 31 *
-# date2epoch(2024,  3, 31) = 2024.249, epoch2date(2024.249) = 2024,  4,  1 *
-# date2epoch(2024,  4,  1) = 2024.251, epoch2date(2024.251) = 2024,  4,  1
-# date2epoch(2024,  4, 15) = 2024.290, epoch2date(2024.290) = 2024,  4, 15
-# date2epoch(2024,  4, 29) = 2024.328, epoch2date(2024.328) = 2024,  4, 29
-# date2epoch(2024,  4, 30) = 2024.331, epoch2date(2024.331) = 2024,  4, 30
-# date2epoch(2024,  5,  1) = 2024.333, epoch2date(2024.333) = 2024,  5,  1
-# date2epoch(2024,  5, 15) = 2024.372, epoch2date(2024.372) = 2024,  5, 15
-# date2epoch(2024,  5, 30) = 2024.413, epoch2date(2024.413) = 2024,  5, 30
-# date2epoch(2024,  5, 31) = 2024.415, epoch2date(2024.415) = 2024,  6,  1 *
-# date2epoch(2024,  6,  1) = 2024.418, epoch2date(2024.418) = 2024,  6,  2 *
-# date2epoch(2024,  6, 15) = 2024.456, epoch2date(2024.456) = 2024,  6, 16 *
-# date2epoch(2024,  6, 29) = 2024.495, epoch2date(2024.495) = 2024,  6, 30 *
-# date2epoch(2024,  6, 30) = 2024.497, epoch2date(2024.497) = 2024,  7,  1 *
-# date2epoch(2024,  7,  1) = 2024.500, epoch2date(2024.500) = 2024,  7,  1
-# date2epoch(2024,  7, 15) = 2024.538, epoch2date(2024.538) = 2024,  7, 16 *
-# date2epoch(2024,  7, 30) = 2024.579, epoch2date(2024.579) = 2024,  7, 30
-# date2epoch(2024,  7, 31) = 2024.582, epoch2date(2024.582) = 2024,  7, 31
-# date2epoch(2024,  8,  1) = 2024.585, epoch2date(2024.585) = 2024,  8,  1
-# date2epoch(2024,  8, 15) = 2024.623, epoch2date(2024.623) = 2024,  8, 15
-# date2epoch(2024,  8, 30) = 2024.664, epoch2date(2024.664) = 2024,  8, 31 *
-# date2epoch(2024,  8, 31) = 2024.667, epoch2date(2024.667) = 2024,  9,  1 *
-# date2epoch(2024,  9,  1) = 2024.669, epoch2date(2024.669) = 2024,  9,  2 *
-# date2epoch(2024,  9, 15) = 2024.708, epoch2date(2024.708) = 2024,  9, 16 *
-# date2epoch(2024,  9, 29) = 2024.746, epoch2date(2024.746) = 2024,  9, 30 *
-# date2epoch(2024,  9, 30) = 2024.749, epoch2date(2024.749) = 2024, 10,  1 *
-# date2epoch(2024, 10,  1) = 2024.751, epoch2date(2024.751) = 2024, 10,  1
-# date2epoch(2024, 10, 15) = 2024.790, epoch2date(2024.790) = 2024, 10, 15
-# date2epoch(2024, 10, 30) = 2024.831, epoch2date(2024.831) = 2024, 10, 30
-# date2epoch(2024, 10, 31) = 2024.833, epoch2date(2024.833) = 2024, 10, 31
-# date2epoch(2024, 11,  1) = 2024.836, epoch2date(2024.836) = 2024, 11,  1
-# date2epoch(2024, 11, 15) = 2024.874, epoch2date(2024.874) = 2024, 11, 15
-# date2epoch(2024, 11, 29) = 2024.913, epoch2date(2024.913) = 2024, 11, 29
-# date2epoch(2024, 11, 30) = 2024.915, epoch2date(2024.915) = 2024, 12,  1 *
-# date2epoch(2024, 12,  1) = 2024.918, epoch2date(2024.918) = 2024, 12,  2 *
-# date2epoch(2024, 12, 15) = 2024.956, epoch2date(2024.956) = 2024, 12, 16 *
-# date2epoch(2024, 12, 30) = 2024.997, epoch2date(2024.997) = 2024, 12, 31 *
-# date2epoch(2024, 12, 31) = 2025.000, epoch2date(2025.000) = 2025,  1,  1 *
+# date2epoch(2026,  1,  1) = 2026.003, epoch2date(2026.003) = 2026,  1,  1
+# date2epoch(2026,  1, 15) = 2026.041, epoch2date(2026.041) = 2026,  1, 15
+# date2epoch(2026,  1, 30) = 2026.082, epoch2date(2026.082) = 2026,  1, 30
+# date2epoch(2026,  1, 31) = 2026.085, epoch2date(2026.085) = 2026,  1, 31
+# date2epoch(2026,  2,  1) = 2026.087, epoch2date(2026.087) = 2026,  2,  2 *
+# date2epoch(2026,  2, 15) = 2026.126, epoch2date(2026.126) = 2026,  2, 16 *
+# date2epoch(2026,  2, 28) = 2026.161, epoch2date(2026.161) = 2026,  2, 28
+# date2epoch(2026,  2, 29) = 2026.164, epoch2date(2026.164) = 2026,  3,  1 *
+# date2epoch(2026,  3,  1) = 2026.167, epoch2date(2026.167) = 2026,  3,  2 *
+# date2epoch(2026,  3, 15) = 2026.205, epoch2date(2026.205) = 2026,  3, 16 *
+# date2epoch(2026,  3, 30) = 2026.246, epoch2date(2026.246) = 2026,  3, 31 *
+# date2epoch(2026,  3, 31) = 2026.249, epoch2date(2026.249) = 2026,  4,  1 *
+# date2epoch(2026,  4,  1) = 2026.251, epoch2date(2026.251) = 2026,  4,  1
+# date2epoch(2026,  4, 15) = 2026.290, epoch2date(2026.290) = 2026,  4, 15
+# date2epoch(2026,  4, 29) = 2026.328, epoch2date(2026.328) = 2026,  4, 29
+# date2epoch(2026,  4, 30) = 2026.331, epoch2date(2026.331) = 2026,  4, 30
+# date2epoch(2026,  5,  1) = 2026.333, epoch2date(2026.333) = 2026,  5,  1
+# date2epoch(2026,  5, 15) = 2026.372, epoch2date(2026.372) = 2026,  5, 15
+# date2epoch(2026,  5, 30) = 2026.413, epoch2date(2026.413) = 2026,  5, 30
+# date2epoch(2026,  5, 31) = 2026.415, epoch2date(2026.415) = 2026,  6,  1 *
+# date2epoch(2026,  6,  1) = 2026.418, epoch2date(2026.418) = 2026,  6,  2 *
+# date2epoch(2026,  6, 15) = 2026.456, epoch2date(2026.456) = 2026,  6, 16 *
+# date2epoch(2026,  6, 29) = 2026.495, epoch2date(2026.495) = 2026,  6, 30 *
+# date2epoch(2026,  6, 30) = 2026.497, epoch2date(2026.497) = 2026,  7,  1 *
+# date2epoch(2026,  7,  1) = 2026.500, epoch2date(2026.500) = 2026,  7,  1
+# date2epoch(2026,  7, 15) = 2026.538, epoch2date(2026.538) = 2026,  7, 16 *
+# date2epoch(2026,  7, 30) = 2026.579, epoch2date(2026.579) = 2026,  7, 30
+# date2epoch(2026,  7, 31) = 2026.582, epoch2date(2026.582) = 2026,  7, 31
+# date2epoch(2026,  8,  1) = 2026.585, epoch2date(2026.585) = 2026,  8,  1
+# date2epoch(2026,  8, 15) = 2026.623, epoch2date(2026.623) = 2026,  8, 15
+# date2epoch(2026,  8, 30) = 2026.664, epoch2date(2026.664) = 2026,  8, 31 *
+# date2epoch(2026,  8, 31) = 2026.667, epoch2date(2026.667) = 2026,  9,  1 *
+# date2epoch(2026,  9,  1) = 2026.669, epoch2date(2026.669) = 2026,  9,  2 *
+# date2epoch(2026,  9, 15) = 2026.708, epoch2date(2026.708) = 2026,  9, 16 *
+# date2epoch(2026,  9, 29) = 2026.746, epoch2date(2026.746) = 2026,  9, 30 *
+# date2epoch(2026,  9, 30) = 2026.749, epoch2date(2026.749) = 2026, 10,  1 *
+# date2epoch(2026, 10,  1) = 2026.751, epoch2date(2026.751) = 2026, 10,  1
+# date2epoch(2026, 10, 15) = 2026.790, epoch2date(2026.790) = 2026, 10, 15
+# date2epoch(2026, 10, 30) = 2026.831, epoch2date(2026.831) = 2026, 10, 30
+# date2epoch(2026, 10, 31) = 2026.833, epoch2date(2026.833) = 2026, 10, 31
+# date2epoch(2026, 11,  1) = 2026.836, epoch2date(2026.836) = 2026, 11,  1
+# date2epoch(2026, 11, 15) = 2026.874, epoch2date(2026.874) = 2026, 11, 15
+# date2epoch(2026, 11, 29) = 2026.913, epoch2date(2026.913) = 2026, 11, 29
+# date2epoch(2026, 11, 30) = 2026.915, epoch2date(2026.915) = 2026, 12,  1 *
+# date2epoch(2026, 12,  1) = 2026.918, epoch2date(2026.918) = 2026, 12,  2 *
+# date2epoch(2026, 12, 15) = 2026.956, epoch2date(2026.956) = 2026, 12, 16 *
+# date2epoch(2026, 12, 30) = 2026.997, epoch2date(2026.997) = 2026, 12, 31 *
+# date2epoch(2026, 12, 31) = 2027.000, epoch2date(2027.000) = 2027,  1,  1 *
 
 #   1 WGS84g1150@2004xITRF2000 xform=unity(tx=0.0, ty=0.0, tz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
 #                              rates=unity(tx=0.0, ty=0.0, tz=0.0, s=0.0, sx=0.0, sy=0.0, sz=0.0)
@@ -1943,26 +1945,26 @@ if __name__ == _DMAIN_:
 #                              rates=rates(tx=0.1, ty=-0.4, tz=-3.5, s=0.12, sx=0.086, sy=0.519, sz=-0.733)
 #  44 ITRF2000@2020xGDA2020    xform=xform(tx=-105.52, ty=51.58, tz=231.68, s=3.55, sx=4.2175, sy=6.3941, sz=0.8617)
 #                              rates=rates(tx=-4.66, ty=3.55, tz=11.24, s=0.249, sx=1.7454, sy=1.4868, sz=1.224)
-#  45 ITRF2000@1988xITRF88     xform=xform(tx=2.47, ty=1.15, tz=-9.79, s=8.95, sx=0.1, sy=0.0, sz=-0.18)
-#                              rates=rates(tx=0.0, ty=-0.06, tz=-0.14, s=0.01, sx=0.0, sy=0.0, sz=0.02)
-#  46 ITRF2000@1988xITRF89     xform=xform(tx=2.97, ty=4.75, tz=-7.39, s=5.85, sx=0.0, sy=0.0, sz=-0.18)
-#                              rates=rates(tx=0.0, ty=-0.06, tz=-0.14, s=0.01, sx=0.0, sy=0.0, sz=0.02)
-#  47 ITRF2000@1988xITRF90     xform=xform(tx=2.47, ty=2.35, tz=-3.59, s=2.45, sx=0.0, sy=0.0, sz=-0.18)
-#                              rates=rates(tx=0.0, ty=-0.06, tz=-0.14, s=0.01, sx=0.0, sy=0.0, sz=0.02)
+#  45 ITRF2000@1988xITRF88     xform=xform(tx=24.7, ty=11.5, tz=-97.9, s=8.95, sx=0.1, sy=0.0, sz=-0.18)
+#                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
+#  46 ITRF2000@1988xITRF89     xform=xform(tx=29.7, ty=47.5, tz=-73.9, s=5.85, sx=0.0, sy=0.0, sz=-0.18)
+#                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
+#  47 ITRF2000@1988xITRF90     xform=xform(tx=24.7, ty=23.5, tz=-35.9, s=2.45, sx=0.0, sy=0.0, sz=-0.18)
+#                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
 #  48 ITRF2000@1988xITRF91     xform=xform(tx=26.7, ty=27.5, tz=-19.9, s=2.15, sx=0.0, sy=0.0, sz=-0.18)
 #                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
-#  49 ITRF2000@1988xITRF92     xform=xform(tx=1.47, ty=1.35, tz=-1.39, s=0.75, sx=0.0, sy=0.0, sz=-0.18)
-#                              rates=rates(tx=0.0, ty=-0.06, tz=-0.14, s=0.01, sx=0.0, sy=0.0, sz=0.02)
+#  49 ITRF2000@1988xITRF92     xform=xform(tx=14.7, ty=13.5, tz=-13.9, s=0.75, sx=0.0, sy=0.0, sz=-0.18)
+#                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
 #  50 ITRF2000@1988xITRF93     xform=xform(tx=12.7, ty=6.5, tz=-20.9, s=1.95, sx=-0.39, sy=0.8, sz=-1.14)
 #                              rates=rates(tx=-2.9, ty=-0.2, tz=-0.6, s=0.01, sx=-0.11, sy=-0.19, sz=0.07)
-#  51 ITRF2000@1997xITRF94     xform=xform(tx=0.67, ty=0.61, tz=-1.85, s=1.55, sx=0.0, sy=0.0, sz=0.0)
-#                              rates=rates(tx=0.0, ty=-0.06, tz=-0.14, s=0.01, sx=0.0, sy=0.0, sz=0.02)
-#  52 ITRF2000@1997xITRF96     xform=xform(tx=0.67, ty=0.61, tz=-1.85, s=1.55, sx=0.0, sy=0.0, sz=0.0)
-#                              rates=rates(tx=0.0, ty=-0.06, tz=-0.14, s=0.01, sx=0.0, sy=0.0, sz=0.02)
+#  51 ITRF2000@1997xITRF94     xform=xform(tx=6.7, ty=6.1, tz=-18.5, s=1.55, sx=0.0, sy=0.0, sz=0.0)
+#                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
+#  52 ITRF2000@1997xITRF96     xform=xform(tx=6.7, ty=6.1, tz=-18.5, s=1.55, sx=0.0, sy=0.0, sz=0.0)
+#                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
 #  53 ITRF97@1997xITRF96       xform=xform(tx=-2.07, ty=-0.21, tz=9.95, s=-0.93496, sx=0.1267, sy=-0.22355, sz=-0.06065)
 #                              rates=rates(tx=0.69, ty=-0.1, tz=1.86, s=-0.19201, sx=0.01347, sy=-0.01514, sz=0.00027)
-#  54 ITRF2000@1997xITRF97     xform=xform(tx=0.67, ty=0.61, tz=-1.85, s=1.55, sx=0.0, sy=0.0, sz=0.0)
-#                              rates=rates(tx=0.0, ty=-0.06, tz=-0.14, s=0.01, sx=0.0, sy=0.0, sz=-0.02)
+#  54 ITRF2000@1997xITRF97     xform=xform(tx=6.7, ty=6.1, tz=-18.5, s=1.55, sx=0.0, sy=0.0, sz=0.0)
+#                              rates=rates(tx=0.0, ty=-0.6, tz=-1.4, s=0.01, sx=0.0, sy=0.0, sz=0.02)
 #  55 ITRF2000@1997xNAD83      xform=xform(tx=995.6, ty=-1901.3, tz=-521.5, s=0.615, sx=-25.915, sy=-9.426, sz=-11.599)
 #                              rates=rates(tx=0.7, ty=-0.7, tz=0.5, s=-0.182, sx=-0.06667, sy=0.75744, sz=0.05133)
 #  56 ITRF2005@2015xETRF2000   xform=xform(tx=51.1, ty=51.7, tz=-80.8, s=1.6, sx=2.106, sy=12.74, sz=-20.592)
@@ -1985,8 +1987,8 @@ if __name__ == _DMAIN_:
 #                              rates=rates(tx=1.42, ty=1.34, tz=0.9, s=0.109, sx=1.5461, sy=1.182, sz=1.1551)
 #  65 ITRF2008@1997xNAD83      xform=xform(tx=993.43, ty=-1903.31, tz=-526.55, s=1.71504, sx=-25.91467, sy=-9.42645, sz=-11.59935)
 #                              rates=rates(tx=0.79, ty=-0.6, tz=-1.34, s=-0.10201, sx=-0.06667, sy=0.75744, sz=0.05133)
-#  66 ITRF96@1997xNAD83        xform=xform(tx=991.0, ty=-190.72, tz=-512.9, s=0.0, sx=25.79, sy=9.65, sz=11.66)
-#                              rates=rates(tx=0.0, ty=0.0, tz=0.0, s=0.0, sx=0.0532, sy=-0.7423, sz=-0.0316)
+#  66 ITRF96@1997xNAD83        xform=xform(tx=991.0, ty=-1907.2, tz=-512.9, s=0.0, sx=-25.79, sy=-9.65, sz=-11.66)
+#                              rates=rates(tx=0.0, ty=0.0, tz=0.0, s=0.0, sx=-0.0532, sy=0.7423, sz=0.0316)
 #  67 ITRF2008@2015xETRF2000   xform=xform(tx=53.6, ty=50.8, tz=-85.5, s=2.54, sx=2.106, sy=12.74, sz=-20.592)
 #                              rates=rates(tx=0.1, ty=0.1, tz=-1.8, s=0.08, sx=0.081, sy=0.49, sz=-0.792)
 #  68 ITRF2008@2015xETRF2014   xform=xform(tx=-1.6, ty=-1.9, tz=-1.9, s=-0.13, sx=2.21, sy=13.806, sz=-20.02)

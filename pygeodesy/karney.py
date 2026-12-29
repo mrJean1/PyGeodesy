@@ -4,9 +4,8 @@
 u'''Wrapper around several C{geomath.Math} functions from I{Karney}'s Python package U{geographiclib
 <https://PyPI.org/project/geographiclib>}, provided that package is installed.
 
-Methods of the I{wrapped} L{Geodesic<geodesicw.Geodesic>} and L{GeodesicLine<geodesicw.GeodesicLine>}
-classes return a L{GDict} instance offering access to the C{dict} items either by C{key} or by
-C{attribute} name.
+The I{wrapper} methods of classes L{Geodesic<geodesicw.Geodesic>} and L{GeodesicLine<geodesicw.GeodesicLine>}
+return a L{GDict} instance offering access to the C{dict} items either by C{key} or by C{attribute} name.
 
 With env variable C{PYGEODESY_GEOGRAPHICLIB} left undefined or set to C{"2"}, modules L{geodesicw},
 L{geodesicx} and this module will use U{GeographicLib 2.0+<https://GeographicLib.SourceForge.io/C++/doc/>}
@@ -159,7 +158,7 @@ from pygeodesy.constants import NAN, _isfinite as _math_isfinite, _over, \
 # from pygeodesy.deprecated.classes import Rhumb7Tuple  # _MODS
 # from pygeodesy.ellipsoids import _Taus  # _MODS
 from pygeodesy.errors import GeodesicError, _ValueError, _xkwds
-# from pygeodesy.geod3Solve import Geod3Solve8Tuple  # _MODS
+# from pygeodesy.geod3solve import Geod3Solve8Tuple  # _MODS
 from pygeodesy.fmath import cbrt, fhorner, fremainder, ftruncate, norm2
 from pygeodesy.fsums import _Ksum
 from pygeodesy.internals import _getenv, _popen2, _PYGEODESY_ENV, typename, \
@@ -178,7 +177,7 @@ from pygeodesy.utily import atan2d, sincos2d, tand, _unrollon,  fabs
 # from math import fabs  # from .utily
 
 __all__ = _ALL_LAZY.karney
-__version__ = '26.12.04'
+__version__ = '26.12.23'
 
 _1_16th     = _1_0 / 16
 _2_4_       = '2.4'

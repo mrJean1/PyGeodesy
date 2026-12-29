@@ -71,8 +71,6 @@ from __future__ import division as _; del _  # noqa: E702 ;
 from pygeodesy.basics import _isin, islistuple, map2, neg, _xinstanceof, _zip
 from pygeodesy.constants import R_M, _float as _F, _0_0, _1_0, _2_0, _8_0, _3600_0
 # from pygeodesy.ecef import _4Ecef  # _MODS
-# from pygeodesy.ellipsoidalBase import CartesianEllipsoidalBase as _CEB, \
-#                                          LatLonEllipsoidalBase as _LLEB  # _MODS
 from pygeodesy.ellipsoids import a_f2Tuple, Ellipsoid, Ellipsoid2, Ellipsoids, _EWGS84, \
                                  Vector3Tuple
 from pygeodesy.errors import _IsnotError, _TypeError, _xellipsoidall, _xkwds_pop2
@@ -98,7 +96,7 @@ from pygeodesy.units import _isRadius, Radius_,  radians
 # import operator as _operator  # from .fmath
 
 __all__ = _ALL_LAZY.datums
-__version__ = '26.07.21'
+__version__ = '26.12.26'
 
 _a_ellipsoid_ = _UNDER_(_a_, _ellipsoid_)
 _BD72_        = 'BD72'
@@ -417,6 +415,7 @@ class Transforms(_NamedEnum):
 Transforms = Transforms(Transform)  # PYCHOK singleton
 '''Some pre-defined L{Transform}s, all I{lazily} instantiated.'''
 # <https://WikiPedia.org/wiki/Helmert_transformation> from WGS84 to ...
+# courtesy Nezhinsky <https://GitHub.com/mrJean1/PyGeodesy/pull/89>
 Transforms._assert(
     BD72           = _lazy(_BD72_, tx=_F(106.868628), ty=_F(-52.297783), tz=_F(103.723893), s=_F(1.2747),
                                    # <https://www.NGI.Be/FR/FR4-4.shtm> ETRS89 == WG84
@@ -448,14 +447,14 @@ Transforms._assert(
     Identity       = _lazy(_Identity_),
 
     Irl1965        = _lazy(_Irl1965_, tx=_F(-482.530), ty=_F(130.596), tz=_F(-564.557), s=_F(-8.15),
-                                       # <https://EPSG.org/transformation_1641/TM65-to-WGS-84-2.html>
+                                      # <https://EPSG.org/transformation_1641/TM65-to-WGS-84-2.html>
                                       sx=_F(   1.042), sy=_F(  0.214), sz=_F(   0.631)),
     Irl1975        = _lazy(_Irl1975_, tx=_F(-482.530), ty=_F(130.596), tz=_F(-564.557), s=_F(-8.15),
                                       # <https://EPSG.org/transformation_1954/TM75-to-WGS-84-2.html>
                                       sx=_F(   1.042), sy=_F(  0.214), sz=_F(   0.631)),
 
-    # <https://EPSG.org/transformation_1675/Pulkovo-1942-83-to-WGS-84-1.html>
     Krassovski1940 = _lazy(_Krassovski1940_, tx=_F(-24.0),  ty=_F(123.0),  tz=_F(94.0), s=_F(-1.1),
+                                             # <https://EPSG.org/transformation_1675/Pulkovo-1942-83-to-WGS-84-1.html>
                                              sx=_F( -0.02), sy=_F(  0.25), sz=_F( 0.13)),  # spelling
 
     Krassowsky1940 = _lazy(_Krassowsky1940_, tx=_F(-24.0),  ty=_F(123.0),  tz=_F(94.0), s=_F(-1.1),
@@ -471,7 +470,7 @@ Transforms._assert(
                                     sx=_F(0.0267), sy=_F( 0.00034), sz=_F( 0.011)),
 
     NTF            = _lazy(_NTF_, tx=_F(168), ty=_F(60), tz=_F(-320)),
-                                # <https://EPSG.org/transformation_1193/NTF-to-WGS-84-1.html>
+                                  # PYCHOK <https://EPSG.org/transformation_1193/NTF-to-WGS-84-1.html>
 
     OSGB36         = _lazy(_OSGB36_, tx=_F(-446.448),  ty=_F(125.157),  tz=_F(-542.060), s=_F(20.4894),
                                      # <https://EPSG.org/transformation_1314/OSGB36-to-WGS-84-6.html>
@@ -480,7 +479,7 @@ Transforms._assert(
     TokyoJapan     = _lazy(_TokyoJapan_, tx=_F(148), ty=_F(-507), tz=_F(-685)),
 
     WGS72          = _lazy(_WGS72_, tz=_F(-4.5), s=_F(-0.22), sz=_F(-0.554)),
-                                    # <https://EPSG.org/transformation_1238/WGS-72-to-WGS-84-2.html>
+                                    # PYCHOK <https://EPSG.org/transformation_1238/WGS-72-to-WGS-84-2.html>
 
     WGS84          = _lazy(_WGS84_),  # unity
 )

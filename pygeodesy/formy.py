@@ -35,7 +35,6 @@ from pygeodesy.units import _isDegrees, _isHeight, _isRadius, Bearing, Degrees_,
 from pygeodesy.utily import acos1, asin1, atan2, atan2b, degrees2m, hav, _loneg, \
                             m2degrees, tan_2, sincos2, sincos2_, _Wrap
 # from pygeodesy.vector3d import _otherV3d  # _MODS
-# from pygeodesy.vector3dBase import _xyz_y_z3  # _MODS
 # from pygeodesy import ellipsoidalExact, ellipsoidalKarney, vector3d, \
 #                       sphericalNvector, sphericalTrigonometry  # _MODS
 
@@ -43,7 +42,7 @@ from contextlib import contextmanager
 from math import atan, cos, degrees, fabs, radians, sin, sqrt  # pow
 
 __all__ = _ALL_LAZY.formy
-__version__ = '26.01.06'
+__version__ = '26.01.07'
 
 _RADIANS2 =  radians(_1_0)**2  # degree to radians-squared
 _ratio_   = 'ratio'

@@ -52,14 +52,14 @@ from pygeodesy.triaxials.bases import _bet_, _HeightINT0, LLK, _llk_, \
                                       _Triaxial3Base, TriaxialError, \
                                       _TriaxialsBase
 from pygeodesy.units import Degrees, Lat, Lon, Meter, Radians, Radius_
-# from pygeodesy.utily import atan2, sincos2  # from .triaxials.angles
+# from pygeodesy.utily import atan2, sincos2  # from .angles
 from pygeodesy.vector3d import Vector3d,  _ALL_LAZY
 
 # from math import fabs, sqrt  # from .fmath
 from random import random
 
 __all__ = _ALL_LAZY.triaxials_triaxial3
-__version__ = '26.08.06'
+__version__ = '26.12.21'
 
 _alp_  = 'alp'
 _NAN3d =  Vector3d(NAN, NAN, NAN)

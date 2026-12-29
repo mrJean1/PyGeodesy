@@ -296,7 +296,7 @@ else:
     # setting __path__ should ...
     __path__ = [pygeodesy_abspath]
     try:  # ... make this import work, ...
-        import pygeodesy.lazily as _
+        import pygeodesy.errors as _  # avoids RecursionError in .lazily
     except ImportError:  # ... if it doesn't, extend _sys.path to include
         # this very directory such that all public and private sub-modules
         # can be imported (by epydoc, checked by PyChecker, etc.)
@@ -406,7 +406,7 @@ if _init__all__ and not _lazy_import2:  # import and set __all__
     from pygeodesy.albers                import *  # noqa: F403
     from pygeodesy.angles                import *  # noqa: F403
     from pygeodesy.azimuthal             import *  # noqa: F403
-#   from pygeodesy.auxilats              import *  # noqa: F403
+    from pygeodesy.auxilats              import *  # noqa: F403
     from pygeodesy.basics                import *  # noqa: F403
     from pygeodesy.booleans              import *  # noqa: F403
     from pygeodesy.cartesianBase         import *  # noqa: F403 INTERNAL
@@ -538,7 +538,7 @@ else:
 
 from pygeodesy.internals import _version2,  _DOT_  # noqa: E402
 # from pygeodesy.interns import _DOT_  # from .internals
-__version__ = '26.12.06'
+__version__ = '26.12.29'
 # see setup.py for similar logic
 version     = _DOT_(*_version2(__version__, n=3))
 

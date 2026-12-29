@@ -24,7 +24,7 @@ from pygeodesy.trf import TRFXform7Tuple as _TRFXform7Tuple
 from pygeodesy.units import Bearing, Int, Lamd, Lat, Lon, Meter, Phid
 
 __all__ = _ALL_DEPRECATED.deprecated_classes
-__version__ = '26.07.17'
+__version__ = '26.12.07'
 
 
 class _Deprecated_NamedTuple(_NamedTuple):
@@ -53,13 +53,13 @@ except ImportError:
             t = _SPACE_('class', typename(self), _ChLV.__doc__)
             raise ImportError(t)
 
-    class ChLV( _ChLV): pass  # PYCHOK E710
-    class ChLVa(_ChLV): pass  # PYCHOK E710
-    class ChLVe(_ChLV): pass  # PYCHOK E710
-    class ChLV9Tuple(  _ChLV): pass  # PYCHOK E710
-    class ChLVEN2Tuple(_ChLV): pass  # PYCHOK E710
-    class ChLVYX2Tuple(_ChLV): pass  # PYCHOK E710
-    class ChLVyx2Tuple(_ChLV): pass  # PYCHOK E710
+    class ChLV( _ChLV): pass  # PYLINT E701
+    class ChLVa(_ChLV): pass  # PYLINT E701
+    class ChLVe(_ChLV): pass  # PYLINT E701
+    class ChLV9Tuple(  _ChLV): pass  # PYLINT E701
+    class ChLVEN2Tuple(_ChLV): pass  # PYLINT E701
+    class ChLVYX2Tuple(_ChLV): pass  # PYLINT E701
+    class ChLVyx2Tuple(_ChLV): pass  # PYLINT E701
 
 
 class ClipCS3Tuple(_Deprecated_NamedTuple):  # PYCHOK no cover

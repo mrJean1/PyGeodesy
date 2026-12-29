@@ -4,7 +4,7 @@
 # Test L{etm} projection L{ExactTransverseMercator}.
 
 __all__ = ('Tests',)
-__version__ = '23.08.30'
+__version__ = '26.12.26'  # 23.08.30
 
 from bases import TestsBase
 
@@ -18,6 +18,7 @@ class Tests(TestsBase):
         self.subtitle(etm, LatLon.__name__)
 
         e = etm.toEtm8(ellipsoidalVincenty.LatLon(-2, 88), name='test')  # coverage
+        # courtesy juno-kyojin <https://GitHub.com/mrJean1/PyGeodesy/pull/91>
         t = '45 S 611214 9778907' if _K_2_4 else '45 S 611213 9778905'
         self.test('toEtm8', e, t)
         self.test('name', e.name, 'test')
@@ -36,6 +37,7 @@ class Tests(TestsBase):
         self.test('parse', e, t)
         self.test('name', e.name, 'parse')
 
+        # courtesy juno-kyojin <https://GitHub.com/mrJean1/PyGeodesy/pull/91>
         for lat, lon in ((45, 3.1), (-30, 151), (60, 4), (75, 10)):  # incl. Norway, Svalbard
             p = LatLon(lat, lon)
             e = etm.toEtm8(p)

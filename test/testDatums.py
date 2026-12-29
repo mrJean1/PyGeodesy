@@ -4,7 +4,7 @@
 # Test L{datums} and transforms.
 
 __all__ = ('Tests',)
-__version__ = '26.04.21'
+__version__ = '26.12.26'
 
 from bases import TestsBase
 
@@ -57,7 +57,7 @@ class Tests(TestsBase):
             n += 1
         self.test('total', n, 19, nl=1)
 
-    def testEPSG(self):
+    def testEPSG(self):  # courtesy Nezhinsky <https://GitHub.com/mrJean1/PyGeodesy/pull/89>
         # WGS84 to datum, expected from the EPSG transformation, reversed
         for T, e, m, w, x in ((Transforms.BD72,           15929, 0.02, (4023361.7,  306049.2, 4923026.2), (4023487.34,  305969.39, 4923126.79)),
                               (Transforms.DHDN,            1777, 2.0,  (4052169.7,  620069.1, 4869931.3), (4051536.01,  620044.24, 4869480.75)),

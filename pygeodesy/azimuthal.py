@@ -71,7 +71,7 @@ from pygeodesy.utily import asin1, atan1, atan2, atan2b, atan2d, \
 from math import acos, degrees, fabs, sin, sqrt
 
 __all__ = _ALL_LAZY.azimuthal
-__version__ = '26.11.12'
+__version__ = '26.12.28'
 
 _EPS_K         = _EPStol * _0_1  # Karney's eps_ or _EPSmin * _0_1?
 _over_horizon_ = 'over horizon'
@@ -569,7 +569,7 @@ class EquidistantGeodSolve(_EquidistantBase):
     '''Azimuthal equidistant projection, a Python version of I{Karney}'s C++ class U{AzimuthalEquidistant
        <https://GeographicLib.SourceForge.io/C++/doc/classGeographicLib_1_1AzimuthalEquidistant.html>},
        based on (exact) geodesic I{wrappers} L{GeodesicSolve} and L{GeodesicLineSolve} and intended
-       I{for testing purposes only}.
+       I{mainly for testing purposes}.
 
        @see: L{EquidistantExact} and module L{geodsolve}.
     '''
@@ -762,7 +762,7 @@ class _GnomonicBase(_AzimuthalGeodesic):
         '''
         r = self.geodesic.Inverse(self.lat0, self.lon0,
                                   Lat_(lat), Lon_(lon), outmask=self._mask)
-        M = r.M12
+        M = r.M12  # courtesy FilipNowakowicz <https://GitHub.com/mrJean1/PyGeodesy/pull/92>
         if M > EPS0:
             q = r.m12 / M
             e, n = sincos2d(r.azi1)
@@ -869,7 +869,7 @@ class GnomonicGeodSolve(_GnomonicBase):
     '''Azimuthal gnomonic projection, a Python version of I{Karney}'s C++ class U{Gnomonic
        <https://GeographicLib.SourceForge.io/C++/doc/classGeographicLib_1_1Gnomonic.html>},
        based on (exact) geodesic I{wrappers} L{GeodesicSolve} and L{GeodesicLineSolve} and
-       intended I{for testing purposes only}.
+       intended I{mainly for testing purposes}.
 
        @see: L{GnomonicExact} and module L{geodsolve}.
     '''
