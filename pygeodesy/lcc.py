@@ -307,7 +307,7 @@ class Conic(_NamedEnumItem):
                 m1 = c._mdef(c._phi0)
                 t1 = c._tdef(c._phi0)
                 t0 = t1
-                k  = 1  # _1_0
+                k  = c._k0
                 n  = sin(c._phi0)
                 sp = 1
             else:
