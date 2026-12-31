@@ -81,6 +81,21 @@ class Tests(TestsBase):
         self.testCodec5('GJPJ4103H17',   '38.0583, -76.3083, 3.0, 5181.6, None',   prec=4)
         self.testCodec5('GJPJ4103R5H17', '38.0583, -76.3083, 3.0, 5181.6, 9260.0', prec=4)
 
+        for p in range(12):
+            g = Georef(38.286108, -76.4291704, precision=p)
+            self.test('Georef.precision', g.precision, p)
+            self.test('Georef.decoded3', g.decoded3.precision, p)
+            for suffix in ('', 'R5', 'H1', 'R5H17'):
+                a = Georef(str(g) + suffix)
+                self.test('Georef.precision', a.precision, p)
+                self.test('Georef.decoded5', a.decoded5.precision, p)
+
+        # H can also be a degree letter.
+        self.testCodec5('GJHA', '30.5, -82.5, 1.0, None, None')
+        self.testCodec5('GJHH', '37.5, -82.5, 1.0, None, None')
+        self.testCodec5('GJR5H17', '37.5, -82.5, 0.0, 5181.6, 9260.0')
+        self.testCodec5('GJPJR5H17', '38.5, -76.5, 1.0, 5181.6, 9260.0')
+
         for t in range(-1, 13):
             r = wgrs.resolution(t)
             p = wgrs.precision(r)
