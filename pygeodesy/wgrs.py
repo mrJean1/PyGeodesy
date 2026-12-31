@@ -136,11 +136,9 @@ class Georef(Str):
                     lat, lon, h = parse3llh(lat_gll, height=height)
                     g, ll, p = _encode3(lat, lon, precision, h=h)
                 else:
-                    g, ll = lat_gll.upper(), None
-                    try:
-                        _, p = _2geostr2(g)  # validate
-                    except WGRSError:  # R00H00?
-                        p = None  # = decode5(g).precision?
+                    # Let decode5 strip any radius and height before
+                    # determining the precision from the grid letters and digits.
+                    g, ll, p = lat_gll.upper(), None, None
             else:  # assume LatLon
                 try:
                     g, ll, p = _encode3(lat_gll.lat, lat_gll.lon, precision,
@@ -302,8 +300,9 @@ def decode5(georef, center=True):
 
     def _split2(g, Unit, _2m):
         n = typename(Unit)
-        i = max(g.find(n[0]), g.rfind(n[0]))
-        if i > _BaseLen:
+        i = g.rfind(n[0])
+        # After just the tile letters, H may also be a degree letter.
+        if i > _BaseLen or (i in (_MinLen, _BaseLen) and g[i+1:].isdigit()):
             return g[:i], _2m(int(g[i+1:]), _SPACE_(georef, n))
         else:
             return g, None
@@ -366,11 +365,11 @@ def _encode3(lat, lon, precision, h=None):
         g = _LonTile[xt], _LatTile[yt]
         if p > 0:
             g += _DegChar[xd], _DegChar[yd]
-            p -= 1
-            if p > 0:
-                d =  pow(_Base, _MaxPrec - p)
-                x = _0wd(p, x // d)
-                y = _0wd(p, y // d)
+            if p > 1:
+                n =  p - 1
+                d =  pow(_Base, _MaxPrec - n)
+                x = _0wd(n, x // d)
+                y = _0wd(n, y // d)
                 g += x, y
         g = NN.join(g)
     else:
