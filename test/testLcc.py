@@ -102,6 +102,14 @@ class Tests(TestsBase):
         self.test('toLcc2', lb.toRepr(), '[E:1894411, N:1564649]')
         self.test('toLcc2', lb.conic.name2, 'Snyder.NAD27', nt=1)
 
+        # 1-SP conics with k0 < 1, values from PROJ, EPSG:26191 and EPSG:26192
+        for c, lat, lon, x in ((Conics.MaNLb, 34.0, -6.8, '370699.465 378478.184'),
+                               (Conics.MaSLb, 30.4, -9.6, '96593.743 384891.897')):
+            lb = toLcc(LatLon(lat, lon, datum=c.datum), conic=c)
+            self.test(c.name, lb.toStr(prec=3), x)
+            ll = lb.toLatLon(LatLon)
+            self.test(c.name, ll.toStr(prec=6, form=F_D), LatLon(lat, lon).toStr(prec=6, form=F_D), nt=1)
+
         for n, c in Conics.items(all=True, asorted=True):  # PYLINT E1120
             d = abs(c.par1 - c.par2)
             if d > 0:  # test corners of the conic
