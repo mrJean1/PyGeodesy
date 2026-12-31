@@ -339,6 +339,12 @@ class Tests(_TestsLL, _TestsV):
         m = p.rhumbMidpointTo(q, fraction=2)
         self.test('rhumbMidpointo-2.0', m, '50.801°N, 002.366196°E')
 
+        # crossing the anti-meridian, east- and westbound, values from PROJ, +proj=merc +lon_0=180
+        for a, b, x in ((LatLon(-36.85, 174.76), LatLon( 21.31, -157.86), '07.77°S, 171.041944°W'),  # Auckland, Honolulu
+                        (LatLon(-18.14, 178.44), LatLon(-13.83, -171.77), '15.985°S, 176.63862°W')):  # Suva, Apia
+            self.test('rhumbMidpointo-east', a.rhumbMidpointTo(b), x)
+            self.test('rhumbMidpointo-west', b.rhumbMidpointTo(a), x)
+
         b = LatLon(45, 1), LatLon(45, 2), LatLon(46, 2), LatLon(46, 1)
         self.test('areaOf', module.areaOf(b), '8.66605875e+09', fmt='%.8e')  # 8666058750.718977
         self.test('perimeterOf', module.perimeterOf(b, closed=True),  '3.78258541e+05', fmt='%.8e')
