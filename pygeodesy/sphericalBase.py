@@ -541,7 +541,7 @@ class LatLonSphericalBase(LatLonBase):
             _,  n  = self._wrap_name2(**wrap_name)
 
             if fabs(b2 - b1) > PI:
-                b1 += PI2  # crossing anti-meridian
+                b1 += _copysign(PI2, b2 - b1)  # crossing anti-meridian
 
             a3 = favg(a1, a2)
             b3 = favg(b1, b2)
