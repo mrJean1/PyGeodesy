@@ -34,7 +34,7 @@ from pygeodesy.streprs import Fmt, strs, _xzipairs
 from pygeodesy.units import Easting, _isRadius, Lat, Northing, Radius
 from pygeodesy.utily import degrees90, degrees180
 
-from math import atan, atanh, exp, radians, sin, tanh
+from math import atan, atanh, exp, radians, sin, sinh
 
 __all__ = _ALL_LAZY.webmercator
 __version__ = '26.10.30'
@@ -131,14 +131,14 @@ class Wm(_NamedBase):
         E = d.ellipsoid
         R = self.radius
         x = self.x / R
-        y = atan(exp(self.y / R)) * _2_0 - PI_2
+        y = self.y / R
         if E.es or E.a != R:  # strictly, WGS84 only
             # <https://Web.Archive.org/web/20141009142830/http://earth-info.nga.mil/
             #        GandG/wgs84/web_mercator/(U)%20NGA_SIG_0011_1.0.0_WEBMERC.pdf>
-            y  = y / R  # /= chokes PyChecker
-            y -= E.es_eatanhe(tanh(y))
-            y *= E.a
+            y  = atan(E.es_tauf(sinh(y)))
             x *= E.a / R
+        else:
+            y  = atan(exp(y)) * _2_0 - PI_2
 
         return LatLon2Tuple(degrees90(y), degrees180(x), name=self.name)
 

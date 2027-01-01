@@ -75,6 +75,8 @@ class Tests(TestsBase):
         w = ll.toWm()  # R_MA
         self.test('toWm5E', w.toStr(prec=0), '-11169056 2782367')
         self.test('toWm5E', w.toStr(prec=6), '-11169055.576258 2782367.05923')
+        ll = w.toLatLon(LatLonE, datum=Datums.WGS84)
+        self.test('toWm5E.toLatLon', ll.toStr(form=F_DMS), '24°22′54.43″N, 100°20′00.0″W')
 
         ll = LatLon('''24°22'54.433"N''', '''100°20'0"W''')
         w = ll.toWm()  # R_M
@@ -86,16 +88,16 @@ class Tests(TestsBase):
         self.test('Wm6.toLatLon', ll, '24.46358°N, 100.333333°W')
         self.test('Wm6.toLatLon', ll.toStr(form=F_DMS), '24°27′48.89″N, 100°20′00.0″W')
         ll = w.toLatLon(LatLonE, datum=Datums.WGS84)
-        self.test('Wm6.toLatLonE', ll, '24.299812°N, 100.333333°W')
-        self.test('Wm6.toLatLonE', ll.toStr(form=F_DMS), '24°17′59.32″N, 100°20′00.0″W')
+        self.test('Wm6.toLatLonE', ll, '24.608936°N, 100.333333°W')
+        self.test('Wm6.toLatLonE', ll.toStr(form=F_DMS), '24°36′32.17″N, 100°20′00.0″W')
 
         w = Wm(-11169055.58, 2800000)
         ll = w.toLatLon(LatLon)
         self.test('Wm7.toLatLon', ll, '24.381787°N, 100.333333°W')
         self.test('Wm7.toLatLon', ll.toStr(form=F_DMS), '24°22′54.43″N, 100°20′00.0″W')
         ll = w.toLatLon(LatLonE, datum=Datums.WGS84)
-        self.test('Wm7.toLatLonE', ll, '24.218566°N, 100.333333°W')
-        self.test('Wm7.toLatLonE', ll.toStr(form=F_DMS), '24°13′06.84″N, 100°20′00.0″W')
+        self.test('Wm7.toLatLonE', ll, '24.526782°N, 100.333333°W')
+        self.test('Wm7.toLatLonE', ll.toStr(form=F_DMS), '24°31′36.41″N, 100°20′00.0″W')
 
         # <https://AlastairA.WordPress.com/2011/01/23/
         #        the-google-maps-bing-maps-spherical-mercator-projection>
